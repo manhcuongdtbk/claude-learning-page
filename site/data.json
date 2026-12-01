@@ -1,5 +1,5 @@
 {
- "version": "0.8.3",
+ "version": "0.8.4",
  "updated": "2026-12-01",
  "figs": {
   "seq": "<svg viewBox='0 0 370 520' role='img' aria-label='Sequence diagram: Bạn, Harness, Model, tool nhắn qua lại theo 6 bước; bước 3 đến 5 có thể lặp (agent loop)'><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M45 58V512'/><rect class='f-box' x='3' y='10' width='84' height='46' rx='10'/><text x='45' y='34'>Bạn</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M140 58V512'/><rect class='f-soft' x='98' y='10' width='84' height='46' rx='10'/><text x='140' y='34'>Harness</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M235 58V512'/><rect class='f-pk' x='193' y='10' width='84' height='46' rx='10'/><text class='f-pkt' x='235' y='34'>Model</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M325 58V512'/><rect class='f-box' x='283' y='10' width='84' height='46' rx='10'/><text x='325' y='25' style='font-size:15px'>tool</text><text x='325' y='43' style='font-size:15px'>tìm web</text><rect x='6' y='186' width='358' height='214' rx='8' style='fill:none;stroke:var(--em);stroke-width:2;stroke-dasharray:7 5'/><text class='f-l' x='16' y='388' style='fill:var(--emk);font-size:15px'>↻ lặp khi cần = agent loop</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M58 104H134'/><circle cx='45' cy='104' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='45' y='105'>1</text><text x='92.5' y='89' style='font-size:15px;font-weight:400'>câu hỏi</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 156H229'/><circle cx='140' cy='156' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='157'>2</text><text x='187.5' y='141' style='font-size:15px;font-weight:400'>câu hỏi + tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M222 218H146'/><circle cx='235' cy='218' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='235' y='219'>3</text><text x='187.5' y='203' style='font-size:15px;font-weight:400'>xin chạy tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 268H319'/><circle cx='140' cy='268' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='269'>4</text><text x='232.5' y='253' style='font-size:15px;font-weight:400'>chạy tìm web</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M312 316H146'/><circle cx='325' cy='316' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='325' y='317'>4</text><text x='232.5' y='301' style='font-size:15px;font-weight:400'>kết quả</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 364H229'/><circle cx='140' cy='364' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='365'>5</text><text x='187.5' y='349' style='font-size:15px;font-weight:400'>kết quả tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M222 438H146'/><circle cx='235' cy='438' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='235' y='439'>5</text><text x='187.5' y='423' style='font-size:15px;font-weight:400'>câu trả lời</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M127 488H51'/><circle cx='140' cy='488' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='489'>6</text><text x='92.5' y='473' style='font-size:15px;font-weight:400'>câu trả lời</text></svg>",
@@ -1117,11 +1117,11 @@
      ],
      "test": {
       "d": "2026-12-01 21:26",
-      "where": "Chat Claude chạy trên máy chủ, điều khiển [[built-in browser]] của Mac app qua kết nối với máy, 1 trang web công khai về tên miền mẫu (chưa từng mở trong các chat học); sau đó xem Settings > Claude in Chrome",
+      "where": "Chat Claude chạy trên máy chủ, điều khiển [[built-in browser]] của Mac app qua kết nối với máy; 1 trang web công khai về tên miền mẫu (chưa từng mở trong các chat học); sau đó xem Settings > Claude in Chrome",
       "app": "Claude/6.28899.6",
       "model": "Opus 5.5; [[effort]] High theo kế hoạch, chưa xác nhận",
-      "why": "Chủ trang đoán \"Claude hỏi bạn cho phép\". Bài hỗ trợ 16607400 nói Claude xin phép trước khi làm trên 1 trang lần đầu",
-      "result": "Mở trang, đọc chữ, chạy 1 lệnh đọc tiêu đề trang: không gặp bước xin quyền nào. Trang cài đặt ghi quyền theo trang áp cho cả 2 trình duyệt; ô Default for all sites đang để trống, không thấy danh sách trang. Chưa kết luận đoán đúng hay sai vì cách thử khác cách tài liệu mô tả. Chưa rõ vì sao không hỏi (có thể do cài đặt quyền của tài khoản); chưa thử bấm, gõ trên trang mới"
+      "why": "Chủ trang đoán \"Claude hỏi bạn cho phép\". Bài hỗ trợ 16607400 (nói về việc Claude tự làm trong app máy tính) nói Claude xin phép trước khi làm trên 1 trang lần đầu",
+      "result": "Mở trang, đọc chữ, chạy 1 lệnh đọc tiêu đề trang: không gặp bước xin quyền nào. Trang cài đặt ghi quyền theo trang áp cho cả 2 trình duyệt; ô Default for all sites đang để trống, không thấy danh sách trang. Chưa kết luận đoán đúng hay sai vì cách thử (chat chạy trên máy chủ) khác cách tài liệu mô tả (việc Claude tự làm trong app máy tính). Chưa rõ vì sao không hỏi (có thể do cài đặt quyền của tài khoản); chưa thử bấm, gõ trên trang mới"
      }
     }
    ],
@@ -1146,7 +1146,7 @@
       "Claude in Chrome"
      ],
      "ok": 3,
-     "why": "Claude in Chrome dùng tài khoản bạn đã đăng nhập sẵn trong Chrome. Không gửi mật khẩu cho Claude. Built-in browser có đăng nhập riêng: phải đăng nhập lại hoặc nhập đăng nhập từ Chrome trước mới dùng được, và không nhập được từ Safari."
+     "why": "Claude in Chrome dùng tài khoản bạn đã đăng nhập sẵn trong Chrome. Không gửi mật khẩu cho Claude. Đề bài nói trang chỉ đăng nhập được trên Chrome, nên đăng nhập lại trong built-in browser không làm được; built-in browser cũng không nhập được đăng nhập từ Safari."
     },
     {
      "q": "Bạn đang ở ngoài, nhắn từ điện thoại: \"dùng built-in browser tra giúp\". Máy tính ở nhà đã tắt. Claude làm gì?",
@@ -1179,7 +1179,7 @@
       "Settings > Privacy"
      ],
      "ok": 1,
-     "why": "Trên trang cài đặt claude.ai của chủ trang (thử 01/12), Preferred browser nằm ở Settings > General > Tasks. Bài 16607400 có báo giao diện đang đổi khi chat và Cowork gộp chung. Không cần gỡ gì để đổi."
+     "why": "Trên trang cài đặt claude.ai của chủ trang (thử 01/12), Preferred browser nằm ở Settings > General > Tasks. Bài hỗ trợ 16607400 có báo giao diện đang được đổi dần. Không cần gỡ gì để đổi."
     }
    ],
    "sources": [
@@ -1350,6 +1350,10 @@
   }
  ],
  "changelog": [
+  {
+   "d": "2026-12-01",
+   "n": "0.8.4 (sửa bài 5 theo kiểm tra độc lập lần 4): phép thử quyền theo trang nói rõ khác tài liệu ở đâu; lời giải quiz 2, 5 rõ hơn."
+  },
   {
    "d": "2026-12-01",
    "n": "0.8.3 (sửa bài 5 theo kiểm tra độc lập lần 3): phép thử quyền theo trang chưa kết luận vì cách thử khác tài liệu; quiz 2, 5 rõ hơn."
