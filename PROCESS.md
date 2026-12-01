@@ -58,7 +58,7 @@ flowchart LR
   C -- "④ push" --> R
   R --> CI
   C -- "⑤ publish_files · ⑦ declare_capabilities" --> A
-  C -- "⑥ so lại sha256 + push tag" --> R
+  A -- "⑥ so lại sha256" --> C
   A --> U
   U -. "comment gửi Claude" .-> T
   T -. "⑧ có thể đăng thẳng (repo bị cũ, CPB-62)" .-> A
@@ -70,6 +70,6 @@ Phần chỉ chủ trang làm: xác thực GitHub ("Confirm access"), đổi quy
 3. **Kiểm**: `python3 check.py site`; còn FAIL thì không đăng. Playwright chụp riêng khung sơ đồ ở từng bước (`locator('.flow').screenshot`) để xem bằng mắt. Nút/link đi ra ngoài trang (mở chat claude.ai, chép clipboard) phải thử trong khung artifact thật, Playwright không thay được.
 4. **Commit + push**; GitHub Actions chạy `check.py` (xem tab Actions).
 5. **Đăng**: `publish_files` với `files` = `[{as: "data.json", path: "<clone>/site/data.json"}]` (thêm `index.html` nếu đổi khung), mode patch (mặc định), `base_version` = version mới nhất từ `list_files`/`get_artifact`; nội dung file không đi qua chat. Trang chia sẻ riêng (`read: owner` + khách được mời) → **không** truyền `shared_live` [Tool]; lần đăng đầu có thể bị từ chối kèm lời dặn "gửi lại y hệt" vì có khách ngoài tổ chức → gửi lại lần 2 [Thử]. Bị 409 = có bản khác vừa đăng → làm lại bước 1, gộp, đăng với `base_version` mới [Thử]. Trang public thì truyền `shared_live: "public"` + `artifact_title` [Tool].
-6. **Sau khi đăng**: so lại `sha256sum site/*` với `list_files`; khớp thì gắn tag `v<version>` và push tag.
+6. **Sau khi đăng**: so lại `sha256sum site/*` với `list_files`; khớp thì ghi version artifact vào chỗ để việc. Không gắn tag git: proxy của phiên chat chặn push tag và API tạo tag [Thử 01/12/2026]; số bản nằm trong `data.json` + commit.
 7. **Capability**: `read_declaration` → `declare_capabilities` (cách truyền `shared_live` như bước 5). Thêm: khai báo trước, đăng code sau; bỏ: đăng code bỏ phần dùng trước, khai báo sau [Tool].
 8. **Góp ý qua comment**: chỉ người được mời qua email (Commenter / Can edit) comment được [TL support.claude.com/en/articles/9547008]. Đã thấy 1 lần: thread gửi cho Claude mở 1 phiên Task tự sửa + đăng + trả lời [Thử] → muốn chat học sửa thì gửi kèm câu "chỉ ghi nhận, để chat học sửa". Trả lời người góp ý là gửi tin cho người khác → hỏi chủ trang trước; `reply_shared_comment` [Tool].
