@@ -18,7 +18,7 @@ OK_WORDS = set('''Claude Anthropic Mac Android iOS Google Drive Notion Jira Sett
 Opus Sonnet Haiku Fable Code Academy USB-C claude Free Pro Ultra Low Medium High Max xhigh web file File app App chat Chat Menu menu Bạn Hạn mức
 theo Khi khi Ghi ghi Xem xem Gom gom Hai hai Nghi nghi thanh Thanh nghĩ
 link email Docs Slides Whiteboards Motion Sheets Design Share Export Activity Commenter ZIP Markdown PDF Word PowerPoint
-Chrome Chromium Firefox Safari Cowork Windows'''.split())
+Chrome Chromium Firefox Safari Cowork Windows Linux'''.split())
 # Nhãn giao diện nhiều chữ: chỉ bỏ qua khi khớp cả cụm
 OK_PHRASES = ['Settings > Your Claude', 'Your Claude', 'Reset memory', 'Use account memory', 'Extra high', 'nút Manage', 'mục Account', 'mục Instructions', 'Anyone with the link', 'Can view', 'Can edit', 'Only you', 'Google Docs', 'Google Slides', 'General access', 'Always share latest version', 'Team, Enterprise', 'Data:', 'Only people invited', 'Preferred browser', 'General > Tasks', 'Default for all sites', 'Chrome, Edge, Brave', 'Settings > Account', 'Settings > Privacy']
 VN_PLAIN = re.compile(r'^(?:[bcdghklmnpqrstvx]|ch|gh|gi|kh|ng|ngh|nh|ph|qu|th|tr)?(?:a|e|i|o|u|y|ai|ao|au|ay|eo|ia|iu|oa|oe|oi|ua|ui|uy|uoi|uoc|uong|ieu|ien|iet)(?:c|ch|m|n|ng|nh|p|t)?$', re.I)
