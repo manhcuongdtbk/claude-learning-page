@@ -45,21 +45,25 @@ flowchart LR
     CI["GitHub Actions<br/>chạy check.py mỗi push"]
   end
   subgraph WS["Chat Claude (workspace cloud)"]
-    C["Bản clone<br/>sửa data.json · check.py"]
+    C["Bản clone"]
   end
   subgraph CA["claude.ai"]
     A["Artifact trang học<br/>bản live"]
     U["Chủ trang + người đọc<br/>đọc, comment"]
+    T["Phiên Task của Claude<br/>(tự mở khi comment gửi Claude)"]
   end
   R -- "① clone" --> C
-  A -- "② so sha256 (list_files)" --> C
+  A -- "① so sha256 (list_files)" --> C
+  C -- "②③ sửa data.json + check.py" --> C
   C -- "④ push" --> R
   R --> CI
-  C -- "⑤ publish_files" --> A
+  C -- "⑤ publish_files · ⑦ declare_capabilities" --> A
+  C -- "⑥ so lại sha256 + push tag" --> R
   A --> U
-  U -. "comment gửi Claude:<br/>phiên Task có thể đăng thẳng lên artifact (repo bị cũ)" .-> A
+  U -. "comment gửi Claude" .-> T
+  T -. "⑧ có thể đăng thẳng (repo bị cũ, CPB-62)" .-> A
 ```
-Phần chỉ chủ trang làm: xác thực GitHub ("Confirm access"), đổi quyền chia sẻ trang, bấm cho phép quyền. Bước ③ là sửa + chạy `check.py` trong bản clone.
+Phần chỉ chủ trang làm: xác thực GitHub ("Confirm access"), đổi quyền chia sẻ trang, bấm cho phép quyền. Số trên mũi tên = số bước bên dưới; bước 8 chỉ vẽ phần lỗ hổng (phiên Task).
 
 1. **Lấy bản mới nhất**: clone repo (chat Claude: `add_repo` access push trước, nếu không push bị từ chối). So `sha256sum site/*` với `list_files` của artifact. Lệch (có bản được đăng thẳng lên artifact, vd. phiên Task do comment đánh thức) → lấy bản live bằng `read_file` với `paths` ra thư mục tạm, `diff` với `site/`, chỉ đưa thay đổi thật vào repo (commit riêng "Đồng bộ bản live"); **không chép đè cả file**: bản live có thể còn chữ riêng tư mà repo public đã bỏ (chủ trang ghi các chỗ lệch đã biết trong sổ riêng).
 2. **Sửa**: `site/data.json`; sửa nhiều chỗ thì viết script Python, không sửa tay từng chỗ. Tăng `version`, sửa `updated`, thêm 1 dòng `changelog`. Đổi bài từ `soon` sang `ready` khi đủ nội dung. Thêm ý vào hình đã có: vẽ lại cả hình (D10).
