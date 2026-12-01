@@ -1,0 +1,145 @@
+# Kiểm trang học "Hướng dẫn dùng Claude" trước khi đăng (DoD ở đầu PROCESS.md).
+# Cách chạy: python3 check.py <thư mục có index.html + data.json>  (trong repo: python3 check.py site)
+# Cần cho phần hiển thị (D7): pip install playwright && python3 -m playwright install chromium
+# Kết quả: FAIL = phải sửa trước khi đăng; WARN = Claude đọc và quyết, ghi lý do nếu bỏ qua.
+# Script chỉ kiểm hình thức; D1 (bản dịch đúng repo glossary-en-vi), D3/D4 (văn), D8–D10 Claude tự soát + audit.
+import json, re, sys, subprocess, time, unicodedata, asyncio, os, socket, urllib.request
+
+SITE = sys.argv[1] if len(sys.argv) > 1 else '.'
+d = json.load(open(os.path.join(SITE, 'data.json')))
+G = {g['t']: g for g in d['glossary']}
+FIGS = d.get('figs', {})
+fails, warns = [], []
+def F(m): fails.append(m)
+def W(m): warns.append(m)
+
+# Chỉ tên riêng, nhãn giao diện và từ tiếng Việt không dấu hay gặp. KHÔNG thêm thuật ngữ (tool, model, harness…) vào đây.
+OK_WORDS = set('''Claude Anthropic Mac Android iOS Google Drive Notion Jira Settings Usage General Capabilities Help Center
+Opus Sonnet Haiku Low Medium High Max Extra web file app chat Chat Menu Bạn Hạn mức
+theo Khi khi Ghi ghi Xem xem Gom gom Hai hai Nghi nghi thanh Thanh nghĩ'''.split())
+VN_PLAIN = re.compile(r'^(?:[bcdghklmnpqrstvx]|ch|gh|gi|kh|ng|ngh|nh|ph|qu|th|tr)?(?:a|e|i|o|u|y|ai|ao|au|ay|eo|ia|iu|oa|oe|oi|ua|ui|uy|uoi|uoc|uong|ieu|ien|iet)(?:c|ch|m|n|ng|nh|p|t)?$', re.I)
+def strip(s): return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
+
+def body_text(L):
+    parts = [L.get('lead', ''), L.get('flowTitle', '')]
+    parts += [f.get('text', '') for f in L.get('flow', [])]
+    for s in L.get('sections', []):
+        parts += [s.get('h', ''), s.get('s', '')] + s.get('p', []) + s.get('list', [])
+        parts += [str(v) for v in (s.get('test') or {}).values()]
+    return '\n'.join(parts)
+def quiz_text(L):
+    return '\n'.join([x.get('q', '') + '\n' + '\n'.join(x.get('a', [])) + '\n' + x.get('why', '') for x in L.get('quiz', [])])
+def eng_candidates(txt, marked):
+    plain = re.sub(r'\[\[.+?\]\]', '', txt); out = set()
+    for w in re.findall(r'\b[A-Za-z][A-Za-z\-]{2,}\b', plain):
+        if w in OK_WORDS or w != strip(w) or VN_PLAIN.match(w): continue
+        if w.lower() in marked: continue
+        out.add(w)
+    return sorted(out)
+
+ready = [L for L in d['lessons'] if L.get('status') == 'ready']
+for L in ready:
+    lid = L['id']; txt = body_text(L)
+    marked = {t.lower() for t in re.findall(r'\[\[(.+?)\]\]', txt)}
+    # D1 thuật ngữ (hình thức): mọi [[x]] có trong glossary; nghĩa mở đầu bằng bản dịch. Bản dịch đúng repo hay không: Claude đối chiếu.
+    for t in sorted(set(re.findall(r'\[\[(.+?)\]\]', txt))):
+        if t not in G: F(f'{lid}: [[{t}]] không có trong glossary'); continue
+        first = G[t]['vi'].split('.')[0]
+        if not ('(tạm dịch)' in first or first.startswith('Không dịch') or len(first.split()) <= 5):
+            F(f'{lid}: thuật ngữ "{t}" chưa có bản dịch ở đầu nghĩa (vd. "Mô hình." / "… (tạm dịch)." / "Không dịch, giữ tiếng Anh.")')
+    c = eng_candidates(txt, marked)
+    if c: W(f'{lid}: từ tiếng Anh trong bài chưa đánh dấu [[…]] (đánh dấu + glossary, hoặc ghi lý do bỏ qua): {", ".join(c)}')
+    # Quiz không có nút thuật ngữ → chỉ được dùng thuật ngữ đã đánh dấu trong bài
+    cq = eng_candidates(quiz_text(L), marked)
+    if cq: W(f'{lid}: quiz dùng từ tiếng Anh chưa có trong khối thuật ngữ của bài: {", ".join(cq)}')
+    # D2 sơ đồ bước
+    if L.get('flow'):
+        if L.get('flowFig') not in FIGS: F(f'{lid}: có flow nhưng thiếu flowFig')
+        if L.get('flowSeq') not in FIGS: F(f'{lid}: có flow nhưng thiếu flowSeq (sequence diagram cho "Xem cả N bước trong 1 hình")')
+        else:
+            seq = FIGS[L['flowSeq']]
+            nums = set(re.findall(r'>\s*(\d+)\s*<', seq))
+            for k in range(1, len(L['flow']) + 1):
+                if str(k) not in nums: F(f'{lid}: sequence diagram không có số bước {k}')
+    else:
+        W(f'{lid}: bài không có sơ đồ bấm từng bước (flow)')
+    # D3 mỗi mục: 1 câu s + hình (văn "1 câu" thì audit)
+    for s in L.get('sections', []):
+        h = s.get('h')
+        if not s.get('s'): F(f'{lid}: mục "{h}" thiếu câu tóm tắt s')
+        if not s.get('fig') and s.get('label') != 'Thử': W(f'{lid}: mục "{h}" không có hình')
+        if s.get('label') not in ('TL', 'Thử', 'Suy ra'): F(f'{lid}: mục "{h}" nhãn lạ {s.get("label")}')
+        if s.get('fig') and s['fig'] not in FIGS: F(f'{lid}: hình {s["fig"]} không có trong figs')
+        # D5 hồ sơ phép thử
+        if s.get('label') == 'Thử':
+            t = s.get('test') or {}
+            for k in ('d', 'where', 'app', 'model', 'why', 'result'):
+                v = str(t.get(k, '')).strip()
+                if not v: F(f'{lid}: mục Thử "{h}" thiếu ô {k}')
+                elif 'chưa ghi' in v: W(f'{lid}: mục Thử "{h}" ô {k} ghi "chưa ghi"')
+    # D4 quiz (hình thức; "câu tình huống" thì audit)
+    q = L.get('quiz', [])
+    if len(q) < 4: F(f'{lid}: quiz ít hơn 4 câu')
+    for i, x in enumerate(q):
+        if len(x['a']) != 4: F(f'{lid}: quiz câu {i+1} không đủ 4 lựa chọn')
+        if not 0 <= x['ok'] < len(x['a']): F(f'{lid}: quiz câu {i+1} ok ngoài phạm vi')
+        if i and q[i-1]['ok'] == x['ok']: F(f'{lid}: quiz câu {i} và {i+1} đáp án đúng cùng vị trí')
+        if not x.get('why'): F(f'{lid}: quiz câu {i+1} thiếu why')
+    # D6 nguồn
+    if not L.get('sources'): F(f'{lid}: không có nguồn')
+    for s in L.get('sources', []):
+        if not s.get('u', '').startswith('https://') or not s.get('d'): F(f'{lid}: nguồn "{s.get("t")}" thiếu link https hoặc ngày kiểm')
+
+def report(done_render):
+    print(f'FAIL {len(fails)}'); [print('  -', m) for m in fails]
+    print(f'WARN {len(warns)}'); [print('  -', m) for m in warns]
+    if not done_render: print('D7 (hiển thị) CHƯA KIỂM ĐƯỢC: xem lỗi ở trên.')
+    print('Claude tự soát + audit: D1 bản dịch đúng repo glossary-en-vi; D3 "1 câu"; D4 "câu tình huống"; D8 hình cùng kiểu bài 1; D9 TL đúng nguồn; D10 vẽ lại cả hình.')
+
+# Lỗi phần hiển thị (vd. thiếu Playwright, server không lên) được bắt lại: kết quả kiểm tĩnh vẫn in ra
+
+def free_port():
+    s = socket.socket(); s.bind(('127.0.0.1', 0)); p = s.getsockname()[1]; s.close(); return p
+
+async def render(port):
+    from playwright.async_api import async_playwright
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        for L in ready:
+            for w in (1200, 390):
+                for sch in ('light', 'dark'):
+                    pg = await b.new_page(viewport={'width': w, 'height': 900}, color_scheme=sch)
+                    errs = []
+                    pg.on('pageerror', lambda e: errs.append(str(e)))
+                    def onc(m):
+                        t = m.text
+                        if m.type == 'error' and not ('Failed to load resource' in t and re.search(r'font|woff', t, re.I)): errs.append(t)
+                    pg.on('console', onc)
+                    await pg.goto(f'http://127.0.0.1:{port}/index.html#bai-{L["id"]}')
+                    await pg.wait_for_timeout(700)
+                    tag = f'{L["id"]} {w}px {sch}'
+                    if errs: F(f'{tag}: lỗi console {errs[:2]}')
+                    over = await pg.evaluate("[...document.querySelectorAll('.lbody *')].filter(e=>{if(e.closest('.sr')||(e.checkVisibility&&!e.checkVisibility()))return false;const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1}).slice(0,3).map(e=>e.tagName+'.'+e.className)")
+                    if over: F(f'{tag}: phần tử tràn ngang {over}')
+                    mf = await pg.evaluate("""Math.min(99,...[...document.querySelectorAll('.fig svg')].filter(s=>s.getBoundingClientRect().width>0&&s.viewBox.baseVal).flatMap(s=>{const r=s.getBoundingClientRect().width/s.viewBox.baseVal.width;return [...s.querySelectorAll('text')].map(t=>parseFloat(getComputedStyle(t).fontSize)*r)}))""")
+                    if mf < 12: F(f'{tag}: chữ trong hình nhỏ nhất {mf:.1f}px (< 12)')
+                    first = await pg.evaluate("(document.querySelector('.lbody > .sec h3')||{}).innerText||''")
+                    if not first.startswith('Thuật ngữ'): F(f'{tag}: khối đầu bài không phải "Thuật ngữ cần biết trước"')
+                    await pg.close()
+        await b.close()
+
+done = False
+port = free_port()
+srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(port), '--bind', '127.0.0.1'], cwd=SITE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+try:
+    for _ in range(50):
+        try: urllib.request.urlopen(f'http://127.0.0.1:{port}/data.json', timeout=1); break
+        except Exception: time.sleep(0.1)
+    else: raise RuntimeError('server thử không lên')
+    asyncio.run(render(port)); done = True
+except Exception as e:
+    print(f'Lỗi phần hiển thị: {type(e).__name__}: {e}')
+finally:
+    srv.terminate()
+report(done)
+sys.exit(1 if fails or not done else 0)
