@@ -1,5 +1,5 @@
 {
- "version": "0.5.0",
+ "version": "0.6.0",
  "updated": "2026-12-01",
  "figs": {
   "seq": "<svg viewBox='0 0 370 520' role='img' aria-label='Sequence diagram: Bạn, Harness, Model, tool nhắn qua lại theo 6 bước; bước 3 đến 5 có thể lặp (agent loop)'><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M45 58V512'/><rect class='f-box' x='3' y='10' width='84' height='46' rx='10'/><text x='45' y='34'>Bạn</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M140 58V512'/><rect class='f-soft' x='98' y='10' width='84' height='46' rx='10'/><text x='140' y='34'>Harness</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M235 58V512'/><rect class='f-pk' x='193' y='10' width='84' height='46' rx='10'/><text class='f-pkt' x='235' y='34'>Model</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M325 58V512'/><rect class='f-box' x='283' y='10' width='84' height='46' rx='10'/><text x='325' y='25' style='font-size:15px'>tool</text><text x='325' y='43' style='font-size:15px'>tìm web</text><rect x='6' y='186' width='358' height='214' rx='8' style='fill:none;stroke:var(--em);stroke-width:2;stroke-dasharray:7 5'/><text class='f-l' x='16' y='388' style='fill:var(--emk);font-size:15px'>↻ lặp khi cần = agent loop</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M58 104H134'/><circle cx='45' cy='104' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='45' y='105'>1</text><text x='92.5' y='89' style='font-size:15px;font-weight:400'>câu hỏi</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 156H229'/><circle cx='140' cy='156' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='157'>2</text><text x='187.5' y='141' style='font-size:15px;font-weight:400'>câu hỏi + tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M222 218H146'/><circle cx='235' cy='218' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='235' y='219'>3</text><text x='187.5' y='203' style='font-size:15px;font-weight:400'>xin chạy tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 268H319'/><circle cx='140' cy='268' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='269'>4</text><text x='232.5' y='253' style='font-size:15px;font-weight:400'>chạy tìm web</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M312 316H146'/><circle cx='325' cy='316' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='325' y='317'>4</text><text x='232.5' y='301' style='font-size:15px;font-weight:400'>kết quả</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 364H229'/><circle cx='140' cy='364' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='365'>5</text><text x='187.5' y='349' style='font-size:15px;font-weight:400'>kết quả tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M222 438H146'/><circle cx='235' cy='438' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='235' y='439'>5</text><text x='187.5' y='423' style='font-size:15px;font-weight:400'>câu trả lời</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M127 488H51'/><circle cx='140' cy='488' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='489'>6</text><text x='92.5' y='473' style='font-size:15px;font-weight:400'>câu trả lời</text></svg>",
@@ -17,7 +17,14 @@
   "seq2": "<svg viewBox='0 0 370 584' role='img' aria-label='Sequence diagram: Bạn, Harness, Model, tool nhắn qua lại theo 6 bước; bước 2 đến 5 lặp tới khi model đủ thông tin; mọi token trừ vào hạn mức'><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M45 58V520'/><rect class='f-box' x='3' y='10' width='84' height='46' rx='10'/><text x='45' y='34'>Bạn</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M140 58V520'/><rect class='f-soft' x='98' y='10' width='84' height='46' rx='10'/><text x='140' y='34'>Harness</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M235 58V520'/><rect class='f-pk' x='193' y='10' width='84' height='46' rx='10'/><text class='f-pkt' x='235' y='34'>Model</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M325 58V520'/><rect class='f-box' x='283' y='10' width='84' height='46' rx='10'/><text x='325' y='34'>tool</text><rect x='6' y='128' width='358' height='300' rx='8' style='fill:none;stroke:var(--em);stroke-width:2;stroke-dasharray:7 5'/><text class='f-l' x='16' y='146' style='fill:var(--emk);font-size:15px'>↻ lặp ②→⑤</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M58 104H134'/><circle cx='45' cy='104' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='45' y='105'>1</text><text x='92.5' y='89' style='font-size:15px;font-weight:400'>tin nhắn</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 184H229'/><circle cx='140' cy='184' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='185'>2</text><text x='187.5' y='169' style='font-size:15px;font-weight:400'>cả gói context</text><circle cx='235' cy='232' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='235' y='233'>3</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M247 224H292V244H253'/><text x='292' y='210' style='font-size:15px;font-weight:400'>nghĩ</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M222 284H146'/><circle cx='235' cy='284' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='235' y='285'>4</text><text x='187.5' y='269' style='font-size:15px;font-weight:400'>xin tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 334H319'/><circle cx='140' cy='334' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='335'>5</text><text x='232.5' y='319' style='font-size:15px;font-weight:400'>chạy tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M312 380H146'/><circle cx='325' cy='380' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='325' y='381'>5</text><text x='232.5' y='365' style='font-size:15px;font-weight:400'>kết quả</text><text class='f-l' x='16' y='412' style='font-size:15px;font-weight:400'>kết quả vào context, quay lại ②</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M222 466H146'/><circle cx='235' cy='466' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='235' y='467'>6</text><text x='187.5' y='451' style='font-size:15px;font-weight:400'>câu trả lời</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M127 510H51'/><circle cx='140' cy='510' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='511'>6</text><text x='92.5' y='495' style='font-size:15px;font-weight:400'>câu trả lời</text><rect class='f-em' x='3' y='532' width='364' height='46' rx='10'/><text class='f-dk' x='185' y='555' style='font-size:15px'>mọi token → hạn mức 5 giờ, tuần</text></svg>",
   "mcp": "<svg viewBox='0 0 320 252' role='img' aria-label='Harness của Claude cắm vào ổ cắm chuẩn MCP; mỗi app (Google Drive, Jira, Notion) cắm vào bằng 1 connector'><text x='119' y='16'>MCP</text><rect class='f-soft' x='8' y='60' width='96' height='110' rx='12'/><text x='56' y='106'>Harness</text><text class='f-s' x='56' y='130'>của Claude</text><rect class='f-em' x='104' y='28' width='30' height='176' rx='6'/><rect class='f-wh' x='126' y='48' width='8' height='16' rx='2'/><path style='stroke:var(--line);stroke-width:2.5;fill:none' d='M134 56H152'/><rect class='f-wh' x='150' y='47' width='16' height='18' rx='3'/><path style='stroke:var(--line);stroke-width:2.5;fill:none' d='M166 56H176'/><rect class='f-box' x='176' y='34' width='136' height='44' rx='10'/><text x='244' y='56'>Google Drive</text><rect class='f-wh' x='126' y='106' width='8' height='16' rx='2'/><path style='stroke:var(--line);stroke-width:2.5;fill:none' d='M134 114H152'/><rect class='f-wh' x='150' y='105' width='16' height='18' rx='3'/><path style='stroke:var(--line);stroke-width:2.5;fill:none' d='M166 114H176'/><rect class='f-box' x='176' y='92' width='136' height='44' rx='10'/><text x='244' y='114'>Jira</text><rect class='f-wh' x='126' y='164' width='8' height='16' rx='2'/><path style='stroke:var(--line);stroke-width:2.5;fill:none' d='M134 172H152'/><rect class='f-wh' x='150' y='163' width='16' height='18' rx='3'/><path style='stroke:var(--line);stroke-width:2.5;fill:none' d='M166 172H176'/><rect class='f-box' x='176' y='150' width='136' height='44' rx='10'/><text x='244' y='172'>Notion</text><text class='f-s' x='160' y='224'>mỗi app 1 connector, cùng 1 chuẩn cắm</text><text class='f-s' x='160' y='242'>như cổng USB-C</text></svg>",
   "fast": "<svg viewBox='0 0 320 190' role='img' aria-label='Chat dài, việc phức tạp, tool và connector, model và effort cao đều làm hạn mức tụt nhanh hơn'><rect class='f-box' x='8' y='8' width='148' height='44' rx='10'/><text class='f-s' x='82' y='30'>chat dài</text><rect class='f-box' x='164' y='8' width='148' height='44' rx='10'/><text class='f-s' x='238' y='30'>việc phức tạp</text><rect class='f-box' x='8' y='62' width='148' height='44' rx='10'/><text class='f-s' x='82' y='84'>tool, connector</text><rect class='f-box' x='164' y='62' width='148' height='44' rx='10'/><text class='f-s' x='238' y='84'>effort cao</text><path class='f-ar' d='M82 110V134'/><path class='f-ar' d='M238 110V134'/><rect class='f-em' x='8' y='142' width='304' height='40' rx='10'/><text class='f-dk f-s' x='160' y='162'>hạn mức tụt nhanh hơn</text></svg>",
-  "pick": "<svg viewBox='0 0 320 214' role='img' aria-label='Học, thảo luận: High; lập trình dài: xhigh; việc lặt vặt: Medium; sai là trả giá đắt: Max'><rect class='f-box' x='8' y='8' width='180' height='42' rx='10'/><text class='f-s' x='98' y='29'>Học, thảo luận</text><path class='f-ar' d='M188 29H210'/><rect class='f-pk' x='218' y='8' width='94' height='42' rx='10'/><text class='f-pkt f-s' x='265' y='29'>High</text><rect class='f-box' x='8' y='60' width='180' height='42' rx='10'/><text class='f-s' x='98' y='81'>Lập trình dài</text><path class='f-ar' d='M188 81H210'/><rect class='f-pk' x='218' y='60' width='94' height='42' rx='10'/><text class='f-pkt f-s' x='265' y='81'>xhigh</text><rect class='f-box' x='8' y='112' width='180' height='42' rx='10'/><text class='f-s' x='98' y='133'>Việc lặt vặt</text><path class='f-ar' d='M188 133H210'/><rect class='f-pk' x='218' y='112' width='94' height='42' rx='10'/><text class='f-pkt f-s' x='265' y='133'>Medium</text><rect class='f-box' x='8' y='164' width='180' height='42' rx='10'/><text class='f-s' x='98' y='185'>Sai là trả giá đắt</text><path class='f-ar' d='M188 185H210'/><rect class='f-pk' x='218' y='164' width='94' height='42' rx='10'/><text class='f-pkt f-s' x='265' y='185'>Max</text></svg>"
+  "pick": "<svg viewBox='0 0 320 214' role='img' aria-label='Học, thảo luận: High; lập trình dài: xhigh; việc lặt vặt: Medium; sai là trả giá đắt: Max'><rect class='f-box' x='8' y='8' width='180' height='42' rx='10'/><text class='f-s' x='98' y='29'>Học, thảo luận</text><path class='f-ar' d='M188 29H210'/><rect class='f-pk' x='218' y='8' width='94' height='42' rx='10'/><text class='f-pkt f-s' x='265' y='29'>High</text><rect class='f-box' x='8' y='60' width='180' height='42' rx='10'/><text class='f-s' x='98' y='81'>Lập trình dài</text><path class='f-ar' d='M188 81H210'/><rect class='f-pk' x='218' y='60' width='94' height='42' rx='10'/><text class='f-pkt f-s' x='265' y='81'>xhigh</text><rect class='f-box' x='8' y='112' width='180' height='42' rx='10'/><text class='f-s' x='98' y='133'>Việc lặt vặt</text><path class='f-ar' d='M188 133H210'/><rect class='f-pk' x='218' y='112' width='94' height='42' rx='10'/><text class='f-pkt f-s' x='265' y='133'>Medium</text><rect class='f-box' x='8' y='164' width='180' height='42' rx='10'/><text class='f-s' x='98' y='185'>Sai là trả giá đắt</text><path class='f-ar' d='M188 185H210'/><rect class='f-pk' x='218' y='164' width='94' height='42' rx='10'/><text class='f-pkt f-s' x='265' y='185'>Max</text></svg>",
+  "ctx3": "<svg class='v' viewBox='0 0 320 470' role='img' aria-label='Sơ đồ dọc: Bạn mở chat trong project; Harness gom Instructions tài khoản, Instructions project, file project, memory vào context; Model đọc rồi trả lời; memory project khác không được đọc'><rect class='f-box n' data-k='you' x='50' y='8' width='120' height='50' rx='12'/><text x='110' y='34'>Bạn</text><rect class='f-soft n' data-k='h' x='14' y='100' width='292' height='236' rx='14'/><text x='160' y='118'>Harness</text><rect class='f-box n' data-k='ctx' x='24' y='132' width='272' height='194' rx='10'/><text class='f-s' x='160' y='148'>context của chat</text><rect class='f-box n' data-k='ins' x='32' y='162' width='124' height='70' rx='8'/><text class='f-s' x='94' y='188'>Instructions</text><text class='f-s' x='94' y='208'>tài khoản</text><rect class='f-box n' data-k='pins' x='164' y='162' width='124' height='70' rx='8'/><text class='f-s' x='226' y='188'>Instructions</text><text class='f-s' x='226' y='208'>project</text><rect class='f-box n' data-k='pfile' x='32' y='242' width='124' height='70' rx='8'/><text class='f-s' x='94' y='268'>file</text><text class='f-s' x='94' y='288'>project</text><rect class='f-pk n' data-k='mem' x='164' y='242' width='124' height='70' rx='8'/><text class='f-pkt f-s' x='226' y='268'>memory</text><text class='f-pkt f-s' x='226' y='288'>project + tài khoản</text><rect class='f-pk n' data-k='m' x='50' y='372' width='120' height='56' rx='12'/><text class='f-pkt' x='110' y='400'>Model</text><rect class='f-box f-dash n' data-k='other' x='196' y='372' width='112' height='56' rx='10'/><text class='f-s' x='252' y='392'>memory</text><text class='f-s' x='252' y='412'>project khác</text><text class='f-s' x='252' y='446'>✕ không đọc</text><path class='f-ar n' data-k='a1' d='M90 58V92'/><path class='f-ar n' data-k='a6' d='M130 100V66'/><path class='f-ar n' data-k='a2' d='M90 336V364'/><path class='f-ar n' data-k='a3' d='M130 372V344'/><circle class='f-em' cx='72' cy='76' r='10'/><text class='f-dk f-s' x='72' y='77'>1</text><circle class='f-em' cx='148' cy='82' r='10'/><text class='f-dk f-s' x='148' y='83'>6</text><circle class='f-em' cx='32' cy='162' r='10'/><text class='f-dk f-s' x='32' y='163'>2</text><circle class='f-em' cx='164' cy='162' r='10'/><text class='f-dk f-s' x='164' y='163'>3</text><circle class='f-em' cx='164' cy='242' r='10'/><text class='f-dk f-s' x='164' y='243'>4</text><circle class='f-em' cx='72' cy='352' r='10'/><text class='f-dk f-s' x='72' y='353'>5</text></svg><svg class='h' viewBox='0 0 640 300' role='img' aria-label='Sơ đồ: Bạn mở chat trong project; Harness gom Instructions tài khoản, Instructions project, file project, memory vào context; Model đọc rồi trả lời; memory project khác không được đọc'><rect class='f-box n' data-k='you' x='10' y='96' width='100' height='80' rx='12'/><text x='60' y='136'>Bạn</text><rect class='f-soft n' data-k='h' x='186' y='14' width='290' height='236' rx='14'/><text x='331' y='32'>Harness</text><rect class='f-box n' data-k='ctx' x='196' y='46' width='270' height='194' rx='10'/><text class='f-s' x='331' y='62'>context của chat</text><rect class='f-box n' data-k='ins' x='204' y='76' width='122' height='70' rx='8'/><text class='f-s' x='265' y='102'>Instructions</text><text class='f-s' x='265' y='122'>tài khoản</text><rect class='f-box n' data-k='pins' x='334' y='76' width='122' height='70' rx='8'/><text class='f-s' x='395' y='102'>Instructions</text><text class='f-s' x='395' y='122'>project</text><rect class='f-box n' data-k='pfile' x='204' y='156' width='122' height='70' rx='8'/><text class='f-s' x='265' y='182'>file</text><text class='f-s' x='265' y='202'>project</text><rect class='f-pk n' data-k='mem' x='334' y='156' width='122' height='70' rx='8'/><text class='f-pkt f-s' x='395' y='182'>memory</text><text class='f-pkt f-s' x='395' y='202'>project + tài khoản</text><rect class='f-pk n' data-k='m' x='540' y='96' width='92' height='80' rx='12'/><text class='f-pkt' x='586' y='136'>Model</text><rect class='f-box f-dash n' data-k='other' x='196' y='256' width='270' height='38' rx='10'/><text class='f-s' x='331' y='275'>✕ memory của project khác: không đọc</text><path class='f-ar n' data-k='a1' d='M110 116H178'/><path class='f-ar n' data-k='a6' d='M186 156H118'/><path class='f-ar n' data-k='a2' d='M476 116H532'/><path class='f-ar n' data-k='a3' d='M540 156H484'/><circle class='f-em' cx='144' cy='100' r='10'/><text class='f-dk f-s' x='144' y='101'>1</text><circle class='f-em' cx='152' cy='172' r='10'/><text class='f-dk f-s' x='152' y='173'>6</text><circle class='f-em' cx='204' cy='76' r='10'/><text class='f-dk f-s' x='204' y='77'>2</text><circle class='f-em' cx='334' cy='76' r='10'/><text class='f-dk f-s' x='334' y='77'>3</text><circle class='f-em' cx='334' cy='156' r='10'/><text class='f-dk f-s' x='334' y='157'>4</text><circle class='f-em' cx='508' cy='100' r='10'/><text class='f-dk f-s' x='508' y='101'>5</text></svg>",
+  "seq3": "<svg viewBox='0 0 370 546' role='img' aria-label='Sequence diagram: Bạn, Harness, Model và Cài đặt (tài khoản, project) theo 6 bước: lấy Instructions, file, memory, gửi cho model, trả lời và có thể ghi memory'><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M45 58V536'/><rect class='f-box' x='3' y='10' width='84' height='46' rx='10'/><text x='45' y='34'>Bạn</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M140 58V536'/><rect class='f-soft' x='98' y='10' width='84' height='46' rx='10'/><text x='140' y='34'>Harness</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M235 58V536'/><rect class='f-pk' x='193' y='10' width='84' height='46' rx='10'/><text class='f-pkt' x='235' y='34'>Model</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M325 58V536'/><rect class='f-box' x='283' y='10' width='84' height='46' rx='10'/><text x='325' y='25' style='font-size:15px'>Cài đặt</text><text x='325' y='43' style='font-size:15px'>đã lưu</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M58 104H134'/><circle cx='45' cy='104' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='45' y='105'>1</text><text x='92.5' y='89' style='font-size:15px;font-weight:400'>tin nhắn</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M312 156H146'/><circle cx='325' cy='156' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='325' y='157'>2</text><text x='232.5' y='141' style='font-size:15px;font-weight:400'>Instructions tài khoản</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M312 208H146'/><circle cx='325' cy='208' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='325' y='209'>3</text><text x='232.5' y='193' style='font-size:15px;font-weight:400'>Instructions + file project</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M312 260H146'/><circle cx='325' cy='260' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='325' y='261'>4</text><text x='232.5' y='245' style='font-size:15px;font-weight:400'>memory</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 312H229'/><circle cx='140' cy='312' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='313'>5</text><text x='187.5' y='297' style='font-size:15px;font-weight:400'>cả gói context</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M222 364H146'/><circle cx='235' cy='364' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='235' y='365'>5</text><text x='187.5' y='349' style='font-size:15px;font-weight:400'>câu trả lời</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 416H319'/><circle cx='140' cy='416' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='417'>5</text><text x='232.5' y='401' style='font-size:15px;font-weight:400'>ghi memory (nếu có)</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M127 468H51'/><circle cx='140' cy='468' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='469'>6</text><text x='92.5' y='453' style='font-size:15px;font-weight:400'>câu trả lời</text><rect class='f-em' x='3' y='494' width='364' height='44' rx='10'/><text class='f-dk' x='185' y='516' style='font-size:15px'>chat khác không tự thấy chat này</text></svg>",
+  "where3": "<svg viewBox='0 0 320 214' role='img' aria-label='Instructions tài khoản áp cho mọi chat; Instructions project áp cho chat trong project; memory là điều Claude tự ghi'><rect class='f-soft' x='8' y='8' width='304' height='198' rx='12'/><text class='f-s f-l' x='20' y='26'>Tài khoản: mọi chat</text><rect class='f-box' x='20' y='38' width='280' height='40' rx='8'/><text class='f-s' x='160' y='58'>Instructions for Claude</text><rect class='f-box' x='20' y='90' width='280' height='106' rx='10'/><text class='f-s f-l' x='32' y='108'>Project: chỉ chat trong project</text><rect class='f-box' x='32' y='120' width='124' height='64' rx='8'/><text class='f-s' x='94' y='144'>Instructions</text><text class='f-s' x='94' y='164'>project</text><rect class='f-box' x='164' y='120' width='124' height='64' rx='8'/><text class='f-s' x='226' y='144'>file</text><text class='f-s' x='226' y='164'>project</text></svg>",
+  "memtopics": "<svg viewBox='0 0 320 196' role='img' aria-label='Memory là nhiều mục theo chủ đề; Claude ghi ngay khi chat; bạn xem, sửa, xoá từng mục'><rect class='f-pk' x='8' y='8' width='176' height='36' rx='8'/><text class='f-pkt f-s' x='96' y='26'>vai trò, công việc</text><rect class='f-pk' x='8' y='52' width='176' height='36' rx='8'/><text class='f-pkt f-s' x='96' y='70'>người và nơi chốn</text><rect class='f-pk' x='8' y='96' width='176' height='36' rx='8'/><text class='f-pkt f-s' x='96' y='114'>cách giao tiếp</text><rect class='f-pk' x='8' y='140' width='176' height='36' rx='8'/><text class='f-pkt f-s' x='96' y='158'>chi tiết dự án</text><path class='f-ar' d='M190 80H214'/><rect class='f-box' x='220' y='40' width='92' height='84' rx='10'/><text class='f-s' x='266' y='64'>bạn xem,</text><text class='f-s' x='266' y='84'>sửa, xoá</text><text class='f-s' x='266' y='104'>từng mục</text><text class='f-s' x='266' y='150'>Claude ghi</text><text class='f-s' x='266' y='170'>ngay khi chat</text></svg>",
+  "memsplit": "<svg viewBox='0 0 320 200' role='img' aria-label='Chat trong project A dùng memory project A và memory tài khoản, không dùng memory project B'><rect class='f-soft' x='8' y='8' width='304' height='40' rx='10'/><text class='f-s' x='160' y='28'>memory tài khoản</text><rect class='f-pk' x='8' y='100' width='140' height='46' rx='10'/><text class='f-pkt f-s' x='78' y='123'>memory project A</text><rect class='f-box f-dash' x='172' y='100' width='140' height='46' rx='10'/><text class='f-s' x='242' y='123'>memory project B</text><rect class='f-box' x='8' y='160' width='140' height='34' rx='8'/><text class='f-s' x='78' y='177'>chat trong A</text><path class='f-ar' d='M60 56V92'/><path class='f-ar' d='M78 146V154'/><text class='f-s' x='242' y='168'>✕ chat trong A</text><text class='f-s' x='242' y='186'>không đọc B</text></svg>",
+  "rag": "<svg viewBox='0 0 320 170' role='img' aria-label='File project nhiều gần đầy context: Claude tìm đoạn liên quan đưa vào context, sức chứa tăng tới 10 lần'><rect class='f-box' x='8' y='14' width='28' height='40' rx='4'/><rect class='f-box' x='42' y='14' width='28' height='40' rx='4'/><rect class='f-box' x='76' y='14' width='28' height='40' rx='4'/><rect class='f-box' x='8' y='64' width='28' height='40' rx='4'/><rect class='f-box' x='42' y='64' width='28' height='40' rx='4'/><rect class='f-box' x='76' y='64' width='28' height='40' rx='4'/><text class='f-s' x='56' y='130'>nhiều file</text><path class='f-ar' d='M112 60H140'/><rect class='f-soft' x='146' y='34' width='70' height='52' rx='10'/><text class='f-s' x='181' y='54'>tìm đoạn</text><text class='f-s' x='181' y='72'>liên quan</text><path class='f-ar' d='M216 60H236'/><rect class='f-box' x='242' y='20' width='70' height='80' rx='10'/><text class='f-s' x='277' y='40'>context</text><rect class='f-pk' x='254' y='52' width='46' height='12' rx='3'/><rect class='f-pk' x='254' y='72' width='46' height='12' rx='3'/><text class='f-s' x='220' y='130'>sức chứa tới ×10 (gói trả phí)</text></svg>",
+  "decide": "<svg viewBox='0 0 320 214' role='img' aria-label='Luật cho mọi việc: Instructions tài khoản; luật của 1 việc: Instructions project; tài liệu: file project; điều về bạn: memory; việc dở dang: chỗ để việc'><rect class='f-box' x='8' y='6' width='150' height='34' rx='8'/><text class='f-s' x='83' y='23'>Luật cho mọi việc</text><path class='f-ar' d='M158 23H176'/><rect class='f-pk' x='182' y='6' width='130' height='34' rx='8'/><text class='f-pkt f-s' x='247' y='23'>Instructions TK</text><rect class='f-box' x='8' y='48' width='150' height='34' rx='8'/><text class='f-s' x='83' y='65'>Luật của 1 việc</text><path class='f-ar' d='M158 65H176'/><rect class='f-pk' x='182' y='48' width='130' height='34' rx='8'/><text class='f-pkt f-s' x='247' y='65'>Instructions PJ</text><rect class='f-box' x='8' y='90' width='150' height='34' rx='8'/><text class='f-s' x='83' y='107'>Tài liệu</text><path class='f-ar' d='M158 107H176'/><rect class='f-pk' x='182' y='90' width='130' height='34' rx='8'/><text class='f-pkt f-s' x='247' y='107'>file project</text><rect class='f-box' x='8' y='132' width='150' height='34' rx='8'/><text class='f-s' x='83' y='149'>Điều về bạn</text><path class='f-ar' d='M158 149H176'/><rect class='f-pk' x='182' y='132' width='130' height='34' rx='8'/><text class='f-pkt f-s' x='247' y='149'>memory</text><rect class='f-box' x='8' y='174' width='150' height='34' rx='8'/><text class='f-s' x='83' y='191'>Việc dở dang</text><path class='f-ar' d='M158 191H176'/><rect class='f-pk' x='182' y='174' width='130' height='34' rx='8'/><text class='f-pkt f-s' x='247' y='191'>chỗ để việc</text></svg>"
  },
  "labels": {
   "TL": {
@@ -515,8 +522,207 @@
   {
    "id": "project-memory",
    "no": 3,
-   "status": "soon",
-   "title": "Project, memory và Instructions"
+   "status": "ready",
+   "title": "Project, memory và Instructions",
+   "lead": "Claude nhớ bạn qua 3 chỗ: [[Instructions for Claude]] (luật chung), [[project]] (hướng dẫn và file riêng của 1 việc) và [[memory]] (điều Claude tự ghi). Biết chỗ nào để gì thì đỡ phải nhắc lại.",
+   "flowTitle": "Mở 1 chat trong project, Claude nhận những gì",
+   "flowFig": "ctx3",
+   "flowSeq": "seq3",
+   "flow": [
+    {
+     "who": "Bạn",
+     "hl": [
+      "you",
+      "a1"
+     ],
+     "text": "① Mở chat mới trong project và gửi tin nhắn."
+    },
+    {
+     "who": "Harness",
+     "hl": [
+      "h",
+      "ctx",
+      "ins"
+     ],
+     "text": "② Đưa vào [[context]] [[Instructions for Claude]] của tài khoản: luật áp cho mọi chat của bạn."
+    },
+    {
+     "who": "Harness",
+     "hl": [
+      "pins",
+      "pfile"
+     ],
+     "text": "③ Thêm [[project instructions]] và file của project. File nhiều quá thì chỉ lấy đoạn liên quan ([[RAG]])."
+    },
+    {
+     "who": "Harness",
+     "hl": [
+      "mem",
+      "other"
+     ],
+     "text": "④ Thêm [[memory]] của project này và memory tài khoản. Memory của project khác thì không lấy."
+    },
+    {
+     "who": "Model",
+     "hl": [
+      "a2",
+      "m",
+      "a3"
+     ],
+     "text": "⑤ [[model]] đọc cả gói rồi trả lời. Trong lúc chat, Claude có thể ghi thêm memory."
+    },
+    {
+     "who": "Bạn",
+     "hl": [
+      "a6",
+      "you"
+     ],
+     "text": "⑥ Nhận câu trả lời. Chat khác trong project không tự thấy chat này: chỉ biết qua những gì đã lưu (project, memory), hoặc khi bạn bảo Claude tìm lại chat cũ."
+    }
+   ],
+   "sections": [
+    {
+     "h": "3 chỗ Claude đọc",
+     "label": "TL",
+     "fig": "where3",
+     "s": "[[Instructions for Claude]] áp cho mọi chat; [[project instructions]] chỉ áp cho chat trong project đó; file project là nền cho các chat của project.",
+     "list": [
+      "Instructions for Claude: Settings > Your Claude, mục Instructions (giao diện cũ: Account > Instructions for Claude).",
+      "Project instructions và file: đặt ở trang của từng project.",
+      "Chat này không tự thấy chat khác. Muốn dùng lại thì lưu vào project, để Claude ghi memory, hoặc bảo Claude tìm lại chat cũ (gói trả phí)."
+     ]
+    },
+    {
+     "h": "Memory: nhiều mục theo chủ đề",
+     "label": "TL",
+     "fig": "memtopics",
+     "s": "Claude ghi [[memory]] thành từng mục theo chủ đề ngay khi chat; bạn xem, sửa, xoá từng mục.",
+     "p": [
+      "Xem ở Settings > Your Claude, mục memory, nút Manage. Cũng có thể nói thẳng trong chat: nhớ, sửa hoặc quên điều gì.",
+      "Gói Pro, Max, Ultra: Claude định kỳ dọn memory (nối mục liên quan, gộp mục trùng, chuyển dòng cũ sang mục lịch sử), không tự thêm điều mới. Dòng bị bỏ giữ 30 ngày, muốn lấy lại thì phải xin trong 14 ngày.",
+      "Xoá toàn bộ (Reset memory) là mất hết, kể cả memory của mọi project, không lấy lại được.",
+      "Chủ đề nhạy cảm như sức khoẻ, chính trị không được lưu trừ khi bạn cho phép."
+     ]
+    },
+    {
+     "h": "Memory của project tách riêng",
+     "label": "TL",
+     "fig": "memsplit",
+     "s": "Chat trong 1 [[project]] dùng memory của project đó và memory tài khoản ([[account]]), không dùng memory của project khác.",
+     "p": [
+      "Memory mới sinh ra trong project được lưu vào project đó.",
+      "Muốn tách hẳn: tắt \"Use account memory\" ở mục Memory trên trang project.",
+      "Chat ẩn danh (biểu tượng con ma ở góc trên chat mới): không lưu lịch sử, không vào memory. Muốn chỉ tắt memory cho 1 chat thì chọn ở menu \"+\" trước tin nhắn đầu tiên."
+     ]
+    },
+    {
+     "h": "File nhiều: Claude tìm đoạn liên quan",
+     "label": "TL",
+     "fig": "rag",
+     "s": "File project gần đầy [[context window]] thì Claude tự chuyển sang lấy đoạn liên quan ([[RAG]]), sức chứa tăng tới 10 lần (gói trả phí).",
+     "p": [
+      "Tài liệu không nói chính xác lúc nào Claude chuyển chế độ, chỉ nói là khi gần giới hạn context."
+     ]
+    },
+    {
+     "h": "Sửa Instructions giữa chat thì sao",
+     "label": "Thử",
+     "s": "Sửa project instructions: chat đang mở nhận ngay ở lượt sau. Sửa Instructions for Claude: chat đang mở không thấy, chat mới mới thấy.",
+     "test": {
+      "d": "2026-11-29 (chat học 1 và 2; giờ: chưa ghi)",
+      "where": "claude.ai, chat trong project của chủ trang; thiết bị: chưa ghi",
+      "app": "chưa ghi",
+      "model": "Opus 5.5; [[effort]] High theo kế hoạch, chưa xác nhận",
+      "why": "Tài liệu (bài hỗ trợ 10185728, kiểm lại 01/12/2026) chỉ nói Instructions áp cho mọi chat, không nói khi nào có hiệu lực",
+      "result": "Project instructions: lưu xong, chat đang chạy thấy ngay ở lượt sau. Instructions for Claude: điền giữa chat 1 thì chat 1 không thấy; chat 2 mở sau đó thấy đủ. Mới thử 1 lần, nên \"chỉ chat mới mới thấy\" là suy ra"
+     }
+    },
+    {
+     "h": "Nên ghi vào đâu",
+     "label": "Suy ra",
+     "fig": "decide",
+     "s": "Luật cho mọi việc: Instructions for Claude. Luật của 1 việc: project instructions. Tài liệu: file project. Điều về bạn: memory. Việc dở dang: chỗ để việc.",
+     "p": [
+      "Instructions luôn được đưa vào mỗi chat, còn memory Claude chọn lọc khi dùng, nên luật quan trọng để ở Instructions chắc hơn. Đây là suy ra của Claude, chưa đo.",
+      "Chat mới không tự biết chat cũ đang làm dở gì: ghi việc dở dang ở chỗ để việc (bảng việc, file) và mở chat mới bằng 1 câu mở đầu trỏ tới đó. Đây là cách chủ trang đang làm.",
+      "Claude vẫn có thể bỏ sót quy tắc dù đã ghi. Quy tắc mà sai là mất nhiều (vd. không được xoá file) thì nên có cách kiểm khác ngoài lời dặn."
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Bạn muốn mọi chat, kể cả chat ngoài project, đều trả lời bằng tiếng Việt. Đặt ở đâu chắc nhất?",
+     "a": [
+      "Instructions của 1 project",
+      "Nói \"nhớ nhé\" một lần để Claude ghi vào memory",
+      "Instructions for Claude của tài khoản",
+      "Một file trong project"
+     ],
+     "ok": 2,
+     "why": "Instructions for Claude áp cho mọi chat. Project instructions và file chỉ áp trong project đó; memory thì Claude chọn lọc khi dùng."
+    },
+    {
+     "q": "Bạn có 2 project \"Học tiếng Anh\" và \"Nấu ăn\". Trong 1 chat của \"Nấu ăn\", bạn hỏi \"tuần trước tôi học từ mới nào?\" và Claude không biết. Vì sao?",
+     "a": [
+      "Chat trong \"Nấu ăn\" không dùng memory của project \"Học tiếng Anh\"",
+      "Claude đã tự xoá memory sau 7 ngày",
+      "Model quên vì effort thấp",
+      "Memory chỉ chạy trên app máy tính"
+     ],
+     "ok": 0,
+     "why": "Mỗi project có memory riêng; chat trong project chỉ dùng memory của chính project đó và memory tài khoản."
+    },
+    {
+     "q": "Giữa 1 chat dài, bạn sửa ô Instructions for Claude. Lượt sau Claude vẫn làm theo luật cũ. Nên thử gì trước?",
+     "a": [
+      "Gửi lại đúng tin nhắn đó",
+      "Mở 1 chat mới",
+      "Xoá toàn bộ memory",
+      "Tăng effort lên Max"
+     ],
+     "ok": 1,
+     "why": "Lần thử của chủ trang: chat đang mở không thấy Instructions tài khoản vừa sửa, chat mới thì thấy. Xoá memory là mất hết và không lấy lại được."
+    },
+    {
+     "q": "Bạn bảo Claude \"quên chuyện tôi đổi việc\". Muốn tự kiểm đã xoá thật, xem ở đâu?",
+     "a": [
+      "Lịch sử chat",
+      "File trong project",
+      "Ô Instructions for Claude",
+      "Settings > Your Claude, mục memory, nút Manage"
+     ],
+     "ok": 3,
+     "why": "Memory hiện thành từng mục theo chủ đề ở Settings > Your Claude; bạn đọc, sửa, xoá từng mục ở đó."
+    },
+    {
+     "q": "Project của bạn có rất nhiều file, gần đầy context, nhưng Claude vẫn trả lời đúng ý trong 1 file. Vì sao?",
+     "a": [
+      "Claude đọc hết mọi file mỗi lượt",
+      "Claude tự chuyển sang lấy đoạn liên quan (RAG)",
+      "File thừa bị tự xoá",
+      "Claude chỉ đọc file mới nhất"
+     ],
+     "ok": 1,
+     "why": "Gần giới hạn context, project (gói trả phí) tự bật RAG: tìm đoạn liên quan thay vì nạp hết, sức chứa tăng tới 10 lần."
+    }
+   ],
+   "sources": [
+    {
+     "t": "Chat search và memory (support 11817273): memory theo chủ đề, memory project, chat ẩn danh",
+     "u": "https://support.claude.com/en/articles/11817273",
+     "d": "2026-12-01"
+    },
+    {
+     "t": "What are projects (support 9517075): file, instructions, RAG tới 10 lần",
+     "u": "https://support.claude.com/en/articles/9517075-what-are-projects",
+     "d": "2026-12-01"
+    },
+    {
+     "t": "Personalization features (support 10185728): Instructions for Claude, project instructions",
+     "u": "https://support.claude.com/en/articles/10185728",
+     "d": "2026-12-01"
+    }
+   ]
   },
   {
    "id": "artifact",
@@ -647,9 +853,33 @@
    "t": "built-in browser",
    "vi": "Trình duyệt tích hợp (tạm dịch). Trình duyệt nằm trong app Claude trên máy tính để Claude làm việc trên web; đăng nhập riêng, tách khỏi trình duyệt của bạn.",
    "ex": "Như một trình duyệt thứ hai chỉ Claude dùng."
+  },
+  {
+   "t": "memory",
+   "vi": "Bộ nhớ (tạm dịch). Những điều Claude tự ghi lại từ các chat để dùng ở chat sau, lưu thành từng mục theo chủ đề; mỗi project có memory riêng.",
+   "ex": "Như cuốn sổ tay Claude ghi về bạn, bạn mở ra sửa được."
+  },
+  {
+   "t": "Instructions for Claude",
+   "vi": "Chỉ dẫn cho Claude (tạm dịch). Ô chỉ dẫn của tài khoản (Settings > Your Claude), áp cho mọi chat.",
+   "ex": "Như nội quy chung dán ở cửa."
+  },
+  {
+   "t": "project instructions",
+   "vi": "Chỉ dẫn của dự án (tạm dịch). Chỉ dẫn đặt cho 1 project, áp cho mọi chat trong project đó.",
+   "ex": "Như ghi chú dán trên bìa 1 tập hồ sơ."
+  },
+  {
+   "t": "RAG",
+   "vi": "Sinh có tăng cường truy xuất (tạm dịch). Cách lấy đoạn liên quan từ kho tài liệu đưa vào context, thay vì nạp hết.",
+   "ex": "Như tra mục lục rồi chỉ mở đúng trang cần."
   }
  ],
  "changelog": [
+  {
+   "d": "2026-12-01",
+   "n": "0.6.0: thêm bài 3 (project, memory và Instructions): sơ đồ \"mở 1 chat trong project, Claude nhận những gì\" (cùng kiểu bài 1, 2), hình \"cả 6 bước\", 6 hình cho từng mục, quiz 5 câu tình huống; thêm thuật ngữ memory, Instructions for Claude, project instructions, RAG."
+  },
   {
    "d": "2026-12-01",
    "n": "0.5.0: bài 2 sửa theo tiêu chí xong của trang: vẽ lại sơ đồ cùng kiểu bài 1 (Bạn, Harness, Model, tool; khung nét đứt = vòng lặp), thêm hình \"Xem cả 6 bước\", thêm mục connector và MCP (hình ổ cắm chuẩn), thêm hình cho 2 mục còn thiếu. Thêm bản dịch cho 11 thuật ngữ cũ và 5 thuật ngữ mới (MCP, connector, cache, code execution, built-in browser). Bài 1: chữ trong hình \"cả 6 bước\" to hơn trên điện thoại; ví dụ trong bài và quiz đổi sang ví dụ chung."
