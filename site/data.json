@@ -40,7 +40,7 @@
   "loop6": "<svg class='v' viewBox='0 0 320 330' role='img' aria-label='Sơ đồ dọc: Bạn, Harness, Model và Google Drive, sáng theo từng bước'><rect class='f-box n' data-k='you' x='50' y='10' width='120' height='56' rx='12'/><text x='110' y='38'>Bạn</text><rect class='f-soft n' data-k='h' x='20' y='110' width='180' height='110' rx='14'/><text x='110' y='165'>Harness</text><rect class='f-pk n' data-k='m' x='50' y='264' width='120' height='56' rx='12'/><text class='f-pkt' x='110' y='292'>Model</text><rect class='f-box n' data-k='t' x='226' y='138' width='86' height='56' rx='10'/><text class='f-s' x='269' y='156'>Google</text><text class='f-s' x='269' y='176'>Drive</text><path class='f-ar n' data-k='a1' d='M90 66V102'/><path class='f-ar n' data-k='a6' d='M130 110V74'/><path class='f-ar n' data-k='a2' d='M90 220V256'/><path class='f-ar n' data-k='a3' d='M130 264V228'/><path class='f-ar n' data-k='a4' d='M200 152H218'/><path class='f-ar n' data-k='a5' d='M226 182H208'/></svg><svg class='h' viewBox='0 0 640 270' role='img' aria-label='Sơ đồ: Bạn, Harness, Model và Google Drive, sáng theo từng bước'><rect class='f-box n' data-k='you' x='16' y='80' width='120' height='80' rx='12'/><text x='76' y='120'>Bạn</text><rect class='f-soft n' data-k='h' x='216' y='30' width='208' height='150' rx='14'/><text x='320' y='105'>Harness</text><rect class='f-pk n' data-k='m' x='504' y='80' width='120' height='80' rx='12'/><text class='f-pkt' x='564' y='120'>Model</text><rect class='f-box n' data-k='t' x='250' y='212' width='140' height='46' rx='10'/><text class='f-s' x='320' y='235'>Google Drive</text><path class='f-ar n' data-k='a1' d='M136 100H208'/><path class='f-ar n' data-k='a6' d='M216 140H144'/><path class='f-ar n' data-k='a2' d='M424 100H496'/><path class='f-ar n' data-k='a3' d='M504 140H432'/><path class='f-ar n' data-k='a4' d='M300 180V204'/><path class='f-ar n' data-k='a5' d='M340 212V188'/></svg>",
   "seq6": "<svg viewBox='0 0 370 568' role='img' aria-label='Sequence diagram: Bạn, Harness, Model, Google Drive theo 7 bước: nhờ gửi file, gửi việc kèm tool, xin gửi file, lần đầu hỏi bạn và bạn đồng ý, gửi file sang Google Drive và nhận kết quả, model đọc kết quả và viết câu trả lời, bạn nhận câu trả lời'><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M45 58V552'/><rect class='f-box' x='3' y='10' width='84' height='46' rx='10'/><text x='45' y='34'>Bạn</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M140 58V552'/><rect class='f-soft' x='98' y='10' width='84' height='46' rx='10'/><text x='140' y='34'>Harness</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M235 58V552'/><rect class='f-pk' x='193' y='10' width='84' height='46' rx='10'/><text class='f-pkt' x='235' y='34'>Model</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M325 58V552'/><rect class='f-box' x='283' y='10' width='84' height='46' rx='10'/><text x='325' y='25' style='font-size:15px'>Google</text><text x='325' y='43' style='font-size:15px'>Drive</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M58 104H134'/><circle cx='45' cy='104' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='45' y='105'>1</text><text x='92.5' y='89' style='font-size:15px;font-weight:400'>nhờ gửi</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 156H229'/><circle cx='140' cy='156' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='157'>2</text><text x='187.5' y='141' style='font-size:15px;font-weight:400'>việc + tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M222 208H146'/><circle cx='235' cy='208' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='235' y='209'>3</text><text x='187.5' y='193' style='font-size:15px;font-weight:400'>xin gửi file</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M127 260H51'/><circle cx='140' cy='260' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='261'>4</text><text x='92.5' y='245' style='font-size:15px;font-weight:400'>hỏi lần đầu</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M58 304H134'/><circle cx='45' cy='304' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='45' y='305'>4</text><text x='92.5' y='289' style='font-size:15px;font-weight:400'>đồng ý</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 356H319'/><circle cx='140' cy='356' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='357'>5</text><text x='232.5' y='341' style='font-size:15px;font-weight:400'>gửi file</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M312 404H146'/><circle cx='325' cy='404' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='325' y='405'>5</text><text x='232.5' y='389' style='font-size:15px;font-weight:400'>kết quả</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 456H229'/><circle cx='140' cy='456' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='457'>6</text><text x='187.5' y='441' style='font-size:15px;font-weight:400'>kết quả</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M222 500H146'/><circle cx='235' cy='500' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='235' y='501'>6</text><text x='187.5' y='485' style='font-size:15px;font-weight:400'>câu trả lời</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M127 544H51'/><circle cx='140' cy='544' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='545'>7</text><text x='92.5' y='529' style='font-size:15px;font-weight:400'>trả lời</text></svg>",
   "dir6": "<svg viewBox='0 0 320 150' role='img' aria-label='Gửi: file trong chat (bạn đính kèm hoặc Claude làm ra) đi sang app đã kết nối. Lưu: file trong app đi vào chat để Claude mở'><rect class='f-box' x='8' y='20' width='110' height='110' rx='12'/><text class='f-s' x='63' y='66'>chat với</text><text class='f-s' x='63' y='86'>Claude</text><rect class='f-em' x='202' y='20' width='110' height='110' rx='12'/><text class='f-dk f-s' x='257' y='66'>app đã</text><text class='f-dk f-s' x='257' y='86'>kết nối</text><path class='f-ar' d='M118 52H194'/><text class='f-s' x='160' y='40'>gửi</text><path class='f-ar' d='M202 108H126'/><text class='f-s' x='160' y='128'>lưu</text></svg>",
-  "where6": "<svg viewBox='0 0 320 190' role='img' aria-label='Chạy được: chat trên web, app máy tính, app điện thoại, Claude Code. Không chạy: chat ẩn danh, tác vụ theo lịch, phiên Claude Code mở bằng điều khiển từ xa'><text class='f-s' x='80' y='14'>chạy được</text><text class='f-s' x='240' y='14'>không chạy</text><g><rect class='f-box' x='8' y='28' width='144' height='34' rx='8'/><text class='f-s' x='80' y='45'>chat trên web</text></g><g><rect class='f-box' x='8' y='68' width='144' height='34' rx='8'/><text class='f-s' x='80' y='85'>app máy tính</text></g><g><rect class='f-box' x='8' y='108' width='144' height='34' rx='8'/><text class='f-s' x='80' y='125'>app điện thoại</text></g><g><rect class='f-box' x='8' y='148' width='144' height='34' rx='8'/><text class='f-s' x='80' y='165'>Claude Code</text></g><g style='opacity:.55'><rect class='f-box' x='168' y='28' width='144' height='34' rx='8'/><text class='f-s' x='240' y='45'>✕ chat ẩn danh</text></g><g style='opacity:.55'><rect class='f-box' x='168' y='68' width='144' height='34' rx='8'/><text class='f-s' x='240' y='85'>✕ tác vụ theo lịch</text></g><g style='opacity:.55'><rect class='f-box' x='168' y='108' width='144' height='34' rx='8'/><text class='f-s' x='240' y='125'>✕ điều khiển từ xa</text></g></svg>",
+  "where6": "<svg viewBox='0 0 320 190' role='img' aria-label='Chạy được: chat trên web, app máy tính, app điện thoại, Claude Code. Không chạy: chat ẩn danh, scheduled task, phiên Claude Code mở bằng điều khiển từ xa'><text class='f-s' x='80' y='14'>chạy được</text><text class='f-s' x='240' y='14'>không chạy</text><g><rect class='f-box' x='8' y='28' width='144' height='34' rx='8'/><text class='f-s' x='80' y='45'>chat trên web</text></g><g><rect class='f-box' x='8' y='68' width='144' height='34' rx='8'/><text class='f-s' x='80' y='85'>app máy tính</text></g><g><rect class='f-box' x='8' y='108' width='144' height='34' rx='8'/><text class='f-s' x='80' y='125'>app điện thoại</text></g><g><rect class='f-box' x='8' y='148' width='144' height='34' rx='8'/><text class='f-s' x='80' y='165'>Claude Code</text></g><g style='opacity:.55'><rect class='f-box' x='168' y='28' width='144' height='34' rx='8'/><text class='f-s' x='240' y='45'>✕ chat ẩn danh</text></g><g style='opacity:.55'><rect class='f-box' x='168' y='68' width='144' height='34' rx='8'/><text class='f-s' x='240' y='85'>✕ scheduled task</text></g><g style='opacity:.55'><rect class='f-box' x='168' y='108' width='144' height='34' rx='8'/><text class='f-s' x='240' y='125'>✕ điều khiển từ xa</text></g></svg>",
   "ask6": "<svg viewBox='0 0 320 150' role='img' aria-label='Lần gửi đầu tới mỗi app: Claude luôn hỏi bạn, kể cả khi bật Auto hay Always allow. Các lần sau: tuỳ quyền của tool'><rect class='f-box' x='8' y='8' width='130' height='60' rx='10'/><text class='f-s' x='73' y='32'>lần đầu</text><text class='f-s' x='73' y='50'>tới mỗi app</text><path class='f-ar' d='M138 38H176'/><rect class='f-em' x='182' y='8' width='130' height='60' rx='10'/><text class='f-dk f-s' x='247' y='32'>luôn hỏi</text><text class='f-dk f-s' x='247' y='50'>bạn</text><rect class='f-box' x='8' y='82' width='130' height='60' rx='10'/><text class='f-s' x='73' y='106'>các lần</text><text class='f-s' x='73' y='124'>sau</text><path class='f-ar' d='M138 112H176'/><rect class='f-box' x='182' y='82' width='130' height='60' rx='10'/><text class='f-s' x='247' y='106'>tuỳ quyền</text><text class='f-s' x='247' y='124'>của tool</text></svg>",
   "app6": "<svg viewBox='0 0 340 92' role='img' aria-label='App trong danh bạ connector, nhà phát triển đã thêm hỗ trợ file: gửi, lưu được. Connector hay MCP bạn tự thêm: không dùng được tính năng này'><g><rect class='f-box' x='8' y='6' width='150' height='34' rx='8'/><text class='f-s' x='83' y='23'>app trong danh bạ</text><path class='f-ar' d='M158 23H172'/><rect class='f-em' x='178' y='6' width='154' height='34' rx='8'/><text class='f-dk f-s' x='255' y='23'>hỗ trợ file: được</text></g><g style='opacity:.55'><rect class='f-box' x='8' y='50' width='150' height='34' rx='8'/><text class='f-s' x='83' y='67'>connector tự thêm</text><path class='f-ar' d='M158 67H172'/><rect class='f-box' x='178' y='50' width='154' height='34' rx='8'/><text class='f-s' x='255' y='67'>✕ không dùng được</text></g></svg>",
   "keep6": "<svg viewBox='0 0 340 150' role='img' aria-label='File đi từ chat qua máy chủ Anthropic (giữ tạm bản sao mã hoá) sang app. Xoá chat thì file trong app vẫn còn'><rect class='f-box' x='8' y='8' width='80' height='56' rx='10'/><text class='f-s' x='48' y='36'>chat</text><path class='f-ar' d='M88 36H112'/><rect class='f-box' x='118' y='8' width='120' height='56' rx='10'/><text class='f-s' x='178' y='28'>máy chủ</text><text class='f-s' x='178' y='46'>Anthropic</text><path class='f-ar' d='M238 36H258'/><rect class='f-em' x='264' y='8' width='68' height='56' rx='10'/><text class='f-dk f-s' x='298' y='36'>app</text><text class='f-s' x='178' y='84'>giữ tạm 1 bản sao mã hoá</text><g style='opacity:.55'><rect class='f-box' x='8' y='100' width='80' height='40' rx='10'/><text class='f-s' x='48' y='120'>✕ xoá chat</text></g><path class='f-ar' d='M88 120H258'/><rect class='f-em' x='264' y='100' width='68' height='40' rx='10'/><text class='f-dk f-s' x='298' y='120'>file còn</text></svg>",
@@ -1209,10 +1209,10 @@
    "status": "ready",
    "title": "Gửi và lưu file qua app kết nối",
    "lead": "Với 1 số [[connector]], Claude gửi được file trong chat (file bạn đính kèm hoặc file Claude làm ra) sang app đã kết nối, hoặc lưu file từ app vào chat để mở. Tính năng đang thử nghiệm và mở dần, nên có thể chưa tới tài khoản của bạn.",
-   "flowTitle": "Claude gửi 1 file lên Google Drive như thế nào",
+   "flowTitle": "Claude gửi 1 file sang app đã kết nối (ví dụ Google Drive)",
    "flowFig": "loop6",
    "flowSeq": "seq6",
-   "flowSeqNote": "Số trong vòng tròn = số bước ở trên. Bước ④ (hỏi bạn) chắc chắn có ở lần gửi đầu tới mỗi app; các lần sau tuỳ quyền của tool. Bài này không có vòng lặp.",
+   "flowSeqNote": "Số trong vòng tròn = số bước ở trên. Google Drive chỉ là ví dụ: tài liệu không kể tên app nào đã hỗ trợ. Tài liệu nói lần gửi đầu tới mỗi app luôn có bước ④ (hỏi bạn); các lần sau tuỳ quyền của tool. Bài này không có vòng lặp.",
    "flow": [
     {
      "who": "Bạn",
@@ -1306,7 +1306,7 @@
      "s": "Chỉ app nằm trong danh bạ connector của Claude và đã được nhà phát triển thêm khả năng nhận, gửi file; [[connector]] hay [[MCP]] bạn tự thêm thì không.",
      "p": [
       "Bài hỗ trợ không liệt kê app nào đã hỗ trợ.",
-      "Riêng Google Drive: bài hỗ trợ về connector Google ghi Claude lưu được file nó làm ra thẳng vào Drive, cần bật 2 tính năng chạy mã và tạo file."
+      "Bài hỗ trợ về connector Google có ghi Claude lưu được file nó làm ra thẳng vào Drive (cần bật 2 tính năng chạy mã và tạo file), nhưng không nói đó là tính năng gửi file đang thử nghiệm ở bài này."
      ]
     },
     {
@@ -1315,25 +1315,25 @@
      "fig": "ask6",
      "s": "Lần đầu gửi file tới mỗi app, Claude luôn hỏi bạn, kể cả khi bạn đã bật chế độ Auto hay để quyền của tool là Always allow; các lần sau tuỳ quyền bạn đặt.",
      "list": [
-      "Chế độ Auto (chọn ở ô cạnh ô nhập chat): Claude làm tiếp không dừng hỏi từng bước, có lớp kiểm tra an toàn chặn việc nguy hiểm và dừng hỏi bạn khi cần (bài hỗ trợ về quyền của Claude in Chrome).",
-      "Với Google Drive, bài hỗ trợ về connector Google ghi: chia sẻ, chuyển chỗ, bỏ vào thùng rác file Drive mặc định đều cần bạn duyệt, trừ khi ở chế độ Auto."
+      "Chế độ Auto (chọn ở menu thả xuống trên ô nhập chat, trong Claude in Chrome và app Claude trên máy tính): Claude làm tiếp không dừng hỏi từng bước, có lớp kiểm tra an toàn chặn việc nguy hiểm và dừng hỏi bạn khi cần (bài hỗ trợ về quyền của Claude in Chrome).",
+      "Với Google Drive, bài hỗ trợ về connector Google ghi: ngoài chế độ Auto, chia sẻ, chuyển chỗ, bỏ vào thùng rác file Drive mặc định đều hỏi bạn trước; ở chế độ Auto các việc này có thể chạy không hỏi, trừ khi lớp kiểm tra tự động coi là rủi ro hoặc tổ chức bắt duyệt (lớp kiểm tra có thể sót). Muốn tự duyệt thì dùng chế độ Manual hoặc để quyền của tool là Always ask."
      ]
     },
     {
      "h": "Thử gửi 1 file lên Google Drive",
      "label": "Thử",
-     "s": "Gửi file thử lên Google Drive ở chế độ Auto: không hiện hộp hỏi nào, trái với tài liệu; còn bỏ file vào thùng rác thì có hỏi vì quyền của tool đó là Always ask.",
+     "s": "Gửi file thử lên Google Drive ở chế độ Auto: không hiện hộp hỏi, chưa biết có lệch tài liệu không (xem kết quả); bỏ file vào thùng rác thì có hỏi, khớp với quyền Always ask của tool đó.",
      "p": [
-      "Trang quyền của connector Google Drive (claude.ai > Plugins > Google Drive > Permissions, xem 01/12) ghi: ở chế độ Auto, tool để Needs approval có thể chạy không hỏi; muốn hỏi cả ở chế độ Auto thì chọn Always ask. Trên tài khoản chủ trang, tạo file đang là Needs approval, bỏ thùng rác là Always ask: khớp điều thấy.",
+      "Trang quyền của connector Google Drive (claude.ai > Plugins > Google Drive > Permissions, xem 01/12) ghi: ở chế độ Auto, tool để Needs approval có thể chạy không hỏi; muốn hỏi cả ở chế độ Auto thì chọn Always ask. Trên tài khoản chủ trang, tạo file đang là Needs approval, bỏ thùng rác là Always ask. Bài hỗ trợ về connector Google cũng khuyên chọn Always ask nếu muốn tự duyệt.",
       "File thử đã nằm trong thùng rác Drive, lấy lại được."
      ],
      "test": {
       "d": "2026-12-01 22:20–22:26",
-      "where": "Chat Claude chạy trên máy chủ (chế độ Auto) gọi tool tạo file của [[connector]] Google Drive, đưa file bằng tham chiếu, không gõ nội dung vào chat; chủ trang nhìn hộp hỏi trên app Claude cho Mac. Chưa chắc đây đúng là tính năng gửi file tài liệu tả",
+      "where": "Chat Claude chạy trên máy chủ, mở từ app Claude cho Mac, chế độ Auto (chưa rõ thuộc loại phiên nào tài liệu kể); gọi tool tạo file của [[connector]] Google Drive, đưa file bằng tham chiếu, không gõ nội dung vào chat; chủ trang nhìn hộp hỏi trên app Claude cho Mac. Chưa chắc đây đúng là tính năng gửi file tài liệu tả",
       "app": "Claude/6.28899.6",
       "model": "Opus 5.5; [[effort]] High theo kế hoạch, chưa xác nhận",
       "why": "Chủ trang đoán \"không hỏi vì đã qua lần đầu\" (lần thử 29/11). Bài hỗ trợ 18534325: lần đầu gửi file tới mỗi app luôn hỏi, kể cả ở chế độ Auto",
-      "result": "2 lần gửi 1 file chữ nhỏ lên Drive: không có hộp hỏi (gửi xong sau khoảng 4 giây); tải về so mã băm (sha256) thì trùng hoàn toàn. Bỏ file vào thùng rác: có hộp hỏi, chủ trang bấm cho phép (bước này mất khoảng 49 giây). Đoán đúng phần \"không hỏi\", nhưng lý do chưa chắc: lần gửi đầu ngày 29/11 cũng không thấy hộp hỏi. Chưa kết luận vì chưa biết tính năng thử nghiệm đã tới tài khoản chưa, và cách gửi trong phiên này có phải tính năng đó không"
+      "result": "Lần 22:20 (gửi rồi bỏ thùng rác liền nhau): chủ trang thấy 1 hộp hỏi nhưng không rõ của bước nào; tải về so mã băm (sha256) thì trùng hoàn toàn. Làm lại 22:25, tách từng bước, ghi giờ trước và sau: gửi không có hộp hỏi (xong sau khoảng 4 giây); bỏ thùng rác có hộp hỏi, chủ trang bấm cho phép (bước này mất khoảng 49 giây). Đoán đúng phần \"không hỏi\", nhưng lý do chưa chắc: lần gửi đầu ngày 29/11 cũng không thấy hộp hỏi. Chưa kết luận vì chưa biết tính năng thử nghiệm đã tới tài khoản chưa, và cách gửi trong phiên này có phải tính năng đó không"
      }
     },
     {
@@ -1360,53 +1360,53 @@
    ],
    "quiz": [
     {
-     "q": "Chiều nay bạn muốn Claude tự gửi báo cáo tuần lên Google Drive mỗi thứ Hai, bằng 1 tác vụ theo lịch. Theo tài liệu, việc này thế nào?",
+     "q": "Bạn muốn mỗi thứ Hai 1 scheduled task tự gửi báo cáo tuần lên Google Drive qua tính năng gửi file. Theo tài liệu, điều gì xảy ra?",
      "a": [
-      "Chạy được, giống chat thường",
-      "Không chạy: tác vụ theo lịch không gửi, lưu file qua app",
-      "Chạy được nếu bật chế độ Auto",
-      "Chỉ chạy trên app điện thoại"
+      "Chạy được, như chat thường",
+      "Không chạy được ở scheduled task",
+      "Chạy được nếu quyền tool là Always allow",
+      "Chạy được nếu bật chế độ Auto"
      ],
      "ok": 1,
-     "why": "Bài hỗ trợ 18534325 ghi gửi và lưu file qua app không chạy ở tác vụ theo lịch, chat ẩn danh và phiên điều khiển từ xa. Chế độ Auto không đổi điều này; app điện thoại là nơi chạy được, không phải nơi duy nhất."
+     "why": "Bài hỗ trợ 18534325 ghi gửi và lưu file qua app không chạy ở scheduled task, chat ẩn danh và phiên điều khiển từ xa. Quyền Always allow hay chế độ Auto chỉ đổi chuyện có hỏi bạn không, không làm tính năng này chạy ở scheduled task."
     },
     {
-     "q": "Bạn bật chế độ Auto rồi nhờ Claude gửi 1 file lên 1 app vừa kết nối, lần đầu tiên. Điều gì xảy ra theo tài liệu?",
+     "q": "Bạn bật chế độ Auto rồi nhờ Claude gửi 1 file lên 1 app vừa kết nối, lần đầu tiên. Theo tài liệu, điều gì xảy ra?",
      "a": [
-      "Gửi luôn, không hỏi, vì đang ở chế độ Auto",
-      "Không gửi được vì chế độ Auto chặn mọi việc gửi file",
-      "Claude vẫn hỏi bạn trước lần gửi đầu tới app này",
+      "Gửi luôn vì đang ở chế độ Auto",
+      "Bị chặn vì chế độ Auto chặn việc gửi file",
+      "Claude hỏi bạn trước lần gửi đầu này",
       "Phải tắt chế độ Auto rồi mới gửi"
      ],
      "ok": 2,
-     "why": "Tài liệu: lần đầu gửi tới mỗi app Claude luôn hỏi, kể cả ở chế độ Auto hay Always allow. Chế độ Auto không chặn mọi việc gửi, cũng không cần tắt."
+     "why": "Tài liệu: lần đầu gửi tới mỗi app Claude luôn hỏi, kể cả ở chế độ Auto hay Always allow. Chế độ Auto không chặn mọi việc gửi file, cũng không cần tắt."
     },
     {
-     "q": "Đồng nghiệp tự dựng 1 kết nối [[MCP]] tới kho file của công ty và thêm vào Claude. Bạn nhờ Claude gửi file vào đó qua tính năng gửi file. Theo tài liệu?",
+     "q": "Đồng nghiệp tự dựng 1 kết nối MCP tới kho file của công ty và thêm vào Claude. Bạn nhờ Claude gửi file vào đó qua tính năng gửi file. Theo tài liệu, điều gì xảy ra?",
      "a": [
-      "Gửi được, như mọi connector",
-      "Không dùng được tính năng này: chỉ app trong danh bạ đã thêm hỗ trợ file",
-      "Gửi được nếu file dưới 400 MB",
-      "Gửi được nếu bạn là chủ tổ chức"
+      "Gửi được như mọi connector khác",
+      "Không dùng được vì không phải app trong danh bạ",
+      "Gửi được nếu kết nối có tool tạo file",
+      "Gửi được nếu bạn duyệt lần gửi đầu"
      ],
      "ok": 1,
-     "why": "Tài liệu: connector và MCP bạn tự thêm không dùng được tính năng gửi, lưu file; app phải nằm trong danh bạ và nhà phát triển đã thêm hỗ trợ file. Cỡ file hay vai trò không đổi điều này."
+     "why": "Tài liệu: connector và MCP bạn tự thêm không dùng được tính năng gửi, lưu file; app phải nằm trong danh bạ connector và nhà phát triển đã thêm hỗ trợ file. Có tool tạo file hay bạn đồng ý lần đầu cũng không đổi điều kiện này."
     },
     {
-     "q": "Bạn nhờ Claude gửi cả thư mục \"Hồ sơ\" gồm 12 file lên app đã kết nối. Theo tài liệu, cần làm gì?",
+     "q": "Trong chat, bạn nhờ Claude gửi cả thư mục \"Hồ sơ\" gồm 12 file nhỏ lên app đã kết nối. Theo tài liệu, làm thế nào?",
      "a": [
-      "Gửi nguyên thư mục là được",
-      "Nén thành 1 file là chắc chắn gửi được",
-      "Không cần làm gì, Claude tự chia",
-      "Gửi từng file, mỗi lần tối đa 10 file, tổng tối đa 500 MB"
+      "Gửi nguyên thư mục trong 1 lần",
+      "Nén cả thư mục thành 1 file rồi gửi",
+      "Để Claude tự chia thư mục ra",
+      "Chia ra gửi ít nhất 2 lần, mỗi lần tối đa 10 file"
      ],
      "ok": 3,
-     "why": "Tài liệu: không gửi được thư mục; chat gửi tối đa 10 file mỗi lần, tổng 500 MB. Nén thành 1 file chưa chắc được vì app có thể chỉ nhận 1 số loại file; tài liệu không nói Claude tự chia."
+     "why": "Tài liệu: không gửi được thư mục; trong chat mỗi lần gửi tối đa 10 file, tổng 500 MB. Nén thành 1 file chưa chắc được vì app có thể chỉ nhận 1 số loại file; tài liệu không nói Claude tự chia."
     },
     {
      "q": "Bạn đã gửi 1 file lên Google Drive trong 1 chat, sau đó xoá chat đó. File trên Drive thì sao?",
      "a": [
-      "Vẫn còn trên Drive: xoá chat không xoá file bên app",
+      "Vẫn còn trên Drive",
       "Bị xoá theo chat",
       "Bị xoá sau 5 phút",
       "Chuyển vào thùng rác Drive"
