@@ -36,6 +36,31 @@ Mỗi dòng là 1 góp ý đã nhận. Góp ý mới: thêm dòng ở đây **ng
 - Thiết kế: kiểu tờ hướng dẫn sử dụng (dải emerald, hộp bài màu hồng nhạt), font Schibsted Grotesk, có giao diện tối. Chưa xử lý: CSS `light-dark()` không chạy trên Safari dưới 17.5.
 
 ## Cách sửa (mỗi chat học)
+Sơ đồ luồng (đổi quy trình thì sửa sơ đồ trong cùng commit; audit kiểm sơ đồ khớp các bước dưới):
+
+```mermaid
+flowchart LR
+  subgraph GH["GitHub"]
+    R["Repo public<br/>site/ · PROCESS.md · check.py"]
+    CI["GitHub Actions<br/>chạy check.py mỗi push"]
+  end
+  subgraph WS["Chat Claude (workspace cloud)"]
+    C["Bản clone<br/>sửa data.json · check.py"]
+  end
+  subgraph CA["claude.ai"]
+    A["Artifact trang học<br/>bản live"]
+    U["Chủ trang + người đọc<br/>đọc, comment"]
+  end
+  R -- "① clone" --> C
+  A -- "② so sha256 (list_files)" --> C
+  C -- "④ push" --> R
+  R --> CI
+  C -- "⑤ publish_files" --> A
+  A --> U
+  U -. "comment gửi Claude:<br/>phiên Task có thể đăng thẳng lên artifact (repo bị cũ)" .-> A
+```
+Phần chỉ chủ trang làm: xác thực GitHub ("Confirm access"), đổi quyền chia sẻ trang, bấm cho phép quyền. Bước ③ là sửa + chạy `check.py` trong bản clone.
+
 1. **Lấy bản mới nhất**: clone repo (chat Claude: `add_repo` access push trước, nếu không push bị từ chối). So `sha256sum site/*` với `list_files` của artifact. Lệch (có bản được đăng thẳng lên artifact, vd. phiên Task do comment đánh thức) → lấy bản live bằng `read_file` với `paths` ra thư mục tạm, `diff` với `site/`, chỉ đưa thay đổi thật vào repo (commit riêng "Đồng bộ bản live"); **không chép đè cả file**: bản live có thể còn chữ riêng tư mà repo public đã bỏ (chủ trang ghi các chỗ lệch đã biết trong sổ riêng).
 2. **Sửa**: `site/data.json`; sửa nhiều chỗ thì viết script Python, không sửa tay từng chỗ. Tăng `version`, sửa `updated`, thêm 1 dòng `changelog`. Đổi bài từ `soon` sang `ready` khi đủ nội dung. Thêm ý vào hình đã có: vẽ lại cả hình (D10).
 3. **Kiểm**: `python3 check.py site`; còn FAIL thì không đăng. Playwright chụp riêng khung sơ đồ ở từng bước (`locator('.flow').screenshot`) để xem bằng mắt. Nút/link đi ra ngoài trang (mở chat claude.ai, chép clipboard) phải thử trong khung artifact thật, Playwright không thay được.
