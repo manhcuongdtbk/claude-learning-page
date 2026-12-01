@@ -15,10 +15,10 @@ def W(m): warns.append(m)
 
 # Chỉ tên riêng, nhãn giao diện và từ tiếng Việt không dấu hay gặp. KHÔNG thêm thuật ngữ (tool, model, harness…) vào đây.
 OK_WORDS = set('''Claude Anthropic Mac Android iOS Google Drive Notion Jira Settings Usage General Capabilities Help Center
-Opus Sonnet Haiku Fable Code Academy USB-C claude Free Pro Ultra Instructions Low Medium High Max xhigh web file File app App chat Chat Menu menu Bạn Hạn mức
+Opus Sonnet Haiku Fable Code Academy USB-C claude Free Pro Ultra Low Medium High Max xhigh web file File app App chat Chat Menu menu Bạn Hạn mức
 theo Khi khi Ghi ghi Xem xem Gom gom Hai hai Nghi nghi thanh Thanh nghĩ'''.split())
 # Nhãn giao diện nhiều chữ: chỉ bỏ qua khi khớp cả cụm
-OK_PHRASES = ['Settings > Your Claude', 'Your Claude', 'Reset memory', 'Use account memory', 'Extra high', 'nút Manage', 'mục Account']
+OK_PHRASES = ['Settings > Your Claude', 'Your Claude', 'Reset memory', 'Use account memory', 'Extra high', 'nút Manage', 'mục Account', 'mục Instructions']
 VN_PLAIN = re.compile(r'^(?:[bcdghklmnpqrstvx]|ch|gh|gi|kh|ng|ngh|nh|ph|qu|th|tr)?(?:a|e|i|o|u|y|ai|ao|au|ay|eo|ia|iu|oa|oe|oi|ua|ui|uy|uoi|uoc|uong|ieu|ien|iet)(?:c|ch|m|n|ng|nh|p|t)?$', re.I)
 def strip(s): return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
 
@@ -35,8 +35,9 @@ def quiz_text(L):
     return '\n'.join([x.get('q', '') + '\n' + '\n'.join(x.get('a') or []) + '\n' + x.get('why', '') for x in L.get('quiz', [])])
 def eng_candidates(txt, marked):
     plain = re.sub(r'\[\[.+?\]\]', '', txt); out = set()
-    for ph in OK_PHRASES + sorted(marked, key=len, reverse=True):  # bỏ cả cụm (nhãn giao diện, thuật ngữ đã đánh dấu)
-        plain = re.sub(re.escape(ph), ' ', plain, flags=re.I)
+    plain = re.sub(r'\s+', ' ', plain)
+    for ph in OK_PHRASES + sorted(marked, key=len, reverse=True):  # bỏ cả cụm (nhãn giao diện, thuật ngữ đã đánh dấu), khớp nguyên từ
+        plain = re.sub(r'(?<!\w)' + re.escape(ph) + r'(?!\w)', ' ', plain, flags=re.I)
     for w in re.findall(r'\b[A-Za-z][A-Za-z\-]{2,}\b', plain):
         if w in OK_WORDS or w != strip(w) or VN_PLAIN.match(w): continue
         if w.lower() in marked: continue
@@ -73,7 +74,7 @@ for L in ready:
     for s in L.get('sections', []):
         h = s.get('h')
         if not s.get('s'): F(f'{lid}: mục "{h}" thiếu câu tóm tắt s')
-        elif len(re.findall(r'[.!?](\s|$)', s['s'])) > 1: W(f'{lid}: mục "{h}" câu tóm tắt s có hơn 1 câu')
+        elif len(re.findall(r'[.!?](\s|$)', s['s'])) > 1 or s['s'].count(';') >= 2: W(f'{lid}: mục "{h}" câu tóm tắt s có hơn 1 câu (hoặc từ 2 dấu ; trở lên)')
         if not s.get('fig') and s.get('label') != 'Thử': W(f'{lid}: mục "{h}" không có hình')
         if s.get('label') not in ('TL', 'Thử', 'Suy ra'): F(f'{lid}: mục "{h}" nhãn lạ {s.get("label")}')
         if s.get('fig') and s['fig'] not in FIGS: F(f'{lid}: hình {s["fig"]} không có trong figs')
