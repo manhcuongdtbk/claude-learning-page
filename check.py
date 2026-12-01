@@ -20,7 +20,7 @@ theo Khi khi Ghi ghi Xem xem Gom gom Hai hai Nghi nghi thanh Thanh nghĩ
 link email Docs Slides Whiteboards Motion Sheets Design Share Export Activity Commenter ZIP Markdown PDF Word PowerPoint
 Chrome Chromium Firefox Safari Cowork Windows Linux'''.split())
 # Nhãn giao diện nhiều chữ: chỉ bỏ qua khi khớp cả cụm
-OK_PHRASES = ['Settings > Your Claude', 'Your Claude', 'Reset memory', 'Use account memory', 'Extra high', 'nút Manage', 'mục Account', 'mục Instructions', 'Anyone with the link', 'Can view', 'Can edit', 'Only you', 'Google Docs', 'Google Slides', 'General access', 'Always share latest version', 'Team, Enterprise', 'Data:', 'Only people invited', 'Preferred browser', 'General > Tasks', 'Default for all sites', 'Chrome, Edge, Brave', 'Settings > Account', 'Settings > Privacy']
+OK_PHRASES = ['Settings > Your Claude', 'Your Claude', 'Reset memory', 'Use account memory', 'Extra high', 'nút Manage', 'mục Account', 'mục Instructions', 'Anyone with the link', 'Can view', 'Can edit', 'Only you', 'Google Docs', 'Google Slides', 'General access', 'Always share latest version', 'Team, Enterprise', 'Data:', 'Only people invited', 'Preferred browser', 'General > Tasks', 'Default for all sites', 'Chrome, Edge, Brave', 'Settings > Account', 'Settings > Privacy', 'chế độ Auto', 'Chế độ Auto', 'Always allow', 'Always ask', 'Needs approval', 'Plugins > Google Drive > Permissions']
 VN_PLAIN = re.compile(r'^(?:[bcdghklmnpqrstvx]|ch|gh|gi|kh|ng|ngh|nh|ph|qu|th|tr)?(?:a|e|i|o|u|y|ai|ao|au|ay|eo|ia|iu|oa|oe|oi|ua|ui|uy|uoi|uoc|uong|ieu|ien|iet)(?:c|ch|m|n|ng|nh|p|t)?$', re.I)
 def strip(s): return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
 
