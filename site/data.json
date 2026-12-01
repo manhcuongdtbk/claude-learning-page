@@ -1,19 +1,23 @@
 {
- "version": "0.4.3",
+ "version": "0.5.0",
  "updated": "2026-12-01",
  "figs": {
-  "seq": "<svg viewBox='0 0 370 520' role='img' aria-label='Sequence diagram: Bạn, Harness, Model, tool nhắn qua lại theo 6 bước; bước 3 đến 5 có thể lặp (agent loop)'><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M45 58V512'/><rect class='f-box' x='3' y='10' width='84' height='46' rx='10'/><text x='45' y='34'>Bạn</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M140 58V512'/><rect class='f-soft' x='98' y='10' width='84' height='46' rx='10'/><text x='140' y='34'>Harness</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M235 58V512'/><rect class='f-pk' x='193' y='10' width='84' height='46' rx='10'/><text class='f-pkt' x='235' y='34'>Model</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M325 58V512'/><rect class='f-box' x='283' y='10' width='84' height='46' rx='10'/><text class='f-s' x='325' y='34'>tool tìm web</text><rect x='6' y='186' width='358' height='214' rx='8' style='fill:none;stroke:var(--em);stroke-width:2;stroke-dasharray:7 5'/><text class='f-l' x='16' y='388' style='fill:var(--emk);font-size:14px'>↻ lặp khi cần = agent loop</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M58 104H134'/><circle cx='45' cy='104' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:14px' x='45' y='105'>1</text><text x='92.5' y='89' style='font-size:15px;font-weight:400'>câu hỏi</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 156H229'/><circle cx='140' cy='156' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:14px' x='140' y='157'>2</text><text x='187.5' y='141' style='font-size:15px;font-weight:400'>câu hỏi + tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M222 218H146'/><circle cx='235' cy='218' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:14px' x='235' y='219'>3</text><text x='187.5' y='203' style='font-size:15px;font-weight:400'>xin chạy tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 268H319'/><circle cx='140' cy='268' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:14px' x='140' y='269'>4</text><text x='232.5' y='253' style='font-size:15px;font-weight:400'>chạy tìm web</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M312 316H146'/><circle cx='325' cy='316' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:14px' x='325' y='317'>4</text><text x='232.5' y='301' style='font-size:15px;font-weight:400'>kết quả</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 364H229'/><circle cx='140' cy='364' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:14px' x='140' y='365'>5</text><text x='187.5' y='349' style='font-size:15px;font-weight:400'>kết quả tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M222 438H146'/><circle cx='235' cy='438' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:14px' x='235' y='439'>5</text><text x='187.5' y='423' style='font-size:15px;font-weight:400'>câu trả lời</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M127 488H51'/><circle cx='140' cy='488' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:14px' x='140' y='489'>6</text><text x='92.5' y='473' style='font-size:15px;font-weight:400'>câu trả lời</text></svg>",
+  "seq": "<svg viewBox='0 0 370 520' role='img' aria-label='Sequence diagram: Bạn, Harness, Model, tool nhắn qua lại theo 6 bước; bước 3 đến 5 có thể lặp (agent loop)'><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M45 58V512'/><rect class='f-box' x='3' y='10' width='84' height='46' rx='10'/><text x='45' y='34'>Bạn</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M140 58V512'/><rect class='f-soft' x='98' y='10' width='84' height='46' rx='10'/><text x='140' y='34'>Harness</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M235 58V512'/><rect class='f-pk' x='193' y='10' width='84' height='46' rx='10'/><text class='f-pkt' x='235' y='34'>Model</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M325 58V512'/><rect class='f-box' x='283' y='10' width='84' height='46' rx='10'/><text x='325' y='25' style='font-size:15px'>tool</text><text x='325' y='43' style='font-size:15px'>tìm web</text><rect x='6' y='186' width='358' height='214' rx='8' style='fill:none;stroke:var(--em);stroke-width:2;stroke-dasharray:7 5'/><text class='f-l' x='16' y='388' style='fill:var(--emk);font-size:15px'>↻ lặp khi cần = agent loop</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M58 104H134'/><circle cx='45' cy='104' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='45' y='105'>1</text><text x='92.5' y='89' style='font-size:15px;font-weight:400'>câu hỏi</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 156H229'/><circle cx='140' cy='156' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='157'>2</text><text x='187.5' y='141' style='font-size:15px;font-weight:400'>câu hỏi + tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M222 218H146'/><circle cx='235' cy='218' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='235' y='219'>3</text><text x='187.5' y='203' style='font-size:15px;font-weight:400'>xin chạy tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 268H319'/><circle cx='140' cy='268' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='269'>4</text><text x='232.5' y='253' style='font-size:15px;font-weight:400'>chạy tìm web</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M312 316H146'/><circle cx='325' cy='316' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='325' y='317'>4</text><text x='232.5' y='301' style='font-size:15px;font-weight:400'>kết quả</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 364H229'/><circle cx='140' cy='364' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='365'>5</text><text x='187.5' y='349' style='font-size:15px;font-weight:400'>kết quả tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M222 438H146'/><circle cx='235' cy='438' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='235' y='439'>5</text><text x='187.5' y='423' style='font-size:15px;font-weight:400'>câu trả lời</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M127 488H51'/><circle cx='140' cy='488' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='489'>6</text><text x='92.5' y='473' style='font-size:15px;font-weight:400'>câu trả lời</text></svg>",
   "loop": "<svg class='v' viewBox='0 0 320 330' role='img' aria-label='Sơ đồ dọc: Bạn, Harness, Model và tool tìm web, sáng theo từng bước'><rect class='f-box n' data-k='you' x='50' y='10' width='120' height='56' rx='12'/><text x='110' y='38'>Bạn</text><rect class='f-soft n' data-k='h' x='20' y='110' width='180' height='110' rx='14'/><text x='110' y='165'>Harness</text><rect class='f-pk n' data-k='m' x='50' y='264' width='120' height='56' rx='12'/><text class='f-pkt' x='110' y='292'>Model</text><rect class='f-box n' data-k='t' x='226' y='138' width='86' height='56' rx='10'/><text class='f-s' x='269' y='156'>tool</text><text class='f-s' x='269' y='176'>tìm web</text><path class='f-ar n' data-k='a1' d='M90 66V102'/><path class='f-ar n' data-k='a6' d='M130 110V74'/><path class='f-ar n' data-k='a2' d='M90 220V256'/><path class='f-ar n' data-k='a3' d='M130 264V228'/><path class='f-ar n' data-k='a4' d='M200 152H218'/><path class='f-ar n' data-k='a5' d='M226 182H208'/></svg><svg class='h' viewBox='0 0 640 270' role='img' aria-label='Sơ đồ: Bạn, Harness, Model và tool tìm web, sáng theo từng bước'><rect class='f-box n' data-k='you' x='16' y='80' width='120' height='80' rx='12'/><text x='76' y='120'>Bạn</text><rect class='f-soft n' data-k='h' x='216' y='30' width='208' height='150' rx='14'/><text x='320' y='105'>Harness</text><rect class='f-pk n' data-k='m' x='504' y='80' width='120' height='80' rx='12'/><text class='f-pkt' x='564' y='120'>Model</text><rect class='f-box n' data-k='t' x='250' y='212' width='140' height='46' rx='10'/><text class='f-s' x='320' y='235'>tool tìm web</text><path class='f-ar n' data-k='a1' d='M136 100H208'/><path class='f-ar n' data-k='a6' d='M216 140H144'/><path class='f-ar n' data-k='a2' d='M424 100H496'/><path class='f-ar n' data-k='a3' d='M504 140H432'/><path class='f-ar n' data-k='a4' d='M300 180V204'/><path class='f-ar n' data-k='a5' d='M340 212V188'/></svg>",
   "model": "<svg viewBox='0 0 320 120' role='img' aria-label='Model nhận chữ và ảnh, viết ra chữ'><rect class='f-pk' x='110' y='25' width='100' height='70' rx='12'/><text class='f-pkt' x='160' y='60'>Model</text><path class='f-ar' d='M20 45H102'/><text class='f-s' x='58' y='32'>chữ</text><path class='f-ar' d='M20 78H102'/><text class='f-s' x='58' y='98'>ảnh</text><path class='f-ar' d='M210 60H292'/><text class='f-s' x='252' y='45'>chữ</text></svg>",
   "harness": "<svg viewBox='0 0 320 150' role='img' aria-label='Harness bọc quanh model, kèm tool, context, hướng dẫn, memory'><rect class='f-soft' x='8' y='8' width='304' height='134' rx='14'/><text class='f-l' x='22' y='30'>Harness</text><rect class='f-pk' x='122' y='52' width='76' height='56' rx='10'/><text class='f-pkt' x='160' y='80'>Model</text><rect class='f-box' x='20' y='50' width='88' height='26' rx='6'/><text class='f-s' x='64' y='63'>tool</text><rect class='f-box' x='20' y='86' width='88' height='26' rx='6'/><text class='f-s' x='64' y='99'>context</text><rect class='f-box' x='212' y='50' width='88' height='26' rx='6'/><text class='f-s' x='256' y='63'>hướng dẫn</text><rect class='f-box' x='212' y='86' width='88' height='26' rx='6'/><text class='f-s' x='256' y='99'>memory</text></svg>",
   "car": "<svg viewBox='0 0 320 140' role='img' aria-label='Chiếc xe là harness, động cơ bên trong là model'><path class='f-em' d='M82 52L112 22H208L238 52Z'/><rect class='f-em' x='16' y='52' width='288' height='54' rx='14'/><circle class='f-wh' cx='80' cy='110' r='18'/><circle class='f-wh' cx='240' cy='110' r='18'/><rect class='f-pk' x='32' y='62' width='76' height='34' rx='6'/><text class='f-pkt f-s' x='70' y='79'>Model</text><text class='f-dk' x='210' y='79'>Harness = cả xe</text></svg>",
   "why": "<svg viewBox='0 0 320 140' role='img' aria-label='Không làm được: thường do thiếu tool hoặc quyền, ít khi do model kém'><rect class='f-box' x='80' y='8' width='160' height='36' rx='8'/><text class='f-s' x='160' y='26'>“Không làm được”</text><path class='f-ar' d='M130 44L96 84'/><path class='f-ar f-dash' d='M190 44L232 84'/><text class='f-s f-l' x='20' y='64'>thường là</text><text class='f-s f-l' x='224' y='60'>ít khi</text><rect class='f-em' x='8' y='88' width='176' height='42' rx='8'/><text class='f-dk f-s' x='96' y='109'>Thiếu tool hoặc quyền</text><rect class='f-box f-dash' x='204' y='88' width='108' height='42' rx='8'/><text class='f-s' x='258' y='109'>Model kém</text></svg>",
   "layers": "<svg viewBox='0 0 320 160' role='img' aria-label='4 tầng cài đặt: tài khoản chứa project chứa chat, thiết bị nằm riêng'><rect class='f-box' x='8' y='8' width='226' height='144' rx='12'/><text class='f-l f-s' x='20' y='26'>Tài khoản (account)</text><rect class='f-soft' x='26' y='40' width='190' height='104' rx='10'/><text class='f-l f-s' x='38' y='58'>Project</text><rect class='f-pk' x='44' y='72' width='154' height='62' rx='8'/><text class='f-pkt f-s' x='121' y='93'>Từng chat</text><text class='f-pkt f-s' x='121' y='115'>model, effort</text><rect class='f-box f-dash' x='246' y='8' width='66' height='144' rx='12'/><text class='f-s' x='279' y='70'>Thiết</text><text class='f-s' x='279' y='90'>bị</text></svg>",
-  "cost": "<svg style='max-width:360px;margin:0 auto' viewBox='0 0 320 404' role='img' aria-label='Một tin nhắn: bạn gửi; trong khung lặp, context gửi cho model, model nghĩ, xin tool, kết quả tool thêm vào context rồi lặp; cuối cùng mọi token trừ vào hạn mức'><rect class='f-box n' data-k='you' x='110' y='6' width='100' height='36' rx='10'/><text x='160' y='25'>Bạn</text><path class='f-ar n' data-k='a1' d='M160 42V66'/><circle class='f-em' cx='180' cy='54' r='10'/><text class='f-dk f-s' x='180' y='55'>1</text><rect class='f-box f-dash n' data-k='loop' x='6' y='72' width='308' height='256' rx='14'/><text class='f-s f-l' x='18' y='88'>Vòng lặp ②→⑤: lặp tới khi đủ để trả lời</text><rect class='f-soft n' data-k='ctx' x='26' y='98' width='268' height='84' rx='10'/><text class='f-s' x='160' y='114'>Context gửi cho model</text><rect class='f-box' x='34' y='124' width='58' height='48' rx='8'/><text class='f-s' x='63' y='140'>lịch sử</text><text class='f-s' x='63' y='158'>chat</text><rect class='f-box' x='100' y='124' width='58' height='48' rx='8'/><text class='f-s' x='129' y='149'>file</text><rect class='f-box' x='166' y='124' width='58' height='48' rx='8'/><text class='f-s' x='195' y='140'>hướng</text><text class='f-s' x='195' y='158'>dẫn</text><rect class='f-pk n' data-k='res' x='232' y='124' width='58' height='48' rx='8'/><text class='f-pkt f-s' x='261' y='140'>kết quả</text><text class='f-pkt f-s' x='261' y='158'>tool</text><path class='f-ar n' data-k='a2' d='M86 182V226'/><circle class='f-em' cx='68' cy='204' r='10'/><text class='f-dk f-s' x='68' y='205'>2</text><rect class='f-pk n' data-k='model' x='26' y='234' width='120' height='60' rx='10'/><text class='f-pkt f-s' x='86' y='256'>Model nghĩ</text><text class='f-pkt f-s' x='86' y='276'>(theo effort)</text><circle class='f-em' cx='40' cy='236' r='10'/><text class='f-dk f-s' x='40' y='237'>3</text><path class='f-ar n' data-k='a3' d='M146 270H168'/><circle class='f-em' cx='160' cy='250' r='10'/><text class='f-dk f-s' x='160' y='251'>4</text><rect class='f-box n' data-k='tool' x='174' y='234' width='120' height='60' rx='10'/><text class='f-s' x='234' y='256'>Tool</text><text class='f-s' x='234' y='276'>web, browser…</text><path class='f-ar n' data-k='a4' d='M261 234V190'/><circle class='f-em' cx='280' cy='212' r='10'/><text class='f-dk f-s' x='280' y='213'>5</text><text class='f-s' x='160' y='312'>mỗi vòng, context to thêm</text><path class='f-ar n' data-k='a5' d='M160 328V346'/><circle class='f-em' cx='180' cy='337' r='10'/><text class='f-dk f-s' x='180' y='338'>6</text><rect class='f-em n' data-k='lim' x='14' y='352' width='292' height='46' rx='10'/><text class='f-dk f-s' x='160' y='367'>Mọi token của mọi vòng trừ vào</text><text class='f-dk f-s' x='160' y='385'>hạn mức 5 giờ và hạn mức tuần</text></svg>",
+  "cost": "<svg class='v' viewBox='0 0 320 474' role='img' aria-label='Sơ đồ dọc: Bạn gửi tin; trong khung lặp, Harness gửi context cho Model, Model nghĩ, xin tool, kết quả tool thêm vào context; mọi token trừ vào hạn mức'><rect class='f-box n' data-k='you' x='50' y='8' width='120' height='50' rx='12'/><text x='110' y='34'>Bạn</text><rect class='f-box f-dash n' data-k='loop' x='8' y='102' width='304' height='300' rx='14'/><rect class='f-soft n' data-k='h' x='20' y='112' width='180' height='168' rx='14'/><text x='110' y='128'>Harness</text><rect class='f-box n' data-k='ctx' x='28' y='142' width='164' height='128' rx='10'/><text class='f-s' x='110' y='157'>context gửi model</text><rect class='f-box' x='34' y='168' width='72' height='46' rx='8'/><text class='f-s' x='70' y='183'>lịch sử</text><text class='f-s' x='70' y='200'>chat</text><rect class='f-box' x='114' y='168' width='72' height='46' rx='8'/><text class='f-s' x='150' y='192'>file</text><rect class='f-box' x='34' y='218' width='72' height='46' rx='8'/><text class='f-s' x='70' y='233'>hướng</text><text class='f-s' x='70' y='250'>dẫn</text><rect class='f-pk n' data-k='res' x='114' y='218' width='72' height='46' rx='8'/><text class='f-pkt f-s' x='150' y='233'>kết quả</text><text class='f-pkt f-s' x='150' y='250'>tool</text><rect class='f-box n' data-k='t' x='226' y='160' width='86' height='60' rx='10'/><text class='f-s' x='269' y='180'>tool</text><text class='f-s' x='269' y='200'>connector</text><rect class='f-pk n' data-k='m' x='50' y='312' width='120' height='60' rx='12'/><text class='f-pkt' x='110' y='334'>Model</text><text class='f-pkt f-s' x='110' y='356'>nghĩ theo effort</text><path class='f-ar n' data-k='a1' d='M90 58V104'/><path class='f-ar n' data-k='a6' d='M130 112V66'/><path class='f-ar n' data-k='a2' d='M90 280V304'/><path class='f-ar n' data-k='a3' d='M130 312V288'/><path class='f-ar n' data-k='a4' d='M200 178H218'/><path class='f-ar n' data-k='a5' d='M226 206H208'/><circle class='f-em' cx='72' cy='82' r='10'/><text class='f-dk f-s' x='72' y='83'>1</text><circle class='f-em' cx='148' cy='88' r='10'/><text class='f-dk f-s' x='148' y='89'>6</text><circle class='f-em' cx='72' cy='294' r='10'/><text class='f-dk f-s' x='72' y='295'>2</text><circle class='f-em' cx='50' cy='312' r='10'/><text class='f-dk f-s' x='50' y='313'>3</text><circle class='f-em' cx='148' cy='298' r='10'/><text class='f-dk f-s' x='148' y='299'>4</text><circle class='f-em' cx='213' cy='236' r='10'/><text class='f-dk f-s' x='213' y='237'>5</text><text class='f-s' x='270' y='390'>↻ lặp ②→⑤</text><rect class='f-em n' data-k='lim' x='8' y='418' width='304' height='48' rx='10'/><text class='f-dk f-s' x='160' y='434'>Mọi token của mọi vòng trừ vào</text><text class='f-dk f-s' x='160' y='452'>hạn mức 5 giờ và hạn mức tuần</text></svg><svg class='h' viewBox='0 0 640 380' role='img' aria-label='Sơ đồ: Bạn gửi tin; trong khung lặp, Harness gửi context cho Model, Model nghĩ, xin tool, kết quả tool thêm vào context; mọi token trừ vào hạn mức'><rect class='f-box n' data-k='you' x='16' y='96' width='110' height='80' rx='12'/><text x='71' y='136'>Bạn</text><rect class='f-box f-dash n' data-k='loop' x='196' y='8' width='436' height='302' rx='14'/><text class='f-s' x='536' y='30'>↻ lặp ②→⑤</text><rect class='f-soft n' data-k='h' x='206' y='20' width='224' height='200' rx='14'/><text x='318' y='38'>Harness</text><rect class='f-box n' data-k='ctx' x='216' y='54' width='204' height='156' rx='10'/><text class='f-s' x='318' y='70'>context gửi model</text><rect class='f-box' x='224' y='86' width='88' height='54' rx='8'/><text class='f-s' x='268' y='114'>lịch sử chat</text><rect class='f-box' x='326' y='86' width='88' height='54' rx='8'/><text class='f-s' x='370' y='114'>file</text><rect class='f-box' x='224' y='146' width='88' height='54' rx='8'/><text class='f-s' x='268' y='174'>hướng dẫn</text><rect class='f-pk n' data-k='res' x='326' y='146' width='88' height='54' rx='8'/><text class='f-pkt f-s' x='370' y='174'>kết quả tool</text><rect class='f-box n' data-k='t' x='258' y='250' width='120' height='46' rx='10'/><text class='f-s' x='318' y='274'>tool, connector</text><rect class='f-pk n' data-k='m' x='504' y='96' width='120' height='80' rx='12'/><text class='f-pkt' x='564' y='126'>Model</text><text class='f-pkt f-s' x='564' y='152'>nghĩ theo effort</text><path class='f-ar n' data-k='a1' d='M126 116H198'/><path class='f-ar n' data-k='a6' d='M206 156H134'/><path class='f-ar n' data-k='a2' d='M430 116H496'/><path class='f-ar n' data-k='a3' d='M504 156H438'/><path class='f-ar n' data-k='a4' d='M300 220V242'/><path class='f-ar n' data-k='a5' d='M336 250V228'/><circle class='f-em' cx='162' cy='100' r='10'/><text class='f-dk f-s' x='162' y='101'>1</text><circle class='f-em' cx='170' cy='172' r='10'/><text class='f-dk f-s' x='170' y='173'>6</text><circle class='f-em' cx='463' cy='100' r='10'/><text class='f-dk f-s' x='463' y='101'>2</text><circle class='f-em' cx='504' cy='96' r='10'/><text class='f-dk f-s' x='504' y='97'>3</text><circle class='f-em' cx='467' cy='172' r='10'/><text class='f-dk f-s' x='467' y='173'>4</text><circle class='f-em' cx='362' cy='236' r='10'/><text class='f-dk f-s' x='362' y='237'>5</text><rect class='f-em n' data-k='lim' x='16' y='326' width='608' height='44' rx='10'/><text class='f-dk f-s' x='320' y='349'>Mọi token của mọi vòng trừ vào hạn mức 5 giờ và hạn mức tuần</text></svg>",
   "effort": "<svg viewBox='0 0 320 170' role='img' aria-label='5 mức effort: Low, Medium, High, xhigh, Max; càng cao càng kỹ, chậm, tốn hạn mức'><rect class='f-soft' x='14' y='96' width='46' height='24' rx='6'/><text class='f-s' x='37' y='136'>Low</text><rect class='f-soft' x='76' y='80' width='46' height='40' rx='6'/><text class='f-s' x='99' y='136'>Medium</text><rect class='f-pk' x='138' y='62' width='46' height='58' rx='6'/><text class='f-s' x='161' y='136'>High</text><rect class='f-soft' x='200' y='42' width='46' height='78' rx='6'/><text class='f-s' x='223' y='136'>xhigh</text><rect class='f-soft' x='262' y='20' width='46' height='100' rx='6'/><text class='f-s' x='285' y='136'>Max</text><path class='f-ar' d='M20 156H300'/><text class='f-s f-l' x='14' y='12'>kỹ hơn, chậm hơn, tốn hạn mức hơn →</text></svg>",
   "swap": "<svg viewBox='0 0 320 130' role='img' aria-label='Model mới ở mức Medium thường làm tốt hơn model cũ ở mức Max'><rect class='f-em' x='8' y='30' width='136' height='70' rx='10'/><text class='f-dk f-s' x='76' y='56'>Model mới</text><text class='f-dk f-s' x='76' y='76'>Medium / Low</text><text x='160' y='66'>≥</text><rect class='f-box f-dash' x='176' y='30' width='136' height='70' rx='10'/><text class='f-s' x='244' y='56'>Model cũ</text><text class='f-s' x='244' y='76'>High / Max</text><text class='f-s' x='160' y='118'>thường vậy, không phải luôn luôn</text></svg>",
   "limits": "<svg viewBox='0 0 320 196' role='img' aria-label='Hạn mức 5 giờ tính từ tin đầu tiên; hạn mức tuần reset giờ cố định; mọi nơi dùng chung'><rect class='f-pk' x='8' y='8' width='304' height='46' rx='10'/><text class='f-pkt f-s' x='160' y='24'>5 giờ</text><text class='f-pkt f-s' x='160' y='42'>tính từ tin nhắn đầu tiên</text><rect class='f-soft' x='8' y='62' width='304' height='46' rx='10'/><text class='f-s' x='160' y='78'>Tuần</text><text class='f-s' x='160' y='96'>reset vào giờ cố định của account</text><text class='f-s' x='160' y='126'>dùng chung cho</text><rect class='f-box' x='8' y='140' width='92' height='44' rx='8'/><text class='f-s' x='54' y='162'>claude.ai</text><rect class='f-box' x='114' y='140' width='92' height='44' rx='8'/><text class='f-s' x='160' y='162'>Claude Code</text><rect class='f-box' x='220' y='140' width='92' height='44' rx='8'/><text class='f-s' x='266' y='154'>app</text><text class='f-s' x='266' y='172'>máy tính</text></svg>",
-  "compact": "<svg viewBox='0 0 320 178' role='img' aria-label='Chat gần đầy context window: Claude tóm tắt phần cũ, giữ phần mới'><rect class='f-box' x='8' y='8' width='304' height='162' rx='12'/><text class='f-s f-l' x='20' y='24'>context window gần đầy</text><rect class='f-soft f-dash' x='24' y='38' width='120' height='22' rx='6'/><rect class='f-soft f-dash' x='24' y='64' width='120' height='22' rx='6'/><rect class='f-soft f-dash' x='24' y='90' width='120' height='22' rx='6'/><path class='f-ar' d='M150 75H176'/><rect class='f-pk' x='182' y='52' width='118' height='46' rx='8'/><text class='f-pkt f-s' x='241' y='68'>bản tóm tắt</text><text class='f-pkt f-s' x='241' y='86'>phần cũ</text><rect class='f-em' x='24' y='126' width='276' height='32' rx='8'/><text class='f-dk f-s' x='162' y='142'>tin mới giữ nguyên</text></svg>"
+  "compact": "<svg viewBox='0 0 320 178' role='img' aria-label='Chat gần đầy context window: Claude tóm tắt phần cũ, giữ phần mới'><rect class='f-box' x='8' y='8' width='304' height='162' rx='12'/><text class='f-s f-l' x='20' y='24'>context window gần đầy</text><rect class='f-soft f-dash' x='24' y='38' width='120' height='22' rx='6'/><rect class='f-soft f-dash' x='24' y='64' width='120' height='22' rx='6'/><rect class='f-soft f-dash' x='24' y='90' width='120' height='22' rx='6'/><path class='f-ar' d='M150 75H176'/><rect class='f-pk' x='182' y='52' width='118' height='46' rx='8'/><text class='f-pkt f-s' x='241' y='68'>bản tóm tắt</text><text class='f-pkt f-s' x='241' y='86'>phần cũ</text><rect class='f-em' x='24' y='126' width='276' height='32' rx='8'/><text class='f-dk f-s' x='162' y='142'>tin mới giữ nguyên</text></svg>",
+  "seq2": "<svg viewBox='0 0 370 584' role='img' aria-label='Sequence diagram: Bạn, Harness, Model, tool nhắn qua lại theo 6 bước; bước 2 đến 5 lặp tới khi model đủ thông tin; mọi token trừ vào hạn mức'><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M45 58V520'/><rect class='f-box' x='3' y='10' width='84' height='46' rx='10'/><text x='45' y='34'>Bạn</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M140 58V520'/><rect class='f-soft' x='98' y='10' width='84' height='46' rx='10'/><text x='140' y='34'>Harness</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M235 58V520'/><rect class='f-pk' x='193' y='10' width='84' height='46' rx='10'/><text class='f-pkt' x='235' y='34'>Model</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M325 58V520'/><rect class='f-box' x='283' y='10' width='84' height='46' rx='10'/><text x='325' y='34'>tool</text><rect x='6' y='128' width='358' height='300' rx='8' style='fill:none;stroke:var(--em);stroke-width:2;stroke-dasharray:7 5'/><text class='f-l' x='16' y='146' style='fill:var(--emk);font-size:15px'>↻ lặp ②→⑤</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M58 104H134'/><circle cx='45' cy='104' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='45' y='105'>1</text><text x='92.5' y='89' style='font-size:15px;font-weight:400'>tin nhắn</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 184H229'/><circle cx='140' cy='184' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='185'>2</text><text x='187.5' y='169' style='font-size:15px;font-weight:400'>cả gói context</text><circle cx='235' cy='232' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='235' y='233'>3</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M247 224H292V244H253'/><text x='292' y='210' style='font-size:15px;font-weight:400'>nghĩ</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M222 284H146'/><circle cx='235' cy='284' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='235' y='285'>4</text><text x='187.5' y='269' style='font-size:15px;font-weight:400'>xin tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 334H319'/><circle cx='140' cy='334' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='335'>5</text><text x='232.5' y='319' style='font-size:15px;font-weight:400'>chạy tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M312 380H146'/><circle cx='325' cy='380' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='325' y='381'>5</text><text x='232.5' y='365' style='font-size:15px;font-weight:400'>kết quả</text><text class='f-l' x='16' y='412' style='font-size:15px;font-weight:400'>kết quả vào context, quay lại ②</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M222 466H146'/><circle cx='235' cy='466' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='235' y='467'>6</text><text x='187.5' y='451' style='font-size:15px;font-weight:400'>câu trả lời</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M127 510H51'/><circle cx='140' cy='510' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='511'>6</text><text x='92.5' y='495' style='font-size:15px;font-weight:400'>câu trả lời</text><rect class='f-em' x='3' y='532' width='364' height='46' rx='10'/><text class='f-dk' x='185' y='555' style='font-size:15px'>mọi token → hạn mức 5 giờ, tuần</text></svg>",
+  "mcp": "<svg viewBox='0 0 320 252' role='img' aria-label='Harness của Claude cắm vào ổ cắm chuẩn MCP; mỗi app (Google Drive, Jira, Notion) cắm vào bằng 1 connector'><text x='119' y='16'>MCP</text><rect class='f-soft' x='8' y='60' width='96' height='110' rx='12'/><text x='56' y='106'>Harness</text><text class='f-s' x='56' y='130'>của Claude</text><rect class='f-em' x='104' y='28' width='30' height='176' rx='6'/><rect class='f-wh' x='126' y='48' width='8' height='16' rx='2'/><path style='stroke:var(--line);stroke-width:2.5;fill:none' d='M134 56H152'/><rect class='f-wh' x='150' y='47' width='16' height='18' rx='3'/><path style='stroke:var(--line);stroke-width:2.5;fill:none' d='M166 56H176'/><rect class='f-box' x='176' y='34' width='136' height='44' rx='10'/><text x='244' y='56'>Google Drive</text><rect class='f-wh' x='126' y='106' width='8' height='16' rx='2'/><path style='stroke:var(--line);stroke-width:2.5;fill:none' d='M134 114H152'/><rect class='f-wh' x='150' y='105' width='16' height='18' rx='3'/><path style='stroke:var(--line);stroke-width:2.5;fill:none' d='M166 114H176'/><rect class='f-box' x='176' y='92' width='136' height='44' rx='10'/><text x='244' y='114'>Jira</text><rect class='f-wh' x='126' y='164' width='8' height='16' rx='2'/><path style='stroke:var(--line);stroke-width:2.5;fill:none' d='M134 172H152'/><rect class='f-wh' x='150' y='163' width='16' height='18' rx='3'/><path style='stroke:var(--line);stroke-width:2.5;fill:none' d='M166 172H176'/><rect class='f-box' x='176' y='150' width='136' height='44' rx='10'/><text x='244' y='172'>Notion</text><text class='f-s' x='160' y='224'>mỗi app 1 connector, cùng 1 chuẩn cắm</text><text class='f-s' x='160' y='242'>như cổng USB-C</text></svg>",
+  "fast": "<svg viewBox='0 0 320 190' role='img' aria-label='Chat dài, việc phức tạp, tool và connector, model và effort cao đều làm hạn mức tụt nhanh hơn'><rect class='f-box' x='8' y='8' width='148' height='44' rx='10'/><text class='f-s' x='82' y='30'>chat dài</text><rect class='f-box' x='164' y='8' width='148' height='44' rx='10'/><text class='f-s' x='238' y='30'>việc phức tạp</text><rect class='f-box' x='8' y='62' width='148' height='44' rx='10'/><text class='f-s' x='82' y='84'>tool, connector</text><rect class='f-box' x='164' y='62' width='148' height='44' rx='10'/><text class='f-s' x='238' y='84'>effort cao</text><path class='f-ar' d='M82 110V134'/><path class='f-ar' d='M238 110V134'/><rect class='f-em' x='8' y='142' width='304' height='40' rx='10'/><text class='f-dk f-s' x='160' y='162'>hạn mức tụt nhanh hơn</text></svg>",
+  "pick": "<svg viewBox='0 0 320 214' role='img' aria-label='Học, thảo luận: High; lập trình dài: xhigh; việc lặt vặt: Medium; sai là trả giá đắt: Max'><rect class='f-box' x='8' y='8' width='180' height='42' rx='10'/><text class='f-s' x='98' y='29'>Học, thảo luận</text><path class='f-ar' d='M188 29H210'/><rect class='f-pk' x='218' y='8' width='94' height='42' rx='10'/><text class='f-pkt f-s' x='265' y='29'>High</text><rect class='f-box' x='8' y='60' width='180' height='42' rx='10'/><text class='f-s' x='98' y='81'>Lập trình dài</text><path class='f-ar' d='M188 81H210'/><rect class='f-pk' x='218' y='60' width='94' height='42' rx='10'/><text class='f-pkt f-s' x='265' y='81'>xhigh</text><rect class='f-box' x='8' y='112' width='180' height='42' rx='10'/><text class='f-s' x='98' y='133'>Việc lặt vặt</text><path class='f-ar' d='M188 133H210'/><rect class='f-pk' x='218' y='112' width='94' height='42' rx='10'/><text class='f-pkt f-s' x='265' y='133'>Medium</text><rect class='f-box' x='8' y='164' width='180' height='42' rx='10'/><text class='f-s' x='98' y='185'>Sai là trả giá đắt</text><path class='f-ar' d='M188 185H210'/><rect class='f-pk' x='218' y='164' width='94' height='42' rx='10'/><text class='f-pkt f-s' x='265' y='185'>Max</text></svg>"
  },
  "labels": {
   "TL": {
@@ -46,7 +50,7 @@
       "you",
       "a1"
      ],
-     "text": "Gõ: \"Thời tiết Hà Nội mai thế nào?\""
+     "text": "Gõ: \"Thời tiết Đà Lạt mai thế nào?\""
     },
     {
      "who": "Harness",
@@ -110,7 +114,7 @@
      "s": "Model chỉ viết ra yêu cầu dùng [[tool]]; harness chạy tool thật rồi đưa kết quả lại cho model.",
      "p": [
       "Model không tự bấm, tự tìm, tự mở file. Nó chỉ viết ra yêu cầu dùng [[tool]]; phần app chạy tool thật, đưa kết quả lại cho model, và lặp tới khi xong việc: đó là [[agent loop]].",
-      "Anthropic gọi phần chạy vòng lặp này là \"agent harness\". Ngoài vòng lặp và tool, app còn lo việc quản lý [[context]].",
+      "Anthropic gọi phần chạy vòng lặp này là \"[[agent]] harness\". Ngoài vòng lặp và tool, app còn lo việc quản lý [[context]].",
       "Có tool không chạy trên máy bạn mà chạy ở máy chủ của Anthropic, ví dụ tìm web. Nên đừng hiểu harness chỉ là app trên máy của mình."
      ]
     },
@@ -138,10 +142,10 @@
      "h": "Ai chỉnh được gì: 4 tầng cài đặt",
      "test": {
       "d": "2026-11-29 (chat học 1 và 3; giờ: chưa ghi)",
-      "where": "Ghi lại 30/11 theo sổ học, lúc thử chưa ghi: Claude đọc trang Settings, trang project, menu chọn model trên Mac app (built-in browser); Android: ảnh chủ trang chụp menu model",
+      "where": "Ghi lại 30/11 theo sổ học, lúc thử chưa ghi: Claude đọc trang Settings, trang project, menu chọn model trên Mac app ([[built-in browser]]); Android: ảnh chủ trang chụp menu model",
       "app": "chưa ghi",
       "model": "Opus 5.5; effort High theo kế hoạch, chưa xác nhận",
-      "why": "Ghi lại 30/11, lúc thử chưa ghi: bài Project của Help Center (support 9517075) nói project có hướng dẫn và file riêng → kiểm các chỗ cài đặt khác trên giao diện",
+      "why": "Ghi lại 30/11, lúc thử chưa ghi: bài Project của Help Center (bài hỗ trợ 9517075) nói project có hướng dẫn và file riêng → kiểm các chỗ cài đặt khác trên giao diện",
       "result": "Thấy cài đặt ở ít nhất 4 nơi: tài khoản, project, thiết bị (quyền điều khiển máy, đăng nhập trình duyệt), từng chat (chọn model và effort ngay trong menu model; Settings không có ô effort). Gom thành \"4 tầng\" là cách chia của Claude (suy ra); còn chỗ cài đặt khác chưa đưa vào bài"
      },
      "label": "Thử",
@@ -157,15 +161,15 @@
    ],
    "quiz": [
     {
-     "q": "Trên điện thoại, bạn nhờ Claude \"mở file trong thư mục Downloads trên Mac\". Claude báo không làm được, dù hôm qua trên Mac làm được. Giải thích nào hợp nhất?",
+     "q": "Trên điện thoại, bạn nhờ Claude \"mở 1 file trong máy Mac\". Claude báo không làm được, dù hôm qua trên Mac làm được. Giải thích nào hợp nhất?",
      "a": [
       "Model trên điện thoại là bản yếu hơn",
-      "App Claude trên Mac lúc đó đang đóng, nên harness không có tool chạm máy",
+      "app Claude trên Mac lúc đó đang đóng, nên harness không có tool chạm máy",
       "Chat mới nên Claude quên cách làm",
       "File quá lớn nên model không đọc được"
      ],
      "ok": 1,
-     "why": "Tool đọc file máy, browser, điều khiển máy chỉ có khi app Claude trên máy tính đang mở. Model vẫn là một; khác nhau ở harness."
+     "why": "Tool đọc file máy, trình duyệt, điều khiển máy chỉ có khi app Claude trên máy tính đang mở. Model vẫn là một; khác nhau ở harness."
     },
     {
      "q": "Trong vòng hỏi thời tiết có tìm web, câu nào đúng?",
@@ -190,11 +194,11 @@
      "why": "Không có tool thì model chỉ có kiến thức tới mốc knowledge cutoff; chuyện mới hơn nó không tự biết."
     },
     {
-     "q": "Bạn muốn mọi chat trong project \"Ôn PMP\" trả lời bằng tiếng Việt, còn chat ngoài project thì không bắt buộc. Đặt ở tầng nào?",
+     "q": "Bạn muốn mọi chat trong project \"Học tiếng Anh\" trả lời bằng tiếng Việt, còn chat ngoài project thì không bắt buộc. Đặt ở tầng nào?",
      "a": [
       "Tài khoản (áp cho mọi chat)",
       "Thiết bị",
-      "Project \"Ôn PMP\"",
+      "Project \"Học tiếng Anh\"",
       "Từng chat, chọn effort"
      ],
      "ok": 2,
@@ -259,6 +263,7 @@
     {
      "who": "Harness",
      "hl": [
+      "h",
       "ctx",
       "a2"
      ],
@@ -267,34 +272,39 @@
     {
      "who": "Model",
      "hl": [
-      "model"
+      "m"
      ],
      "text": "③ Nghĩ ([[thinking]]). [[effort]] càng cao thì nghĩ càng lâu, càng nhiều token. Đủ thông tin thì viết câu trả lời (sang bước ⑥)."
     },
     {
      "who": "Model",
      "hl": [
+      "m",
       "a3",
-      "tool"
+      "h"
      ],
-     "text": "④ Chưa đủ thông tin thì viết ra yêu cầu dùng [[tool]] (vd. tìm web). Yêu cầu này cũng là chữ, cũng tính token."
+     "text": "④ Chưa đủ thông tin thì viết ra yêu cầu dùng [[tool]] (vd. tìm web) gửi cho [[harness]]. Yêu cầu này cũng là chữ, cũng tính token."
     },
     {
      "who": "Harness",
      "hl": [
       "a4",
+      "t",
+      "a5",
       "res",
       "loop"
      ],
-     "text": "⑤ Chạy tool, thêm kết quả (vd. nội dung trang web) vào context, rồi quay lại bước ②: model đọc lại cả gói, nay to hơn. Vòng ②→⑤ (khung nét đứt) lặp tới khi model đủ thông tin. Vì vậy tool và connector làm tiêu hạn mức nhanh."
+     "text": "⑤ Chạy tool, thêm kết quả (vd. nội dung trang web) vào context, rồi quay lại bước ②: model đọc lại cả gói, nay to hơn. Vòng ②→⑤ (khung nét đứt) lặp tới khi model đủ thông tin. Vì vậy [[tool]] và [[connector]] làm tiêu hạn mức nhanh."
     },
     {
-     "who": "Hạn mức",
+     "who": "Model",
      "hl": [
-      "lim",
-      "a5"
+      "a3",
+      "a6",
+      "you",
+      "lim"
      ],
-     "text": "⑥ Model viết câu trả lời cho bạn. Mọi token của mọi vòng (đọc vào, nghĩ, viết ra) trừ vào hạn mức 5 giờ và hạn mức tuần (phần đã cache tính ít hơn)."
+     "text": "⑥ Đủ thông tin: model viết câu trả lời, harness đưa lại cho bạn. Mọi token của mọi vòng (đọc vào, nghĩ, viết ra) trừ vào hạn mức 5 giờ và hạn mức tuần (phần đã [[cache]] tính ít hơn)."
     }
    ],
    "sections": [
@@ -306,7 +316,7 @@
      "list": [
       "Low, Medium: việc thường ngày, giúp hạn mức dùng được lâu hơn.",
       "High: cân bằng nhất giữa chất lượng và tốc độ.",
-      "xhigh: việc code và việc agent làm dài, nhiều bước.",
+      "xhigh: việc lập trình và việc [[agent]] làm dài, nhiều bước.",
       "Max: kỹ nhất, cho việc cần suy luận và phân tích sâu nhất; chờ lâu hơn.",
       "Opus 5.5 lúc nào cũng có [[thinking]], không tắt được; muốn nghĩ ít hơn thì hạ effort.",
       "Chọn ở menu tên model cạnh nút gửi; đổi giữa chat được, áp dụng từ câu trả lời kế tiếp."
@@ -320,7 +330,7 @@
       "where": "Mac app (menu model trong chat) và app Android (ảnh chủ trang chụp); Claude đọc thêm Settings > General, Capabilities",
       "app": "chưa ghi",
       "model": "Opus 5.5; effort High theo kế hoạch, chưa xác nhận",
-      "why": "Tài liệu (support 8664678) nói chọn effort ở menu model; chủ trang muốn biết có ô đặt effort mặc định không, và Android có đủ mức không",
+      "why": "Tài liệu (bài hỗ trợ 8664678) nói chọn effort ở menu model; chủ trang muốn biết có ô đặt effort mặc định không, và Android có đủ mức không",
       "result": "Mac và Android đều đủ 5 mức; Android cũng đang chọn Opus 5.5 · High như Mac. Settings không có ô đặt effort mặc định. \"Lựa chọn được nhớ theo account\" mới là suy ra, chưa chứng minh"
      },
      "s": "Menu chọn model trên Mac app và Android đều có đủ 5 mức; Settings không có ô đặt effort mặc định."
@@ -340,10 +350,10 @@
      "h": "Hạn mức: 5 giờ và tuần",
      "label": "TL",
      "fig": "limits",
-     "s": "Hạn mức 5 giờ tính từ tin nhắn đầu tiên; hạn mức tuần reset vào giờ cố định. claude.ai, Claude Code và app máy tính dùng chung.",
+     "s": "Hạn mức 5 giờ tính từ tin nhắn đầu tiên; hạn mức tuần đặt lại vào giờ cố định. claude.ai, Claude Code và app máy tính dùng chung.",
      "p": [
-      "Gói trả phí có 2 loại: hạn mức phiên reset sau 5 giờ kể từ tin đầu tiên, và hạn mức tuần áp cho mọi model, reset vào ngày giờ cố định của account. Một số gói có thêm hạn mức tuần riêng cho model Fable.",
-      "Xem đã dùng bao nhiêu và giờ reset ở Settings > Usage."
+      "Gói trả phí có 2 loại: hạn mức phiên đặt lại sau 5 giờ kể từ tin đầu tiên, và hạn mức tuần áp cho mọi model, đặt lại vào ngày giờ cố định của [[account]]. Một số gói có thêm hạn mức tuần riêng cho model Fable.",
+      "Xem đã dùng bao nhiêu và giờ đặt lại ở Settings > Usage."
      ]
     },
     {
@@ -354,19 +364,31 @@
       "where": "Ghi lại 30/11 theo sổ học: trang Settings > Usage; thiết bị, trình duyệt: chưa ghi",
       "app": "chưa ghi",
       "model": "Opus 5.5; effort High theo kế hoạch, chưa xác nhận",
-      "why": "Tài liệu (support 9797557) nói Settings > Usage có thanh tiến độ hạn mức 5 giờ và tuần",
-      "result": "Đúng: có thanh phiên 5 giờ và hạn mức tuần kèm giờ reset; có thêm phần chia theo sản phẩm và biểu đồ theo giờ"
+      "why": "Tài liệu (bài hỗ trợ 9797557) nói Settings > Usage có thanh tiến độ hạn mức 5 giờ và tuần",
+      "result": "Đúng: có thanh phiên 5 giờ và hạn mức tuần kèm giờ đặt lại; có thêm phần chia theo sản phẩm và biểu đồ theo giờ"
      },
-     "s": "Settings > Usage có thanh hạn mức 5 giờ, hạn mức tuần, giờ reset, và chia theo sản phẩm."
+     "s": "Settings > Usage có thanh hạn mức 5 giờ, hạn mức tuần, giờ đặt lại, và chia theo sản phẩm."
     },
     {
      "h": "Cái gì làm tiêu hạn mức nhanh",
      "label": "TL",
-     "s": "Chat dài, việc phức tạp, tool và connector, model và effort đều làm tiêu nhanh hơn.",
+     "s": "Chat dài, việc phức tạp, [[tool]] và [[connector]], model và effort đều làm tiêu nhanh hơn.",
      "list": [
       "Gộp các câu hỏi liên quan vào 1 tin nhắn; viết rõ ngay từ đầu để đỡ hỏi lại.",
-      "File dùng nhiều lần thì để trong project: được cache, dùng lại tốn ít hơn. Nghỉ lâu thì cache hết hạn, tin đầu tiên tính đủ lại.",
+      "File dùng nhiều lần thì để trong [[project]]: được [[cache]], dùng lại tốn ít hơn. Nghỉ lâu thì cache hết hạn, tin đầu tiên tính đủ lại.",
       "Chat dài mà sắp chạm hạn mức thì thử mở chat mới."
+     ],
+     "fig": "fast"
+    },
+    {
+     "h": "Connector và MCP: ổ cắm chuẩn",
+     "label": "TL",
+     "fig": "mcp",
+     "s": "[[connector]] nối Claude với app khác (Google Drive, Jira, Notion…); mọi connector cắm vào theo cùng một chuẩn là [[MCP]], như cổng USB-C dùng cho nhiều thiết bị.",
+     "p": [
+      "MCP là chuẩn mở do Anthropic tạo, để app AI nối với tool và dữ liệu bên ngoài. Trang chính thức của MCP so nó với cổng USB-C: một chuẩn cắm, nhiều thiết bị.",
+      "Connector cho Claude đọc dữ liệu và làm việc trong app khác: tìm file, đọc thư, tạo việc trên Jira. Claude chỉ có quyền như bạn có trong app đó; bạn ngắt kết nối lúc nào cũng được.",
+      "Kết quả connector trả về cũng vào context như mọi tool (bước ⑤ ở sơ đồ trên), nên tài liệu xếp connector vào nhóm tốn nhiều token."
      ]
     },
     {
@@ -375,17 +397,18 @@
      "fig": "compact",
      "s": "Gần đầy [[context window]], Claude tự tóm tắt phần cũ; chat dài tới mức đó tốn hạn mức hơn, nên mở chat mới.",
      "p": [
-      "Model mới trên gói trả phí có context window tới 1 triệu token. Khi chat gần đầy (và code execution đang bật), Claude tự tóm tắt tin cũ; lịch sử đầy đủ vẫn được giữ.",
+      "Model mới trên gói trả phí có [[context window]] tới 1 triệu [[token]]. Khi chat gần đầy (và [[code execution]] đang bật), Claude tự tóm tắt tin cũ; lịch sử đầy đủ vẫn được giữ.",
       "Tài liệu không nói bản tóm tắt có làm rơi chi tiết không. Vì vậy trước khi mở chat mới, ghi lại quyết định quan trọng ở chỗ để việc (suy ra của Claude)."
      ]
     },
     {
      "h": "Ví dụ: chủ trang đang chọn thế nào",
      "label": "Suy ra",
-     "s": "Học, thảo luận: High. Sửa code dài: xhigh. Việc lặt vặt: Medium. Max: chỉ khi sai là trả giá đắt.",
+     "s": "Học, thảo luận: High. Lập trình dài: xhigh. Việc lặt vặt: Medium. Max: chỉ khi sai là trả giá đắt.",
      "p": [
       "Đây là cách chủ trang chọn dựa trên tài liệu ở trên, chưa đo so sánh. Bạn nên tự thử: chạy cùng một việc ở 2 mức rồi so kết quả."
-     ]
+     ],
+     "fig": "pick"
     }
    ],
    "quiz": [
@@ -409,7 +432,7 @@
       "0:00 hôm sau"
      ],
      "ok": 2,
-     "why": "Hạn mức phiên reset 5 giờ sau tin nhắn đầu tiên của đợt. Mở chat mới không reset hạn mức."
+     "why": "Hạn mức phiên đặt lại 5 giờ sau tin nhắn đầu tiên của đợt. Mở chat mới không làm hạn mức đặt lại."
     },
     {
      "q": "Cùng 1 câu hỏi ngắn, trường hợp nào nhiều khả năng tốn hạn mức nhất?",
@@ -457,7 +480,7 @@
      "d": "2026-11-30"
     },
     {
-     "t": "Usage and length limits (support 11647753)",
+     "t": "Usage and length limits (support 11647753): connector tốn nhiều token, context window",
      "u": "https://support.claude.com/en/articles/11647753-usage-and-length-limits",
      "d": "2026-11-30"
     },
@@ -465,8 +488,29 @@
      "t": "Usage limit best practices (support 9797557, cập nhật 30/10/2026)",
      "u": "https://support.claude.com/en/articles/9797557",
      "d": "2026-11-30"
+    },
+    {
+     "t": "Connectors overview: connector chạy trên MCP, cho Claude đọc dữ liệu và làm việc",
+     "u": "https://claude.com/docs/connectors/overview",
+     "d": "2026-12-01"
+    },
+    {
+     "t": "MCP trong Claude: quyền theo quyền của bạn, ngắt lúc nào cũng được",
+     "u": "https://claude.com/docs/connectors/building/mcp",
+     "d": "2026-12-01"
+    },
+    {
+     "t": "What is MCP (modelcontextprotocol.io, bản 2026-07-28): so với cổng USB-C",
+     "u": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+     "d": "2026-12-01"
+    },
+    {
+     "t": "Create and edit files (support 12111783): code execution",
+     "u": "https://support.claude.com/en/articles/12111783",
+     "d": "2026-12-01"
     }
-   ]
+   ],
+   "flowSeq": "seq2"
   },
   {
    "id": "project-memory",
@@ -501,57 +545,57 @@
   },
   {
    "t": "harness",
-   "vi": "Phần app bọc quanh model: gửi câu hỏi kèm hướng dẫn, chạy tool, nhớ, áp quy tắc. (Anthropic gọi phần chạy vòng lặp agent là harness; gọi cả app như vậy là cách hiểu của trang này.)",
+   "vi": "Không dịch, giữ tiếng Anh. Phần app bọc quanh model: gửi câu hỏi kèm hướng dẫn, chạy tool, nhớ, áp quy tắc. (Anthropic gọi phần chạy vòng lặp agent là harness; gọi cả app như vậy là cách hiểu của trang này.)",
    "ex": "Như thân xe, bánh, tay lái quanh động cơ."
   },
   {
    "t": "tool",
-   "vi": "Công cụ mà harness chạy giúp model: tìm web, đọc file, mở trình duyệt…",
+   "vi": "Công cụ (tạm dịch). Chức năng chạy giúp model khi model yêu cầu: tìm web, đọc file, mở trình duyệt… Phần lớn do harness chạy; có tool chạy ở máy chủ Anthropic (vd. tìm web).",
    "ex": "Model nói \"tra giúp tôi\", harness đi tra."
   },
   {
    "t": "agent",
-   "vi": "Model + tool + vòng lặp: tự làm nhiều bước tới khi xong việc.",
+   "vi": "Tác tử (tạm dịch). Model + tool + vòng lặp: tự làm nhiều bước tới khi xong việc. (Tiêu chuẩn TCVN 13902 dịch \"AI agent\" là \"tác tử AI\".)",
    "ex": "Nhờ đặt lịch: tự xem lịch, tìm giờ trống, tạo sự kiện."
   },
   {
    "t": "agent loop",
-   "vi": "Vòng lặp: model xin tool → harness chạy → model đọc kết quả → lặp tới khi xong.",
+   "vi": "Vòng lặp agent (tạm dịch). Vòng lặp: model xin tool → harness chạy → model đọc kết quả → lặp tới khi xong.",
    "ex": "Như hỏi đường: đi một đoạn, hỏi tiếp, đi tiếp."
   },
   {
    "t": "pretraining",
-   "vi": "Giai đoạn model học từ lượng chữ rất lớn.",
+   "vi": "Tiền huấn luyện (tạm dịch). Giai đoạn model học từ lượng chữ rất lớn.",
    "ex": "Như đọc cả thư viện."
   },
   {
    "t": "post-training",
-   "vi": "Giai đoạn dạy thêm model cách trả lời hữu ích, an toàn, dựa trên phản hồi.",
+   "vi": "Hậu huấn luyện (tạm dịch). Giai đoạn dạy thêm model cách trả lời hữu ích, an toàn, dựa trên phản hồi.",
    "ex": "Như học nghề sau khi đã đọc sách."
   },
   {
    "t": "knowledge cutoff",
-   "vi": "Mốc thời gian kiến thức của model dừng lại.",
+   "vi": "Mốc kiến thức (tạm dịch). Mốc thời gian kiến thức của model dừng lại.",
    "ex": "Như tờ báo in ngày cũ: chuyện sau đó không có."
   },
   {
    "t": "context",
-   "vi": "Toàn bộ chữ model đang \"thấy\" trong một chat: câu hỏi, câu trả lời, file, kết quả tool.",
+   "vi": "Ngữ cảnh (tạm dịch). Toàn bộ chữ model đang \"thấy\" trong một chat: câu hỏi, câu trả lời, file, kết quả tool.",
    "ex": "Như mặt bàn làm việc: chật thì phải dọn bớt."
   },
   {
    "t": "session",
-   "vi": "Một phiên làm việc: cuộc chat cùng máy ảo chạy nó (file, tool).",
+   "vi": "Phiên (tạm dịch). Một phiên làm việc: cuộc chat cùng máy ảo chạy nó (file, tool).",
    "ex": "Như một ca làm việc có bàn riêng."
   },
   {
    "t": "account",
-   "vi": "Tài khoản Claude của bạn; cài đặt ở đây áp cho mọi chat.",
-   "ex": ""
+   "vi": "Tài khoản (tạm dịch). Tài khoản Claude của bạn; cài đặt ở đây áp cho mọi chat.",
+   "ex": "Như thẻ thành viên: cài đặt đi theo bạn ở mọi chat."
   },
   {
    "t": "project",
-   "vi": "Nhóm chat cùng một việc, có file, hướng dẫn và bộ nhớ riêng.",
+   "vi": "Dự án (tạm dịch). Nhóm chat cùng một việc, có file, hướng dẫn và bộ nhớ riêng.",
    "ex": "Như một tập hồ sơ riêng cho từng việc."
   },
   {
@@ -578,9 +622,38 @@
    "t": "thinking",
    "vi": "Suy nghĩ (tạm dịch). Bước model nghĩ trước khi viết câu trả lời; mức effort quyết định nghĩ nhiều hay ít.",
    "ex": "Như nháp ra giấy trước khi làm bài."
+  },
+  {
+   "t": "MCP",
+   "vi": "Không dịch, giữ tiếng Anh (Model Context Protocol). Chuẩn mở do Anthropic tạo để app AI nối với tool và dữ liệu bên ngoài; connector của Claude chạy trên chuẩn này.",
+   "ex": "Như cổng USB-C: một chuẩn cắm, nhiều thiết bị."
+  },
+  {
+   "t": "connector",
+   "vi": "Bộ kết nối. Cầu nối cho Claude đọc dữ liệu và làm việc trong app khác (Google Drive, Jira…), theo đúng quyền của bạn trong app đó.",
+   "ex": "Như dây cắm nối Claude với từng app."
+  },
+  {
+   "t": "cache",
+   "vi": "Bộ nhớ đệm (tạm dịch). Phần nội dung gửi model gần đây (vd. file trong project) được giữ lại, lần sau dùng lại tốn ít hạn mức hơn; nghỉ lâu thì hết hạn.",
+   "ex": "Như để sẵn tài liệu trên bàn, khỏi lấy lại từ tủ."
+  },
+  {
+   "t": "code execution",
+   "vi": "Thực thi mã (tạm dịch). Tính năng cho Claude chạy code trong một máy tính cách ly để tính toán, tạo và sửa file; bật ở Settings > Capabilities.",
+   "ex": "Như cho Claude một máy tính nháp riêng."
+  },
+  {
+   "t": "built-in browser",
+   "vi": "Trình duyệt tích hợp (tạm dịch). Trình duyệt nằm trong app Claude trên máy tính để Claude làm việc trên web; đăng nhập riêng, tách khỏi trình duyệt của bạn.",
+   "ex": "Như một trình duyệt thứ hai chỉ Claude dùng."
   }
  ],
  "changelog": [
+  {
+   "d": "2026-12-01",
+   "n": "0.5.0: bài 2 sửa theo tiêu chí xong của trang: vẽ lại sơ đồ cùng kiểu bài 1 (Bạn, Harness, Model, tool; khung nét đứt = vòng lặp), thêm hình \"Xem cả 6 bước\", thêm mục connector và MCP (hình ổ cắm chuẩn), thêm hình cho 2 mục còn thiếu. Thêm bản dịch cho 11 thuật ngữ cũ và 5 thuật ngữ mới (MCP, connector, cache, code execution, built-in browser). Bài 1: chữ trong hình \"cả 6 bước\" to hơn trên điện thoại; ví dụ trong bài và quiz đổi sang ví dụ chung."
+  },
   {
    "d": "2026-12-01",
    "n": "0.4.1–0.4.3 (góp ý của người đọc): thuật ngữ của bài hiện ngay đầu bài, kèm nghĩa; quiz bài 1 và 2 khó hơn (tình huống, 4 lựa chọn; bài 2 thành 5 câu); vẽ lại sơ đồ bài 2: khung nét đứt cho vòng lặp ②→⑤, số bước trên mũi tên, ô \"kết quả tool\" nằm trong context để thấy tool tốn token ở đâu. Sửa theo kiểm tra độc lập: vài câu viết sát nguồn hơn (mức Max, khi nào mở chat mới, token, cache)."

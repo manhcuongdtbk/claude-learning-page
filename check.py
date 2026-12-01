@@ -15,7 +15,7 @@ def W(m): warns.append(m)
 
 # Chỉ tên riêng, nhãn giao diện và từ tiếng Việt không dấu hay gặp. KHÔNG thêm thuật ngữ (tool, model, harness…) vào đây.
 OK_WORDS = set('''Claude Anthropic Mac Android iOS Google Drive Notion Jira Settings Usage General Capabilities Help Center
-Opus Sonnet Haiku Low Medium High Max Extra web file app chat Chat Menu Bạn Hạn mức
+Opus Sonnet Haiku Fable Code Academy USB-C claude Low Medium High Max Extra high xhigh web file File app App chat Chat Menu menu Bạn Hạn mức
 theo Khi khi Ghi ghi Xem xem Gom gom Hai hai Nghi nghi thanh Thanh nghĩ'''.split())
 VN_PLAIN = re.compile(r'^(?:[bcdghklmnpqrstvx]|ch|gh|gi|kh|ng|ngh|nh|ph|qu|th|tr)?(?:a|e|i|o|u|y|ai|ao|au|ay|eo|ia|iu|oa|oe|oi|ua|ui|uy|uoi|uoc|uong|ieu|ien|iet)(?:c|ch|m|n|ng|nh|p|t)?$', re.I)
 def strip(s): return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
@@ -31,9 +31,10 @@ def quiz_text(L):
     return '\n'.join([x.get('q', '') + '\n' + '\n'.join(x.get('a') or []) + '\n' + x.get('why', '') for x in L.get('quiz', [])])
 def eng_candidates(txt, marked):
     plain = re.sub(r'\[\[.+?\]\]', '', txt); out = set()
+    marked_words = {x for t in marked for x in t.split()}  # 'loop' của [[agent loop]] tính là đã có
     for w in re.findall(r'\b[A-Za-z][A-Za-z\-]{2,}\b', plain):
         if w in OK_WORDS or w != strip(w) or VN_PLAIN.match(w): continue
-        if w.lower() in marked: continue
+        if w.lower() in marked or w.lower() in marked_words: continue
         out.add(w)
     return sorted(out)
 
