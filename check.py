@@ -13,13 +13,13 @@ fails, warns = [], []
 def F(m): fails.append(m)
 def W(m): warns.append(m)
 
-# Chỉ tên riêng, nhãn giao diện và từ tiếng Việt không dấu hay gặp. KHÔNG thêm thuật ngữ (tool, model, harness…) vào đây.
+# Chỉ tên riêng (sản phẩm, gói, định dạng file), nhãn giao diện, từ mượn phổ biến (web, file, app, chat, link, email) và từ tiếng Việt không dấu hay gặp. KHÔNG thêm thuật ngữ (tool, model, harness…) vào đây.
 OK_WORDS = set('''Claude Anthropic Mac Android iOS Google Drive Notion Jira Settings Usage General Capabilities Help Center
 Opus Sonnet Haiku Fable Code Academy USB-C claude Free Pro Ultra Low Medium High Max xhigh web file File app App chat Chat Menu menu Bạn Hạn mức
 theo Khi khi Ghi ghi Xem xem Gom gom Hai hai Nghi nghi thanh Thanh nghĩ
-link email HTML Docs Slides Sheets Design Share Export Activity Commenter ZIP Markdown PDF Word PowerPoint'''.split())
+link email Docs Slides Data Whiteboards Motion Team Enterprise Sheets Design Share Export Activity Commenter ZIP Markdown PDF Word PowerPoint'''.split())
 # Nhãn giao diện nhiều chữ: chỉ bỏ qua khi khớp cả cụm
-OK_PHRASES = ['Settings > Your Claude', 'Your Claude', 'Reset memory', 'Use account memory', 'Extra high', 'nút Manage', 'mục Account', 'mục Instructions', 'Anyone with the link', 'Can view', 'Can edit', 'Only you', 'Google Docs', 'Google Slides', 'General access']
+OK_PHRASES = ['Settings > Your Claude', 'Your Claude', 'Reset memory', 'Use account memory', 'Extra high', 'nút Manage', 'mục Account', 'mục Instructions', 'Anyone with the link', 'Can view', 'Can edit', 'Only you', 'Google Docs', 'Google Slides', 'General access', 'Always share latest version']
 VN_PLAIN = re.compile(r'^(?:[bcdghklmnpqrstvx]|ch|gh|gi|kh|ng|ngh|nh|ph|qu|th|tr)?(?:a|e|i|o|u|y|ai|ao|au|ay|eo|ia|iu|oa|oe|oi|ua|ui|uy|uoi|uoc|uong|ieu|ien|iet)(?:c|ch|m|n|ng|nh|p|t)?$', re.I)
 def strip(s): return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
 
