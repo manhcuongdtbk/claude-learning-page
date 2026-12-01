@@ -15,14 +15,18 @@ def W(m): warns.append(m)
 
 # Chỉ tên riêng, nhãn giao diện và từ tiếng Việt không dấu hay gặp. KHÔNG thêm thuật ngữ (tool, model, harness…) vào đây.
 OK_WORDS = set('''Claude Anthropic Mac Android iOS Google Drive Notion Jira Settings Usage General Capabilities Help Center
-Opus Sonnet Haiku Fable Code Academy USB-C claude Low Medium High Max Extra high xhigh web file File app App chat Chat Menu menu Your Manage Reset Use Account Free Pro Ultra Bạn Hạn mức
+Opus Sonnet Haiku Fable Code Academy USB-C claude Free Pro Ultra Instructions Low Medium High Max xhigh web file File app App chat Chat Menu menu Bạn Hạn mức
 theo Khi khi Ghi ghi Xem xem Gom gom Hai hai Nghi nghi thanh Thanh nghĩ'''.split())
+# Nhãn giao diện nhiều chữ: chỉ bỏ qua khi khớp cả cụm
+OK_PHRASES = ['Settings > Your Claude', 'Your Claude', 'Reset memory', 'Use account memory', 'Extra high', 'nút Manage', 'mục Account']
 VN_PLAIN = re.compile(r'^(?:[bcdghklmnpqrstvx]|ch|gh|gi|kh|ng|ngh|nh|ph|qu|th|tr)?(?:a|e|i|o|u|y|ai|ao|au|ay|eo|ia|iu|oa|oe|oi|ua|ui|uy|uoi|uoc|uong|ieu|ien|iet)(?:c|ch|m|n|ng|nh|p|t)?$', re.I)
 def strip(s): return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
 
 def body_text(L):
     parts = [L.get('lead', ''), L.get('flowTitle', '')]
-    parts += [f.get('text', '') for f in L.get('flow', [])]
+    parts += [f.get('text', '') + ' ' + f.get('who', '') for f in L.get('flow', [])]
+    for k in [L.get('flowFig'), L.get('flowSeq')] + [s.get('fig') for s in L.get('sections', [])]:
+        if k in FIGS: parts.append(re.sub(r'<[^>]+>', ' ', FIGS[k]))  # chữ trong hình
     for s in L.get('sections', []):
         parts += [s.get('h', ''), s.get('s', '')] + s.get('p', []) + s.get('list', [])
         parts += [str(v) for v in (s.get('test') or {}).values()]
@@ -31,10 +35,11 @@ def quiz_text(L):
     return '\n'.join([x.get('q', '') + '\n' + '\n'.join(x.get('a') or []) + '\n' + x.get('why', '') for x in L.get('quiz', [])])
 def eng_candidates(txt, marked):
     plain = re.sub(r'\[\[.+?\]\]', '', txt); out = set()
-    marked_words = {x for t in marked for x in t.split()}  # 'loop' của [[agent loop]] tính là đã có
+    for ph in OK_PHRASES + sorted(marked, key=len, reverse=True):  # bỏ cả cụm (nhãn giao diện, thuật ngữ đã đánh dấu)
+        plain = re.sub(re.escape(ph), ' ', plain, flags=re.I)
     for w in re.findall(r'\b[A-Za-z][A-Za-z\-]{2,}\b', plain):
         if w in OK_WORDS or w != strip(w) or VN_PLAIN.match(w): continue
-        if w.lower() in marked or w.lower() in marked_words: continue
+        if w.lower() in marked: continue
         out.add(w)
     return sorted(out)
 
@@ -68,6 +73,7 @@ for L in ready:
     for s in L.get('sections', []):
         h = s.get('h')
         if not s.get('s'): F(f'{lid}: mục "{h}" thiếu câu tóm tắt s')
+        elif len(re.findall(r'[.!?](\s|$)', s['s'])) > 1: W(f'{lid}: mục "{h}" câu tóm tắt s có hơn 1 câu')
         if not s.get('fig') and s.get('label') != 'Thử': W(f'{lid}: mục "{h}" không có hình')
         if s.get('label') not in ('TL', 'Thử', 'Suy ra'): F(f'{lid}: mục "{h}" nhãn lạ {s.get("label")}')
         if s.get('fig') and s['fig'] not in FIGS: F(f'{lid}: hình {s["fig"]} không có trong figs')
