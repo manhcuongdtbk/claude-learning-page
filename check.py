@@ -6,7 +6,7 @@
 import json, re, sys, subprocess, time, unicodedata, asyncio, os, socket, urllib.request
 
 SITE = sys.argv[1] if len(sys.argv) > 1 else '.'
-d = json.load(open(os.path.join(SITE, 'data.json')))
+d = json.load(open(os.path.join(SITE, 'data.json'), encoding='utf-8'))
 G = {g['t']: g for g in d['glossary']}
 FIGS = d.get('figs', {})
 fails, warns = [], []
@@ -28,7 +28,7 @@ def body_text(L):
         parts += [str(v) for v in (s.get('test') or {}).values()]
     return '\n'.join(parts)
 def quiz_text(L):
-    return '\n'.join([x.get('q', '') + '\n' + '\n'.join(x.get('a', [])) + '\n' + x.get('why', '') for x in L.get('quiz', [])])
+    return '\n'.join([x.get('q', '') + '\n' + '\n'.join(x.get('a') or []) + '\n' + x.get('why', '') for x in L.get('quiz', [])])
 def eng_candidates(txt, marked):
     plain = re.sub(r'\[\[.+?\]\]', '', txt); out = set()
     for w in re.findall(r'\b[A-Za-z][A-Za-z\-]{2,}\b', plain):
@@ -81,9 +81,10 @@ for L in ready:
     q = L.get('quiz', [])
     if len(q) < 4: F(f'{lid}: quiz ít hơn 4 câu')
     for i, x in enumerate(q):
-        if len(x['a']) != 4: F(f'{lid}: quiz câu {i+1} không đủ 4 lựa chọn')
-        if not 0 <= x['ok'] < len(x['a']): F(f'{lid}: quiz câu {i+1} ok ngoài phạm vi')
-        if i and q[i-1]['ok'] == x['ok']: F(f'{lid}: quiz câu {i} và {i+1} đáp án đúng cùng vị trí')
+        a, ok = x.get('a') or [], x.get('ok')
+        if len(a) != 4: F(f'{lid}: quiz câu {i+1} không đủ 4 lựa chọn')
+        if not isinstance(ok, int) or not 0 <= ok < len(a): F(f'{lid}: quiz câu {i+1} thiếu ok hoặc ok ngoài phạm vi')
+        if i and ok is not None and q[i-1].get('ok') == ok: F(f'{lid}: quiz câu {i} và {i+1} đáp án đúng cùng vị trí')
         if not x.get('why'): F(f'{lid}: quiz câu {i+1} thiếu why')
     # D6 nguồn
     if not L.get('sources'): F(f'{lid}: không có nguồn')

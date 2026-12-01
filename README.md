@@ -24,4 +24,4 @@ Thuật ngữ và bản dịch theo [glossary-en-vi](https://github.com/manhcuon
 
 ## Giấy phép
 - Code (`site/index.html`, `check.py`, `.github/`): MIT, xem `LICENSE`.
-- Nội dung (`site/data.json`, `PROCESS.md`, `README.md`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Tên sản phẩm và tài liệu được dẫn thuộc chủ sở hữu tương ứng.
+- Nội dung (`site/data.json`, `PROCESS.md`, `README.md`): © 2026 manhcuongdtbk, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — dùng lại thì ghi công + link repo. Tên sản phẩm và tài liệu được dẫn thuộc chủ sở hữu tương ứng.
