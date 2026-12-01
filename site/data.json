@@ -1,5 +1,5 @@
 {
- "version": "0.6.2",
+ "version": "0.7.0",
  "updated": "2026-12-01",
  "figs": {
   "seq": "<svg viewBox='0 0 370 520' role='img' aria-label='Sequence diagram: Bạn, Harness, Model, tool nhắn qua lại theo 6 bước; bước 3 đến 5 có thể lặp (agent loop)'><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M45 58V512'/><rect class='f-box' x='3' y='10' width='84' height='46' rx='10'/><text x='45' y='34'>Bạn</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M140 58V512'/><rect class='f-soft' x='98' y='10' width='84' height='46' rx='10'/><text x='140' y='34'>Harness</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M235 58V512'/><rect class='f-pk' x='193' y='10' width='84' height='46' rx='10'/><text class='f-pkt' x='235' y='34'>Model</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M325 58V512'/><rect class='f-box' x='283' y='10' width='84' height='46' rx='10'/><text x='325' y='25' style='font-size:15px'>tool</text><text x='325' y='43' style='font-size:15px'>tìm web</text><rect x='6' y='186' width='358' height='214' rx='8' style='fill:none;stroke:var(--em);stroke-width:2;stroke-dasharray:7 5'/><text class='f-l' x='16' y='388' style='fill:var(--emk);font-size:15px'>↻ lặp khi cần = agent loop</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M58 104H134'/><circle cx='45' cy='104' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='45' y='105'>1</text><text x='92.5' y='89' style='font-size:15px;font-weight:400'>câu hỏi</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 156H229'/><circle cx='140' cy='156' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='157'>2</text><text x='187.5' y='141' style='font-size:15px;font-weight:400'>câu hỏi + tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M222 218H146'/><circle cx='235' cy='218' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='235' y='219'>3</text><text x='187.5' y='203' style='font-size:15px;font-weight:400'>xin chạy tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 268H319'/><circle cx='140' cy='268' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='269'>4</text><text x='232.5' y='253' style='font-size:15px;font-weight:400'>chạy tìm web</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M312 316H146'/><circle cx='325' cy='316' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='325' y='317'>4</text><text x='232.5' y='301' style='font-size:15px;font-weight:400'>kết quả</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 364H229'/><circle cx='140' cy='364' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='365'>5</text><text x='187.5' y='349' style='font-size:15px;font-weight:400'>kết quả tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M222 438H146'/><circle cx='235' cy='438' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='235' y='439'>5</text><text x='187.5' y='423' style='font-size:15px;font-weight:400'>câu trả lời</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M127 488H51'/><circle cx='140' cy='488' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='489'>6</text><text x='92.5' y='473' style='font-size:15px;font-weight:400'>câu trả lời</text></svg>",
@@ -24,7 +24,13 @@
   "memtopics": "<svg viewBox='0 0 320 196' role='img' aria-label='Memory là nhiều mục theo chủ đề; Claude ghi ngay khi chat; bạn xem, sửa, xoá từng mục'><rect class='f-pk' x='8' y='8' width='176' height='36' rx='8'/><text class='f-pkt f-s' x='96' y='26'>vai trò, công việc</text><rect class='f-pk' x='8' y='52' width='176' height='36' rx='8'/><text class='f-pkt f-s' x='96' y='70'>người và nơi chốn</text><rect class='f-pk' x='8' y='96' width='176' height='36' rx='8'/><text class='f-pkt f-s' x='96' y='114'>cách giao tiếp</text><rect class='f-pk' x='8' y='140' width='176' height='36' rx='8'/><text class='f-pkt f-s' x='96' y='158'>chi tiết dự án</text><path class='f-ar' d='M190 80H214'/><rect class='f-box' x='220' y='40' width='92' height='84' rx='10'/><text class='f-s' x='266' y='64'>bạn xem,</text><text class='f-s' x='266' y='84'>sửa, xoá</text><text class='f-s' x='266' y='104'>từng mục</text><text class='f-s' x='266' y='150'>Claude ghi</text><text class='f-s' x='266' y='170'>ngay khi chat</text></svg>",
   "memsplit": "<svg viewBox='0 0 320 200' role='img' aria-label='Chat trong project A dùng memory project A và memory tài khoản, không dùng memory project B'><rect class='f-soft' x='8' y='8' width='304' height='40' rx='10'/><text class='f-s' x='160' y='28'>memory tài khoản</text><rect class='f-pk' x='8' y='100' width='140' height='46' rx='10'/><text class='f-pkt f-s' x='78' y='123'>memory project A</text><rect class='f-box' style='opacity:.55' x='172' y='100' width='140' height='46' rx='10'/><text class='f-s' x='242' y='123'>memory project B</text><rect class='f-box' x='8' y='160' width='140' height='34' rx='8'/><text class='f-s' x='78' y='177'>chat trong A</text><path class='f-ar' d='M60 56V92'/><path class='f-ar' d='M78 146V154'/><text class='f-s' x='242' y='168'>✕ chat trong A</text><text class='f-s' x='242' y='186'>không đọc B</text></svg>",
   "rag": "<svg viewBox='0 0 320 170' role='img' aria-label='File project nhiều gần đầy context: Claude tìm đoạn liên quan đưa vào context, sức chứa tăng tới 10 lần'><rect class='f-box' x='8' y='14' width='28' height='40' rx='4'/><rect class='f-box' x='42' y='14' width='28' height='40' rx='4'/><rect class='f-box' x='76' y='14' width='28' height='40' rx='4'/><rect class='f-box' x='8' y='64' width='28' height='40' rx='4'/><rect class='f-box' x='42' y='64' width='28' height='40' rx='4'/><rect class='f-box' x='76' y='64' width='28' height='40' rx='4'/><text class='f-s' x='56' y='130'>nhiều file</text><path class='f-ar' d='M112 60H140'/><rect class='f-soft' x='146' y='34' width='70' height='52' rx='10'/><text class='f-s' x='181' y='54'>tìm đoạn</text><text class='f-s' x='181' y='72'>liên quan</text><path class='f-ar' d='M216 60H236'/><rect class='f-box' x='242' y='20' width='70' height='80' rx='10'/><text class='f-s' x='277' y='40'>context</text><rect class='f-pk' x='254' y='52' width='46' height='12' rx='3'/><rect class='f-pk' x='254' y='72' width='46' height='12' rx='3'/><text class='f-s' x='220' y='130'>sức chứa tới ×10 (gói trả phí)</text></svg>",
-  "decide": "<svg viewBox='0 0 320 214' role='img' aria-label='Luật cho mọi việc: Instructions tài khoản; luật của 1 việc: Instructions project; tài liệu: file project; điều về bạn: memory; việc dở dang: chỗ để việc'><rect class='f-box' x='8' y='6' width='124' height='34' rx='8'/><text class='f-s' x='70' y='23'>Luật cho mọi việc</text><path class='f-ar' d='M132 23H146'/><rect class='f-pk' x='152' y='6' width='160' height='34' rx='8'/><text class='f-pkt f-s' x='232' y='23'>Instructions for Claude</text><rect class='f-box' x='8' y='48' width='124' height='34' rx='8'/><text class='f-s' x='70' y='65'>Luật của 1 việc</text><path class='f-ar' d='M132 65H146'/><rect class='f-pk' x='152' y='48' width='160' height='34' rx='8'/><text class='f-pkt f-s' x='232' y='65'>project instructions</text><rect class='f-box' x='8' y='90' width='124' height='34' rx='8'/><text class='f-s' x='70' y='107'>Tài liệu</text><path class='f-ar' d='M132 107H146'/><rect class='f-pk' x='152' y='90' width='160' height='34' rx='8'/><text class='f-pkt f-s' x='232' y='107'>file project</text><rect class='f-box' x='8' y='132' width='124' height='34' rx='8'/><text class='f-s' x='70' y='149'>Điều về bạn</text><path class='f-ar' d='M132 149H146'/><rect class='f-pk' x='152' y='132' width='160' height='34' rx='8'/><text class='f-pkt f-s' x='232' y='149'>memory</text><rect class='f-box' x='8' y='174' width='124' height='34' rx='8'/><text class='f-s' x='70' y='191'>Việc dở dang</text><path class='f-ar' d='M132 191H146'/><rect class='f-pk' x='152' y='174' width='160' height='34' rx='8'/><text class='f-pkt f-s' x='232' y='191'>chỗ để việc</text></svg>"
+  "decide": "<svg viewBox='0 0 320 214' role='img' aria-label='Luật cho mọi việc: Instructions tài khoản; luật của 1 việc: Instructions project; tài liệu: file project; điều về bạn: memory; việc dở dang: chỗ để việc'><rect class='f-box' x='8' y='6' width='124' height='34' rx='8'/><text class='f-s' x='70' y='23'>Luật cho mọi việc</text><path class='f-ar' d='M132 23H146'/><rect class='f-pk' x='152' y='6' width='160' height='34' rx='8'/><text class='f-pkt f-s' x='232' y='23'>Instructions for Claude</text><rect class='f-box' x='8' y='48' width='124' height='34' rx='8'/><text class='f-s' x='70' y='65'>Luật của 1 việc</text><path class='f-ar' d='M132 65H146'/><rect class='f-pk' x='152' y='48' width='160' height='34' rx='8'/><text class='f-pkt f-s' x='232' y='65'>project instructions</text><rect class='f-box' x='8' y='90' width='124' height='34' rx='8'/><text class='f-s' x='70' y='107'>Tài liệu</text><path class='f-ar' d='M132 107H146'/><rect class='f-pk' x='152' y='90' width='160' height='34' rx='8'/><text class='f-pkt f-s' x='232' y='107'>file project</text><rect class='f-box' x='8' y='132' width='124' height='34' rx='8'/><text class='f-s' x='70' y='149'>Điều về bạn</text><path class='f-ar' d='M132 149H146'/><rect class='f-pk' x='152' y='132' width='160' height='34' rx='8'/><text class='f-pkt f-s' x='232' y='149'>memory</text><rect class='f-box' x='8' y='174' width='124' height='34' rx='8'/><text class='f-s' x='70' y='191'>Việc dở dang</text><path class='f-ar' d='M132 191H146'/><rect class='f-pk' x='152' y='174' width='160' height='34' rx='8'/><text class='f-pkt f-s' x='232' y='191'>chỗ để việc</text></svg>",
+  "share4": "<svg class='v' viewBox='0 0 320 440' role='img' aria-label='Sơ đồ: Bạn nhờ Claude; Harness gửi Model soạn rồi lưu thành artifact chỉ bạn thấy; Bạn bấm Share; người xem mở link; Bạn nhờ sửa, Claude đăng bản mới cùng link; người xem thấy bản mới'><rect class='f-box n' data-k='you' x='100' y='8' width='120' height='50' rx='12'/><text x='160' y='34'>Bạn</text><rect class='f-soft n' data-k='h' x='14' y='110' width='136' height='56' rx='12'/><text x='82' y='139'>Harness</text><rect class='f-pk n' data-k='m' x='176' y='110' width='110' height='56' rx='12'/><text class='f-pkt' x='231' y='139'>Model</text><rect class='f-box n' data-k='art' x='40' y='226' width='200' height='64' rx='12'/><text x='140' y='252'>Artifact</text><text class='f-s' x='140' y='274'>trang, tài liệu, bảng</text><rect class='f-box n' data-k='view' x='80' y='362' width='120' height='56' rx='12'/><text x='140' y='391'>Người xem</text><path class='f-ar n' data-k='a1' d='M120 58V102'/><path class='f-ar n' data-k='a5' d='M140 58V102'/><path class='f-ar n' data-k='a2' d='M150 128H168'/><path class='f-ar n' data-k='a2b' d='M176 150H158'/><path class='f-ar n' data-k='a2c' d='M82 166V218'/><path class='f-ar n' data-k='a3' d='M220 33H304V258H248'/><path class='f-ar n' data-k='a4' d='M120 290V354'/><path class='f-ar n' data-k='a6' d='M160 290V354'/><circle class='f-em' cx='104' cy='80' r='10'/><text class='f-dk f-s' x='104' y='81'>1</text><circle class='f-em' cx='156' cy='80' r='10'/><text class='f-dk f-s' x='156' y='81'>5</text><circle class='f-em' cx='163' cy='106' r='10'/><text class='f-dk f-s' x='163' y='107'>2</text><circle class='f-em' cx='304' cy='196' r='10'/><text class='f-dk f-s' x='304' y='197'>3</text><circle class='f-em' cx='104' cy='322' r='10'/><text class='f-dk f-s' x='104' y='323'>4</text><circle class='f-em' cx='176' cy='322' r='10'/><text class='f-dk f-s' x='176' y='323'>6</text></svg><svg class='h' viewBox='0 0 640 250' role='img' aria-label='Sơ đồ: Bạn nhờ Claude; Harness gửi Model soạn rồi lưu thành artifact chỉ bạn thấy; Bạn bấm Share; người xem mở link; Bạn nhờ sửa, Claude đăng bản mới cùng link; người xem thấy bản mới'><rect class='f-box n' data-k='you' x='10' y='60' width='100' height='80' rx='12'/><text x='60' y='104'>Bạn</text><rect class='f-soft n' data-k='h' x='160' y='60' width='110' height='80' rx='12'/><text x='215' y='104'>Harness</text><rect class='f-pk n' data-k='m' x='160' y='180' width='110' height='56' rx='12'/><text class='f-pkt' x='215' y='212'>Model</text><rect class='f-box n' data-k='art' x='320' y='60' width='150' height='80' rx='12'/><text x='395' y='94'>Artifact</text><text class='f-s' x='395' y='118'>trang, tài liệu, bảng</text><rect class='f-box n' data-k='view' x='530' y='60' width='100' height='80' rx='12'/><text x='580' y='104'>Người xem</text><path class='f-ar n' data-k='a1' d='M110 84H152'/><path class='f-ar n' data-k='a5' d='M110 116H152'/><path class='f-ar n' data-k='a2' d='M200 140V172'/><path class='f-ar n' data-k='a2b' d='M230 180V148'/><path class='f-ar n' data-k='a2c' d='M270 100H312'/><path class='f-ar n' data-k='a3' d='M60 60V24H395V52'/><path class='f-ar n' data-k='a4' d='M470 84H522'/><path class='f-ar n' data-k='a6' d='M470 116H522'/><circle class='f-em' cx='131' cy='70' r='10'/><text class='f-dk f-s' x='131' y='71'>1</text><circle class='f-em' cx='131' cy='132' r='10'/><text class='f-dk f-s' x='131' y='133'>5</text><circle class='f-em' cx='291' cy='86' r='10'/><text class='f-dk f-s' x='291' y='87'>2</text><circle class='f-em' cx='228' cy='24' r='10'/><text class='f-dk f-s' x='228' y='25'>3</text><circle class='f-em' cx='496' cy='70' r='10'/><text class='f-dk f-s' x='496' y='71'>4</text><circle class='f-em' cx='496' cy='132' r='10'/><text class='f-dk f-s' x='496' y='133'>6</text></svg>",
+  "seq4": "<svg viewBox='0 0 370 572' role='img' aria-label='Sequence diagram: Bạn, Harness, Model, Artifact, Người xem theo 6 bước: yêu cầu, soạn và lưu artifact chỉ bạn thấy, Share, người xem mở link, nhờ sửa và đăng bản mới cùng link, người xem thấy bản mới'><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M37 58V564'/><rect class='f-box' x='3' y='10' width='68' height='46' rx='10'/><text x='37' y='34' style='font-size:15px'>Bạn</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M111 58V564'/><rect class='f-soft' x='77' y='10' width='68' height='46' rx='10'/><text x='111' y='34' style='font-size:15px'>Harness</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M185 58V564'/><rect class='f-pk' x='151' y='10' width='68' height='46' rx='10'/><text class='f-pkt' x='185' y='34' style='font-size:15px'>Model</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M259 58V564'/><rect class='f-box' x='225' y='10' width='68' height='46' rx='10'/><text x='259' y='34' style='font-size:15px'>Artifact</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M333 58V564'/><rect class='f-box' x='299' y='10' width='68' height='46' rx='10'/><text x='333' y='27' style='font-size:15px'>Người</text><text x='333' y='45' style='font-size:15px'>xem</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M50 104H105'/><circle cx='37' cy='104' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='37' y='105'>1</text><text x='74.0' y='89' style='font-size:15px;font-weight:400'>yêu cầu</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M124 156H179'/><circle cx='111' cy='156' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='111' y='157'>2</text><text x='148.0' y='141' style='font-size:15px;font-weight:400'>yêu cầu</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M172 208H117'/><circle cx='185' cy='208' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='185' y='209'>2</text><text x='148.0' y='193' style='font-size:15px;font-weight:400'>nội dung</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M124 260H253'/><circle cx='111' cy='260' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='111' y='261'>2</text><text x='185.0' y='245' style='font-size:15px;font-weight:400'>lưu: chỉ bạn thấy</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M50 312H253'/><circle cx='37' cy='312' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='37' y='313'>3</text><text x='148.0' y='297' style='font-size:15px;font-weight:400'>Share: mời / link</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M320 364H265'/><circle cx='333' cy='364' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='333' y='365'>4</text><text x='296.0' y='349' style='font-size:15px;font-weight:400'>mở link</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M50 416H105'/><circle cx='37' cy='416' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='37' y='417'>5</text><text x='74.0' y='401' style='font-size:15px;font-weight:400'>nhờ sửa</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M124 468H253'/><circle cx='111' cy='468' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='111' y='469'>5</text><text x='185.0' y='453' style='font-size:15px;font-weight:400'>bản mới, cùng link</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M272 520H327'/><circle cx='259' cy='520' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='259' y='521'>6</text><text x='296.0' y='505' style='font-size:15px;font-weight:400'>bản mới</text></svg>",
+  "kinds4": "<svg viewBox='0 0 320 214' role='img' aria-label='Artifact có 2 nhóm: làm từ template (Docs, Slides, Sheets, Design) sửa thẳng được và xuất ra file; trang tự dựng (HTML) tương tác, nhờ Claude sửa'><rect class='f-soft' x='8' y='8' width='304' height='98' rx='12'/><text class='f-s f-l' x='20' y='26'>Làm từ template</text><rect class='f-box' x='20' y='38' width='64' height='34' rx='8'/><text class='f-s' x='52' y='55'>Docs</text><rect class='f-box' x='90' y='38' width='64' height='34' rx='8'/><text class='f-s' x='122' y='55'>Slides</text><rect class='f-box' x='160' y='38' width='64' height='34' rx='8'/><text class='f-s' x='192' y='55'>Sheets</text><rect class='f-box' x='230' y='38' width='70' height='34' rx='8'/><text class='f-s' x='265' y='55'>Design</text><text class='f-s f-l' x='20' y='92'>bạn sửa thẳng, xuất ra file</text><rect class='f-soft' x='8' y='116' width='304' height='90' rx='12'/><text class='f-s f-l' x='20' y='134'>Trang tự dựng (HTML)</text><rect class='f-box' x='20' y='146' width='280' height='34' rx='8'/><text class='f-s' x='160' y='163'>trang web nhỏ, công cụ, bài học</text><text class='f-s f-l' x='20' y='196'>tương tác được, nhờ Claude sửa</text></svg>",
+  "who4": "<svg viewBox='0 0 320 196' role='img' aria-label='Anyone with the link: ai có link cũng mở, đa số không cần đăng nhập, không comment được. Mời qua email: chỉ người được mời, phải đăng nhập, comment được nếu có quyền Commenter'><rect class='f-soft' x='8' y='8' width='148' height='180' rx='12'/><text class='f-s' x='82' y='28'>Anyone with</text><text class='f-s' x='82' y='46'>the link</text><text class='f-s f-l' x='18' y='80'>ai có link</text><text class='f-s f-l' x='18' y='102'>cũng mở</text><text class='f-s f-l' x='18' y='132'>đa số không cần</text><text class='f-s f-l' x='18' y='152'>đăng nhập</text><text class='f-s f-l' x='18' y='176'>✕ không góp ý</text><rect class='f-pk' x='164' y='8' width='148' height='180' rx='12'/><text class='f-pkt f-s' x='238' y='28'>Mời qua</text><text class='f-pkt f-s' x='238' y='46'>email</text><text class='f-pkt f-s f-l' x='174' y='80'>chỉ người</text><text class='f-pkt f-s f-l' x='174' y='102'>được mời</text><text class='f-pkt f-s f-l' x='174' y='132'>phải đăng nhập</text><text class='f-pkt f-s f-l' x='174' y='152'>đúng email</text><text class='f-pkt f-s f-l' x='174' y='176'>✓ góp ý được</text></svg>",
+  "login4": "<svg viewBox='0 0 340 176' role='img' aria-label='Người mở link: trang HTML thường không cần đăng nhập; Docs và Sheets phải đăng nhập và chỉ xem; phần hỏi Claude hoặc connector không chạy với người ngoài tổ chức'><rect class='f-box' x='8' y='6' width='124' height='34' rx='8'/><text class='f-s' x='70.0' y='23'>Trang HTML</text><path class='f-ar' d='M132 23H146'/><rect class='f-pk' x='152' y='6' width='180' height='34' rx='8'/><text class='f-pkt f-s' x='242.0' y='23'>đa số không cần đăng nhập</text><rect class='f-box' x='8' y='48' width='124' height='34' rx='8'/><text class='f-s' x='70.0' y='65'>Docs, Sheets</text><path class='f-ar' d='M132 65H146'/><rect class='f-pk' x='152' y='48' width='180' height='34' rx='8'/><text class='f-pkt f-s' x='242.0' y='65'>phải đăng nhập, chỉ xem</text><rect class='f-box' x='8' y='90' width='124' height='34' rx='8'/><text class='f-s' x='70.0' y='107'>Phần hỏi Claude</text><path class='f-ar' d='M132 107H146'/><rect class='f-pk' x='152' y='90' width='180' height='34' rx='8'/><text class='f-pkt f-s' x='242.0' y='107'>người ngoài: không chạy</text><rect class='f-box' x='8' y='132' width='124' height='34' rx='8'/><text class='f-s' x='70.0' y='149'>Phần connector</text><path class='f-ar' d='M132 149H146'/><rect class='f-pk' x='152' y='132' width='180' height='34' rx='8'/><text class='f-pkt f-s' x='242.0' y='149'>người ngoài: không chạy</text></svg>",
+  "decide4": "<svg viewBox='0 0 320 218' role='img' aria-label='Cần gì chọn gì: tài liệu để đọc và góp ý chọn Docs; trình chiếu chọn Slides; bảng để điền và tính chọn Sheets; ấn phẩm, giao diện chọn Design; công cụ tương tác chọn trang HTML'><rect class='f-box' x='8' y='6' width='142' height='34' rx='8'/><text class='f-s' x='79.0' y='23'>Tài liệu đọc, góp ý</text><path class='f-ar' d='M150 23H164'/><rect class='f-pk' x='170' y='6' width='142' height='34' rx='8'/><text class='f-pkt f-s' x='241.0' y='23'>Docs</text><rect class='f-box' x='8' y='48' width='142' height='34' rx='8'/><text class='f-s' x='79.0' y='65'>Trình chiếu</text><path class='f-ar' d='M150 65H164'/><rect class='f-pk' x='170' y='48' width='142' height='34' rx='8'/><text class='f-pkt f-s' x='241.0' y='65'>Slides</text><rect class='f-box' x='8' y='90' width='142' height='34' rx='8'/><text class='f-s' x='79.0' y='107'>Bảng điền, tính</text><path class='f-ar' d='M150 107H164'/><rect class='f-pk' x='170' y='90' width='142' height='34' rx='8'/><text class='f-pkt f-s' x='241.0' y='107'>Sheets</text><rect class='f-box' x='8' y='132' width='142' height='34' rx='8'/><text class='f-s' x='79.0' y='149'>Ấn phẩm, giao diện</text><path class='f-ar' d='M150 149H164'/><rect class='f-pk' x='170' y='132' width='142' height='34' rx='8'/><text class='f-pkt f-s' x='241.0' y='149'>Design</text><rect class='f-box' x='8' y='174' width='142' height='34' rx='8'/><text class='f-s' x='79.0' y='191'>Công cụ tương tác</text><path class='f-ar' d='M150 191H164'/><rect class='f-pk' x='170' y='174' width='142' height='34' rx='8'/><text class='f-pkt f-s' x='241.0' y='191'>trang HTML tự dựng</text></svg>"
  },
  "labels": {
   "TL": {
@@ -737,8 +743,237 @@
   {
    "id": "artifact",
    "no": 4,
-   "status": "soon",
-   "title": "Artifact: trang, tài liệu, chia sẻ"
+   "status": "ready",
+   "title": "Artifact: trang, tài liệu, chia sẻ",
+   "lead": "Thứ Claude làm ra mà bạn muốn giữ, sửa hay gửi người khác (tài liệu, bảng, trang web nhỏ) là 1 [[artifact]]: có link riêng, chỉ bạn thấy tới khi bạn bấm Share.",
+   "flowTitle": "Từ lúc nhờ Claude làm tới lúc người khác xem",
+   "flowFig": "share4",
+   "flowSeq": "seq4",
+   "flowSeqNote": "Số trong vòng tròn = số bước ở trên. Bài này không có vòng lặp.",
+   "flow": [
+    {
+     "who": "Bạn",
+     "hl": [
+      "you",
+      "a1"
+     ],
+     "text": "① Nhờ Claude làm 1 thứ để giữ hoặc gửi đi, vd. \"làm bảng chi tiêu tháng này\"."
+    },
+    {
+     "who": "Harness",
+     "hl": [
+      "h",
+      "a2",
+      "m",
+      "a2b",
+      "a2c",
+      "art"
+     ],
+     "text": "② [[harness]] gửi yêu cầu cho [[model]]; model soạn nội dung, harness lưu thành 1 [[artifact]]. Lúc này chỉ bạn thấy."
+    },
+    {
+     "who": "Bạn",
+     "hl": [
+      "you",
+      "a3",
+      "art"
+     ],
+     "text": "③ Bấm Share: mời từng người qua email, hoặc bật Anyone with the link."
+    },
+    {
+     "who": "Người xem",
+     "hl": [
+      "a4",
+      "view"
+     ],
+     "text": "④ Người xem mở link. Có cần đăng nhập không, thấy được phần nào: tuỳ cách chia sẻ và loại artifact."
+    },
+    {
+     "who": "Bạn",
+     "hl": [
+      "you",
+      "a5",
+      "h",
+      "a2c",
+      "art"
+     ],
+     "text": "⑤ Nhờ Claude sửa. Claude đăng bản mới vào đúng link cũ."
+    },
+    {
+     "who": "Người xem",
+     "hl": [
+      "a6",
+      "view"
+     ],
+     "text": "⑥ Người xem mở lại link cũ là thấy bản mới, không cần link mới."
+    }
+   ],
+   "sections": [
+    {
+     "h": "2 nhóm artifact",
+     "label": "TL",
+     "fig": "kinds4",
+     "s": "Artifact làm từ [[template]] (Docs, Slides, Sheets, Design) mở trong trình sửa riêng, bạn sửa thẳng được; còn trang tự dựng (HTML) thì nhờ Claude sửa.",
+     "list": [
+      "Docs, Slides, Design: mọi gói, bật sẵn.",
+      "Sheets: đang thử nghiệm, gói Pro trở lên.",
+      "Trang tự dựng: trang web nhỏ, bảng số liệu, công cụ tương tác (như trang học này).",
+      "Tài liệu của Claude Code ghi [[template]] vẫn đang thử nghiệm, khác bài hỗ trợ: hai nguồn chính thức đang nói khác nhau."
+     ]
+    },
+    {
+     "h": "Ai mở được link",
+     "label": "TL",
+     "fig": "who4",
+     "s": "Artifact mới tạo chỉ bạn thấy; gói Pro, Max, Ultra chia sẻ được theo 2 cách: Anyone with the link, hoặc mời từng người qua email.",
+     "list": [
+      "Anyone with the link: ai có link cũng mở được, phần lớn artifact mở mà không cần tài khoản Claude.",
+      "Mời qua email (đang thử nghiệm): người được mời đăng nhập Claude đúng email đó; quyền Can view, Commenter hoặc Can edit; tối đa 50 người ngoài tổ chức, lời mời chưa nhận hết hạn sau 30 ngày.",
+      "Đổi cách chia sẻ: làm trên web hoặc app máy tính; app điện thoại không đổi được.",
+      "Thôi chia sẻ: mở Share, chọn Only you."
+     ]
+    },
+    {
+     "h": "Docs, Sheets và phần dùng Claude",
+     "label": "TL",
+     "fig": "login4",
+     "s": "Docs và Sheets chỉ mở cho người đã đăng nhập Claude và chỉ xem; phần trang hỏi Claude hay dùng [[connector]] không chạy với người mở link ngoài tổ chức của bạn.",
+     "p": [
+      "Người dùng được phần hỏi Claude thì hạn mức tính vào tài khoản của chính họ, không tính vào tài khoản người làm trang.",
+      "Trang này: phần \"Hỏi Claude\" chỉ chạy cho chủ trang; vợ chủ trang (gói Free, đã đăng nhập) mở link thì thấy dòng báo không chạy (chủ trang thử 30/11/2026)."
+     ]
+    },
+    {
+     "h": "Sửa xong, người xem thấy bản nào",
+     "label": "Thử",
+     "s": "Trang này mỗi lần Claude đăng lại là ra bản mới ở đúng link cũ, và người có link luôn thấy bản mới nhất.",
+     "test": {
+      "d": "2026-12-01 19:50",
+      "where": "Mac app, [[built-in browser]], trang học này (tài khoản chủ trang, gói Max): mở nút Share và menu ở tên trang",
+      "app": "Claude/6.28899.6",
+      "model": "Opus 5.5; [[effort]] High theo kế hoạch, chưa xác nhận",
+      "why": "Chủ trang đoán \"người có link thấy bản lúc chia sẻ\". Tài liệu artifact của Claude Code nói mỗi lần đăng là 1 bản và chủ trang chọn được bản cho người xem; bài hỗ trợ 9547008 không nói",
+      "result": "Hộp Share chỉ có mời email, General access, Export; menu ở tên trang không có mục lịch sử phiên bản (\"Activity\" chỉ là số người xem) → không có chỗ chọn bản cũ, link hiện bản mới nhất. Đoán sai. Mới thử 1 trang HTML tự dựng; Docs chưa thử"
+     }
+    },
+    {
+     "h": "Góp ý ngay trên trang",
+     "label": "Thử",
+     "s": "Người được mời với quyền Commenter bôi chữ trên trang để viết góp ý, chủ trang gửi góp ý đó cho Claude sửa.",
+     "p": [
+      "Tài liệu (bài hỗ trợ 9547008): chỉ người được mời có quyền Commenter hoặc Can edit thêm góp ý được; artifact còn bật Anyone with the link thì không có góp ý."
+     ],
+     "test": {
+      "d": "2026-11-30 15:20",
+      "where": "Trang học này; vợ chủ trang góp ý (thiết bị: chưa ghi), chủ trang trả lời trên Mac app",
+      "app": "Claude/6.28899.6",
+      "model": "Opus 5.5; [[effort]] High theo kế hoạch, chưa xác nhận",
+      "why": "Tài liệu nói người được mời quyền Commenter thì góp ý được; chưa biết gửi cho Claude thì Claude làm gì",
+      "result": "Góp ý neo đúng dòng chữ được bôi. Chủ trang gửi chuỗi góp ý đó cho Claude thì 1 phiên Claude mới tự mở, tự sửa trang, đăng bản mới và trả lời người góp ý (mới thấy 1 lần)"
+     }
+    },
+    {
+     "h": "Xuất ra file",
+     "label": "Thử",
+     "s": "Trang tự dựng của chủ trang xuất được ra ZIP, Markdown, PDF ở menu tên trang > Export.",
+     "p": [
+      "Tài liệu (bài hỗ trợ 9487310): Docs xuất ra Word, PDF, Markdown, Google Docs; Slides ra PowerPoint, PDF, Google Slides; Design ra ZIP, PDF, PowerPoint, HTML."
+     ],
+     "test": {
+      "d": "2026-12-01 19:50",
+      "where": "Mac app, [[built-in browser]], trang học này, hộp Share > Export",
+      "app": "Claude/6.28899.6",
+      "model": "Opus 5.5; [[effort]] High theo kế hoạch, chưa xác nhận",
+      "why": "Bài hỗ trợ 9487310 chỉ nói artifact kiểu cũ thì xem mã nguồn, chép hoặc tải về; không nói trang tự dựng mới xuất ra gì",
+      "result": "Thấy 3 lựa chọn: ZIP (file nén), Markdown (.md), PDF (mở hộp in của trình duyệt). Chưa bấm thử từng lựa chọn"
+     }
+    },
+    {
+     "h": "Cần gì chọn gì",
+     "label": "Suy ra",
+     "fig": "decide4",
+     "s": "Chọn loại theo việc người nhận sẽ làm: đọc và góp ý, trình chiếu, điền số, xem thiết kế hay bấm dùng.",
+     "p": [
+      "Gửi người không dùng Claude: tránh Docs, Sheets (phải đăng nhập); xuất ra file hoặc dùng trang tự dựng.",
+      "Muốn góp ý trên trang: mời qua email quyền Commenter và để tắt Anyone with the link.",
+      "Đây là suy ra của trang từ các mục trên, chưa thử đủ mọi loại."
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Bạn muốn làm bảng chi tiêu tháng để cả nhà cùng điền số và tự cộng tổng. Nhờ Claude làm loại nào?",
+     "a": [
+      "Slides",
+      "Trang tự dựng (HTML) chỉ để xem",
+      "Sheets",
+      "Design"
+     ],
+     "ok": 2,
+     "why": "Sheets là bảng để điền và tính. Slides để trình chiếu, Design cho ấn phẩm, giao diện; trang tự dựng làm được nhưng người khác không sửa thẳng như trong bảng."
+    },
+    {
+     "q": "Bạn gửi 1 Docs bằng Anyone with the link cho người bạn không dùng Claude. Họ báo không đọc được. Vì sao?",
+     "a": [
+      "Docs chỉ mở cho người đã đăng nhập Claude",
+      "Đường link hết hạn sau 30 ngày",
+      "Docs không chia sẻ bằng link được",
+      "Phải xuất ra Word trước mới gửi link được"
+     ],
+     "ok": 0,
+     "why": "Theo bài hỗ trợ 9547008, Docs và Sheets chỉ mở cho người đã đăng nhập, và chỉ xem. 30 ngày là hạn của lời mời email chưa nhận, không phải của đường link."
+    },
+    {
+     "q": "Hôm qua bạn gửi link trang cho vợ. Hôm nay bạn nhờ Claude sửa lỗi chính tả. Vợ cần làm gì để thấy bản sửa?",
+     "a": [
+      "Đợi bạn gửi link mới",
+      "Xin bạn mời lại",
+      "Đợi bạn bấm Share lần nữa",
+      "Mở lại link cũ"
+     ],
+     "ok": 3,
+     "why": "Claude đăng bản mới vào đúng link cũ; trên trang của chủ trang không có chỗ chọn bản cũ nên link hiện bản mới nhất (chủ trang thử 01/12/2026)."
+    },
+    {
+     "q": "Bạn muốn vợ bôi chữ và viết góp ý ngay trên trang. Chia sẻ thế nào?",
+     "a": [
+      "Bật Anyone with the link",
+      "Mời vợ qua email quyền Commenter, tắt Anyone with the link",
+      "Mời vợ qua email quyền Can view",
+      "Gửi ảnh chụp trang"
+     ],
+     "ok": 1,
+     "why": "Chỉ quyền Commenter hoặc Can edit thêm góp ý được, và artifact còn bật Anyone with the link thì không có góp ý. Can view chỉ đọc góp ý."
+    },
+    {
+     "q": "Trang của bạn có ô \"Hỏi Claude\". Bạn gửi link công khai cho đồng nghiệp ngoài tổ chức của bạn. Ô đó với họ thế nào?",
+     "a": [
+      "Chạy, tính vào hạn mức của bạn",
+      "Chạy, tính vào hạn mức của đồng nghiệp",
+      "Cả trang không mở được",
+      "Không chạy, phần còn lại vẫn đọc được"
+     ],
+     "ok": 3,
+     "why": "Bài hỗ trợ 9547008: người mở link ngoài tổ chức thì phần dùng Claude hoặc connector không chạy; phần còn lại vẫn mở. Người dùng được phần đó thì hạn mức tính vào tài khoản của chính họ."
+    }
+   ],
+   "sources": [
+    {
+     "t": "Share artifacts (support 9547008): cách chia sẻ, đăng nhập, mời email, góp ý",
+     "u": "https://support.claude.com/en/articles/9547008-share-artifacts",
+     "d": "2026-12-01"
+    },
+    {
+     "t": "What are artifacts (support 9487310): loại artifact, template, xuất file, hạn mức người dùng",
+     "u": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them",
+     "d": "2026-12-01"
+    },
+    {
+     "t": "Artifacts trong Claude Code (code.claude.com): mỗi lần đăng là 1 bản, chọn bản cho người xem",
+     "u": "https://code.claude.com/docs/en/artifacts",
+     "d": "2026-12-01"
+    }
+   ]
   },
   {
    "id": "browser",
@@ -883,9 +1118,23 @@
    "t": "RAG",
    "vi": "Sinh có tăng cường truy xuất (tạm dịch). Cách lấy đoạn liên quan từ kho tài liệu đưa vào context, thay vì nạp hết.",
    "ex": "Như tra mục lục rồi chỉ mở đúng trang cần."
+  },
+  {
+   "t": "artifact",
+   "vi": "Không dịch, giữ tiếng Anh. Thứ Claude làm ra, xem và chia sẻ riêng ngoài chat: tài liệu, bảng, trang web nhỏ, sơ đồ, công cụ tương tác. Có link riêng, mới tạo thì chỉ bạn thấy.",
+   "ex": "Như tờ giấy Claude viết xong đưa bạn: bạn giữ, sửa, hoặc photo gửi người khác."
+  },
+  {
+   "t": "template",
+   "vi": "Mẫu (tạm dịch). Khung dựng sẵn cho 1 loại artifact: Docs (tài liệu), Slides (trình chiếu), Sheets (bảng tính), Design (thiết kế). Mở trong trình sửa riêng, bạn sửa thẳng được và xuất ra file.",
+   "ex": "Như mẫu đơn có sẵn khung, chỉ việc điền và chỉnh."
   }
  ],
  "changelog": [
+  {
+   "d": "2026-12-01",
+   "n": "0.7.0: bài 4 \"Artifact: trang, tài liệu, chia sẻ\" (chọn loại, ai mở được link, Docs/Sheets và phần dùng Claude, bản mới cùng link, góp ý, xuất file); thêm thuật ngữ artifact, template."
+  },
   {
    "d": "2026-12-01",
    "n": "0.6.2 (sửa theo kiểm tra độc lập lần 2): nét đứt chỉ còn cho vòng lặp ở cả 3 bài; bài 3 viết đủ tên \"Instructions for Claude\" và \"project instructions\"; quiz bài 3 câu 2 sửa lời giải thích; tách 1 mục Suy ra \"Trước khi mở chat mới\" ở bài 2."
