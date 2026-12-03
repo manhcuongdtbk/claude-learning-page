@@ -150,6 +150,13 @@ async def render(port):
                     if over: F(f'{tag}: phần tử tràn ngang {over}')
                     mf = await pg.evaluate("""Math.min(99,...[...document.querySelectorAll('.fig svg')].filter(s=>s.getBoundingClientRect().width>0&&s.viewBox.baseVal).flatMap(s=>{const r=s.getBoundingClientRect().width/s.viewBox.baseVal.width;return [...s.querySelectorAll('text')].map(t=>parseFloat(getComputedStyle(t).fontSize)*r)}))""")
                     if mf < 12: F(f'{tag}: chữ trong hình nhỏ nhất {mf:.1f}px (< 12)')
+                    # D12 chữ đậm ≤ 10% chữ đọc được, tối đa 4 cỡ chữ (không tính chữ trong hình)
+                    ty = await pg.evaluate("""(()=>{const w=document.createTreeWalker(document.querySelector('#view'),NodeFilter.SHOW_TEXT);let all=0,bold=0;const sz=new Set();
+                      while(w.nextNode()){const n=w.currentNode,t=n.textContent.trim();if(!t)continue;const e=n.parentElement;if(e.closest('svg')||(e.checkVisibility&&!e.checkVisibility()))continue;
+                      const cs=getComputedStyle(e);all+=t.length;if(+cs.fontWeight>=600)bold+=t.length;sz.add(Math.round(parseFloat(cs.fontSize)))}
+                      return {pct:all?Math.round(bold*100/all):0,sizes:[...sz].sort((a,b)=>a-b)}})()""")
+                    if ty['pct'] > 10: F(f'{tag}: chữ đậm {ty["pct"]}% (> 10%)')
+                    if len(ty['sizes']) > 4: F(f'{tag}: {len(ty["sizes"])} cỡ chữ {ty["sizes"]} (> 4)')
                     first = await pg.evaluate("(document.querySelector('.lbody > .sec h3')||{}).innerText||''")
                     if not first.startswith('Thuật ngữ'): F(f'{tag}: khối đầu bài không phải "Thuật ngữ cần biết trước"')
                     await pg.close()
@@ -170,6 +177,12 @@ async def render(port):
                 if over: F(f'{tag}: phần tử tràn ngang {over}')
                 spill = await pg.evaluate("[...document.querySelectorAll('#view .slot')].filter(c=>c.scrollWidth>c.clientWidth+1).map(c=>c.querySelector('.code').textContent)")
                 if spill: F(f'{tag}: chữ tràn ra ngoài ô {spill}')
+                ty = await pg.evaluate("""(()=>{const w=document.createTreeWalker(document.querySelector('#view'),NodeFilter.SHOW_TEXT);let all=0,bold=0;const sz=new Set();
+                  while(w.nextNode()){const n=w.currentNode,t=n.textContent.trim();if(!t)continue;const e=n.parentElement;if(e.closest('svg')||(e.checkVisibility&&!e.checkVisibility()))continue;
+                  const cs=getComputedStyle(e);all+=t.length;if(+cs.fontWeight>=600)bold+=t.length;sz.add(Math.round(parseFloat(cs.fontSize)))}
+                  return {pct:all?Math.round(bold*100/all):0,sizes:[...sz].sort((a,b)=>a-b)}})()""")
+                if ty['pct'] > 10: F(f'{tag}: chữ đậm {ty["pct"]}% (> 10%)')
+                if len(ty['sizes']) > 4: F(f'{tag}: {len(ty["sizes"])} cỡ chữ {ty["sizes"]} (> 4)')
                 await pg.close()
         await b.close()
 
