@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { cloneElement, useState } from 'react';
 import { Anchor, Button, Popover, HoverCard, Text, Stack, Group, Paper, SimpleGrid, Timeline, List, Box, Center } from '@mantine/core';
 import { useElementSize, useMediaQuery } from '@mantine/hooks';
 import { IconArrowRight, IconArrowLeft, IconArrowDown, IconArrowUp, IconArrowsLeftRight, IconArrowsUpDown, IconCircleCheck, IconCircleX, IconBook2, IconFlask, IconBulb } from '@tabler/icons-react';
@@ -26,10 +26,14 @@ export const termsOf = L => [...new Set((lessonRaw(L).match(/\[\[(.+?)\]\]/g) ||
 
 /* ---------- thuật ngữ [[x]] → Popover ---------- */
 /* Máy có chuột: rê chuột vào là hiện (HoverCard); máy cảm ứng: chạm để hiện (Popover) */
+/* children có thể là hàm nhận close(): dùng khi trong thẻ có nút mở thứ khác (Popover phải tự đóng) */
 function Peek({ target, children, width = 300 }) {
   const hover = useMediaQuery('(hover: hover) and (pointer: fine)', false, { getInitialValueInEffect: false });
-  const C = hover ? HoverCard : Popover;
-  return <C width={width} position="top" withArrow shadow="md" {...(hover ? { openDelay: 200, closeDelay: 100 } : {})}><C.Target>{target}</C.Target><C.Dropdown>{children}</C.Dropdown></C>;
+  const [o, setO] = useState(false);
+  const body = typeof children === 'function' ? children(() => setO(false)) : children;
+  if (hover) return <HoverCard width={width} position="top" withArrow shadow="md" openDelay={200} closeDelay={100}><HoverCard.Target>{target}</HoverCard.Target><HoverCard.Dropdown>{body}</HoverCard.Dropdown></HoverCard>;
+  const t = cloneElement(target, { onClick: e => { target.props.onClick?.(e); setO(v => !v); } });
+  return <Popover opened={o} onChange={setO} width={width} position="top" withArrow shadow="md"><Popover.Target>{t}</Popover.Target><Popover.Dropdown>{body}</Popover.Dropdown></Popover>;
 }
 /* Máy cảm ứng (ngón tay): nút to hơn để dễ chạm */
 export const useTouch = () => useMediaQuery('(pointer: coarse)', false, { getInitialValueInEffect: false });
@@ -37,17 +41,19 @@ export const useTouch = () => useMediaQuery('(pointer: coarse)', false, { getIni
 const peekKey = e => { if (e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } };
 /* Bấm thuật ngữ (máy có chuột) = mở ô tìm thuật ngữ điền sẵn từ đó; Shell nghe sự kiện này. Gạch chân chấm để khác link thật. */
 export const openTermEvent = k => dispatchEvent(new CustomEvent('mo-thuat-ngu', { detail: k }));
-const DOTTED = { textDecorationStyle: 'dotted', textUnderlineOffset: 3 };
+const DOTTED = { textDecoration: 'underline dotted', textUnderlineOffset: 3 }; // inline: Typography của Mantine tắt gạch chân của mọi <a>
 function Term({ k, G }) {
   const g = G[k]; const hover = useMediaQuery('(hover: hover) and (pointer: fine)', false, { getInitialValueInEffect: false });
   if (!g) return k;
   return (
-    <Peek target={<Anchor href={'#tu-' + encodeURIComponent(k)} role="button" underline="always" style={DOTTED} fz="inherit"
+    <Peek target={<Anchor href={'#tu-' + encodeURIComponent(k)} role="button" style={DOTTED} fz="inherit"
       onClick={e => { e.preventDefault(); if (hover) openTermEvent(k); }} onKeyDown={peekKey}>{k}</Anchor>}>
-      <Text fw={500}>{g.t}</Text><Text size="sm">{g.vi}</Text>
-      {g.ex && <Text size="sm" c="dimmed">Ví dụ: {g.ex}</Text>}
-      {hover ? <Text size="xs" c="dimmed" mt={6}>Bấm để mở ô tìm thuật ngữ</Text>
-        : <Anchor component="button" type="button" size="sm" mt={6} onClick={() => openTermEvent(k)}>Mở ô tìm thuật ngữ</Anchor>}
+      {close => <>
+        <Text fw={500}>{g.t}</Text><Text size="sm">{g.vi}</Text>
+        {g.ex && <Text size="sm" c="dimmed">Ví dụ: {g.ex}</Text>}
+        {hover ? <Text size="xs" c="dimmed" mt={6}>Bấm để mở ô tìm thuật ngữ</Text>
+          : <Anchor component="button" type="button" size="sm" mt={6} onClick={() => { close(); openTermEvent(k); }}>Mở ô tìm thuật ngữ</Anchor>}
+      </>}
     </Peek>
   );
 }

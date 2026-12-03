@@ -6,6 +6,8 @@ import {
 import { Carousel } from '@mantine/carousel';
 import { IconArrowRight, IconChevronLeft, IconChevronRight, IconTarget, IconRotate } from '@tabler/icons-react';
 import { T, Label, ActorFlow, FIGS, sig, termsOf, useTouch } from './lib.jsx';
+import { useMediaQuery } from '@mantine/hooks';
+const useNarrow = () => useMediaQuery('(max-width: 48em)', false, { getInitialValueInEffect: false }); // màn hẹp: phone dọc
 import Mermaid from './Mermaid.jsx'; // tự tải thư viện mermaid khi hình được mở
 /* Chữ dài: tối đa ~80 ký tự/dòng cho dễ đọc */
 const READ = 680;
@@ -21,16 +23,16 @@ function Flow({ L, G }) {
   return (
     <Stack gap="md">
       <ActorFlow hl={f.hl} />
+      {/* 2 nút chia đôi ngay dưới hình: vị trí không đổi theo độ dài chữ của bước; bước cuối nút phải thành "Xem lại" */}
+      <Group grow gap="xs">
+        <Button variant="default" size={bs} disabled={i === 0} leftSection={<IconChevronLeft size={16} />} onClick={() => setI(i - 1)}>Bước trước</Button>
+        {i < n - 1 ? <Button variant="default" size={bs} rightSection={<IconChevronRight size={16} />} onClick={() => setI(i + 1)}>Bước sau</Button>
+          : <Button variant="default" size={bs} leftSection={<IconRotate size={16} />} onClick={() => setI(0)} aria-label="Xem lại từ bước 1">Xem lại</Button>}
+      </Group>
       <Paper withBorder p="md" radius="md" mih={120} aria-live="polite">
         <Text size="sm" c="dimmed">Bước {i + 1}/{n} · {f.who}</Text>
         <Text mt={4}><T s={f.text} G={G} /></Text>
       </Paper>
-      {/* 2 nút chia đôi, vị trí không bao giờ xê dịch; bước cuối nút phải thành "Xem lại từ bước 1" */}
-      <Group grow gap="xs">
-        <Button variant="default" size={bs} disabled={i === 0} leftSection={<IconChevronLeft size={16} />} onClick={() => setI(i - 1)}>Bước trước</Button>
-        {i < n - 1 ? <Button variant="default" size={bs} rightSection={<IconChevronRight size={16} />} onClick={() => setI(i + 1)}>Bước sau</Button>
-          : <Button variant="default" size={bs} leftSection={<IconRotate size={16} />} onClick={() => setI(0)}>Xem lại từ bước 1</Button>}
-      </Group>
       <Accordion variant="separated" value={acc} onChange={setAcc}>
         <Accordion.Item value="seq">
           <Accordion.Control>Xem cả {n} bước trong 1 hình</Accordion.Control>
@@ -77,6 +79,7 @@ function Quiz({ L, st, setSt }) {
 
 /* Nội dung 1 phần. Chữ dài nằm trong Typography của Mantine; tiêu đề là Title (màu "bright", đậm 600 theo theme). */
 function Part({ sl, L, D, G, st, setSt, twoCol, open }) {
+  const narrow = useNarrow();
   if (sl.k === 'intro') {
     const before = new Set(D.lessons.slice(0, D.lessons.findIndex(l => l.id === L.id)).filter(l => l.status === 'ready').flatMap(termsOf));
     const used = termsOf(L).filter(k => G[k]); const fresh = used.filter(k => !before.has(k)), seen = used.filter(k => before.has(k));
@@ -89,7 +92,7 @@ function Part({ sl, L, D, G, st, setSt, twoCol, open }) {
         <p><T s={L.lead} G={G} /></p>
         {fresh.length > 0 && <>
           <Title order={2} size="h3">Thuật ngữ mới</Title>
-          <DataList withDivider mb="lg">{fresh.map(x => <DataList.Item key={x}><DataList.ItemLabel fw={500}>{x}</DataList.ItemLabel><DataList.ItemValue>{G[x].vi}{G[x].ex && <Text span c="dimmed"> Ví dụ: {G[x].ex}</Text>}</DataList.ItemValue></DataList.Item>)}</DataList></>}
+          <DataList withDivider mb="lg" orientation={narrow ? 'vertical' : 'horizontal'}>{fresh.map(x => <DataList.Item key={x}><DataList.ItemLabel fw={500}>{x}</DataList.ItemLabel><DataList.ItemValue>{G[x].vi}{G[x].ex && <Text span inherit c="dimmed"> Ví dụ: {G[x].ex}</Text>}</DataList.ItemValue></DataList.Item>)}</DataList></>}
         {seen.length > 0 && <p><Text span c="dimmed">Đã gặp ở bài trước: </Text>{seen.map((x, i) => <span key={x}>{i > 0 && ', '}<T s={`[[${x}]]`} G={G} /></span>)}</p>}
       </Typography></Box>);
   }
@@ -121,7 +124,7 @@ function Part({ sl, L, D, G, st, setSt, twoCol, open }) {
           {s.s && <p><T s={s.s} G={G} /></p>}
           {(s.p || s.list || s.test) && (
             <Accordion variant="separated" multiple defaultValue={open ? ['more'] : []}>
-              {(s.p || s.list) && <Accordion.Item value="more"><Accordion.Control>Chi tiết ({(s.p || []).length + (s.list || []).length} ý)</Accordion.Control><Accordion.Panel>
+              {(s.p || s.list) && <Accordion.Item value="more"><Accordion.Control>Chi tiết ({(s.p || []).length + (s.list || []).length} ý)<VisuallyHidden> về {s.h}</VisuallyHidden></Accordion.Control><Accordion.Panel>
                 {(s.p || []).map((p, i) => <p key={i}><T s={p} G={G} /></p>)}
                 {s.list && <ul>{s.list.map((x, i) => <li key={i}><T s={x} G={G} /></li>)}</ul>}
               </Accordion.Panel></Accordion.Item>}
@@ -152,14 +155,15 @@ export function LessonPage({ L, D, G, st, setSt }) {
    (thẻ dài ra khi mở "Xem thêm" hay chấm điểm thì Carousel dài theo, không bị cắt). */
 export default function Lesson({ L, D, G, st, setSt, idx, setIdx, twoCol, compact }) {
   const slides = useMemo(() => slidesOf(L), [L]); const emb = useRef(null); const top = useRef(null);
-  const touch = useTouch(); const bs = touch ? 'lg' : 'sm'; const boxes = useRef([]); const [h, setH] = useState(undefined);
+  const touch = useTouch(); const narrow = useNarrow(); const thumb = touch && narrow; const bs = touch ? 'lg' : 'sm'; const boxes = useRef([]); const [h, setH] = useState(undefined);
   useEffect(() => { const el = boxes.current[idx]; if (!el) return undefined;
     const ro = new ResizeObserver(() => setH(Math.ceil(el.getBoundingClientRect().height))); ro.observe(el); return () => ro.disconnect(); }, [idx]);
   const n = slides.length; const first = useRef(true);
   useEffect(() => {
     if (emb.current && emb.current.selectedScrollSnap() !== idx) emb.current.scrollTo(idx);
     if (first.current) { first.current = false; return; }
-    const y = top.current ? top.current.getBoundingClientRect().top : 0; if (y < 0) window.scrollBy({ top: y - 8, behavior: 'smooth' });
+    const hh = document.querySelector('.mantine-AppShell-header')?.offsetHeight || 0; // header cố định: đừng để nó che thanh tiến độ
+    const y = top.current ? top.current.getBoundingClientRect().top : 0; if (y < hh) window.scrollBy({ top: y - hh - 8, behavior: 'smooth' });
   }, [idx]);
   useEffect(() => {
     const f = e => { const t = e.target; if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || (t && t.closest && t.closest('input,textarea,select,[contenteditable="true"],[role="radio"],[role="dialog"]'))) return;
@@ -180,11 +184,11 @@ export default function Lesson({ L, D, G, st, setSt, idx, setIdx, twoCol, compac
             <Box ref={el => { boxes.current[i] = el; }}><Container size="md" px={compact ? 'xs' : 'md'} py="md">
               {Math.abs(i - idx) <= 1 && <Part sl={sl} L={L} D={D} G={G} st={st} setSt={setSt} twoCol={twoCol} />}
               {/* Cuối thẻ: Ý trước | Ý tiếp (nút chính). Phone: nút lùi chỉ icon, Ý tiếp chiếm phần còn lại */}
-              <Group mt="xl" mb="md" wrap="nowrap" gap="sm" justify="space-between">
-                {touch ? <ActionIcon variant="default" size="xl" aria-label="Ý trước" disabled={i === 0} onClick={() => setIdx(i - 1)}><IconChevronLeft size={20} /></ActionIcon>
+              <Group mt="xl" mb="md" wrap="nowrap" gap="sm" justify="space-between" maw={READ}>
+                {thumb ? <ActionIcon variant="default" size="xl" aria-label="Ý trước" disabled={i === 0} onClick={() => setIdx(i - 1)}><IconChevronLeft size={20} /></ActionIcon>
                   : <Button variant="default" size={bs} disabled={i === 0} leftSection={<IconChevronLeft size={16} />} onClick={() => setIdx(i - 1)}>Ý trước</Button>}
-                {i < n - 1 ? <Button size={bs} flex={touch ? 1 : 'none'} rightSection={<IconArrowRight size={16} />} onClick={() => setIdx(i + 1)}>Ý tiếp</Button>
-                  : <Button component="a" href="#ban-do" variant="light" size={bs} flex={touch ? 1 : 'none'}>Về Bản đồ học</Button>}
+                {i < n - 1 ? <Button size={bs} flex={thumb ? 1 : 'none'} rightSection={<IconArrowRight size={16} />} onClick={() => setIdx(i + 1)}>Ý tiếp</Button>
+                  : <Button component="a" href="#ban-do" variant="light" size={bs} flex={thumb ? 1 : 'none'}>Về Bản đồ học</Button>}
               </Group>
             </Container></Box>
           </Carousel.Slide>))}

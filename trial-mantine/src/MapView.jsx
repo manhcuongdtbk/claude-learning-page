@@ -51,9 +51,9 @@ export default function MapView({ D, st, wide }) {
               <SimpleGrid cols={{ base: 1, sm: 2, xl: wide ? 3 : 2 }} spacing={0}>
                 {t.slots.map(s => {
                   const ls = s.lessons.map(x => byId[x]).filter(l => l && l.status === 'ready');
-                  if (!ls.length) return <NavLink key={s.code} disabled label={`${s.code} ${s.title}`} description="sắp có" />;
+                  if (!ls.length) return <NavLink key={s.code} component="div" c="dimmed" aria-disabled label={`${s.code} ${s.title}`} description="sắp có" />;
                   return ls.map(l => (
-                    <NavLink key={l.id} href={TRIAL.includes(l.id) ? '#bai-' + l.id : undefined} disabled={!TRIAL.includes(l.id)}
+                    <NavLink key={l.id} {...(TRIAL.includes(l.id) ? { href: '#bai-' + l.id } : { component: 'div', c: 'dimmed', 'aria-disabled': true })}
                       label={`${l.no || s.code} ${l.title === s.title ? s.title : l.title}`}
                       description={!TRIAL.includes(l.id) ? 'chưa chuyển sang bản thử' : undefined}
                       rightSection={st.done[l.id] ? <IconCircleCheck size={18} color="var(--mantine-primary-color-filled)" aria-label="đã học" /> : undefined} />));

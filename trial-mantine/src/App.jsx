@@ -178,13 +178,13 @@ function Shell({ D }) {
 
       {desktop && <AppShell.Navbar p="xs">
         <AppShell.Section grow component={ScrollArea}>
-          <NavLink href={'#bai-' + cur.id} label="Học tiếp" description={`Bài ${cur.no}`} leftSection={<IconPlayerPlay size={18} />} active={view === 'lesson'} />
+          <NavLink href={'#bai-' + cur.id} label="Học tiếp" description={<Text span size="xs" c={view === 'lesson' ? 'var(--mantine-color-text)' : 'dimmed'}>Bài {cur.no}</Text>} leftSection={<IconPlayerPlay size={18} />} active={view === 'lesson'} />
           <NavLink href="#ban-do" label="Bản đồ học" leftSection={<IconMap size={18} />} active={view === 'map'} />
           <Text size="xs" c="dimmed" px="sm" mt="md" mb={4}>Lộ trình</Text>
           {stats.map(({ t, ready: r, done }) => (
             <NavLink key={t.id} component="button" label={t.name} description={r ? `${done}/${r} bài đã học` : 'sắp có'} defaultOpened={t.slots.some(s => s.lessons.includes(cur.id))} childrenOffset={12}>
               {t.slots.flatMap(s => s.lessons).map(id => D.lessons.find(l => l.id === id)).filter(l => l && l.status === 'ready').map(l => (
-                <NavLink key={l.id} label={`${l.no} ${l.title}`} href={TRIAL.includes(l.id) ? '#bai-' + l.id : undefined} disabled={!TRIAL.includes(l.id)}
+                <NavLink key={l.id} label={`${l.no} ${l.title}`} {...(TRIAL.includes(l.id) ? { href: '#bai-' + l.id } : { component: 'div', c: 'dimmed', 'aria-disabled': true })}
                   description={!TRIAL.includes(l.id) ? 'chưa chuyển' : st.done[l.id] ? 'đã học' : undefined} active={!!L && L.id === l.id} />))}
             </NavLink>))}
         </AppShell.Section>
