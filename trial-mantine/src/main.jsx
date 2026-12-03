@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import '@mantine/core/styles.css';
-import './fig.css';
+import '@mantine/carousel/styles.css';
+import '@mantine/spotlight/styles.css';
 import App from './App.jsx';
 // Bản thử: đếm lỗi console và lỗi script ngay trong trang, để kiểm tiêu chí 1 trong khung artifact thật
 window.__diag = { errors: [] };

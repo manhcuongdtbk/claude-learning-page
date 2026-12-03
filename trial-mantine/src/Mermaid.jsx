@@ -46,5 +46,5 @@ export default function Mermaid() {
   }, [scheme]);
   if (err) return <Text c="red" size="sm">Mermaid lỗi: {err}</Text>;
   if (!svg) return <Loader size="sm" />;
-  return <div className="mmd" role="img" aria-label="Sequence diagram bài 2.1 vẽ bằng Mermaid" dangerouslySetInnerHTML={{ __html: svg }} />;
+  return <div role="img" aria-label="Sequence diagram bài 2.1 vẽ bằng Mermaid" dangerouslySetInnerHTML={{ __html: svg }} />;
 }
