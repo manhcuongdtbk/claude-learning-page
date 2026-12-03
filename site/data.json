@@ -388,7 +388,7 @@
     {
      "h": "Trang này: tiêu chí viết thành chương trình kiểm bắt thêm lỗi",
      "label": "Thử",
-     "s": "Khi các góp ý cũ được viết thành tiêu chí và chương trình kiểm, lần chạy đầu báo 14 dòng lỗi trên 2 bài chủ trang đã xem và duyệt, trong đó có chữ quá nhỏ trên điện thoại.",
+     "s": "Khi các góp ý cũ được viết thành tiêu chí và chương trình kiểm, lần chạy đầu báo 14 dòng lỗi trên trang lúc đó có 2 bài (chủ trang đã duyệt bài 1 và hình bài 2), trong đó có chữ quá nhỏ trên điện thoại.",
      "test": {
       "d": "2026-12-01, khoảng 01:30 (chat học 8; giờ lấy từ sổ ghi)",
       "where": "Chat trong app Claude, chạy trên máy chủ: chương trình kiểm mở trang bằng trình duyệt Chromium không giao diện, đo ở màn rộng 390px, nền sáng và nền tối",
