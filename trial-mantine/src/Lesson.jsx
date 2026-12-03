@@ -139,6 +139,12 @@ export default function Lesson({ L, D, G, st, setSt, idx, setIdx, twoCol, wide, 
   const { ref, height } = useElementSize(); const emb = useRef(null);
   useEffect(() => { if (emb.current && emb.current.selectedScrollSnap() !== idx) emb.current.scrollTo(idx); }, [idx]);
   const n = slides.length;
+  // ← → chuyển thẻ, trừ khi đang gõ chữ hoặc đang ở ô chọn đáp án (audit CPB-103)
+  useEffect(() => {
+    const f = e => { const t = e.target; if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || (t && (t.closest('input,textarea,select,[contenteditable="true"],[role="radio"],[role="dialog"]')))) return;
+      if (e.key === 'ArrowRight' && idx < n - 1) setIdx(idx + 1); else if (e.key === 'ArrowLeft' && idx > 0) setIdx(idx - 1); };
+    addEventListener('keydown', f); return () => removeEventListener('keydown', f);
+  }, [idx, n]);
   return (
     <Stack gap={0} h="100%">
       <Container size={wide ? 1280 : 900} w="100%" px={compact ? 'xs' : 'md'} py={compact ? 4 : 'xs'}>
@@ -152,9 +158,9 @@ export default function Lesson({ L, D, G, st, setSt, idx, setIdx, twoCol, wide, 
       <Box ref={ref} style={{ flex: 1, minHeight: 0 }}>
         {height > 0 && (
           <Carousel height={height} withControls={false} withIndicators={false} initialSlide={idx} slideGap="md" emblaOptions={{ align: 'start' }}
-            getEmblaApi={e => { emb.current = e; }} onSlideChange={i => setIdx(i)} withKeyboardEvents>
+            getEmblaApi={e => { emb.current = e; }} onSlideChange={i => setIdx(i)} withKeyboardEvents={false}>
             {slides.map((sl, i) => (
-              <Carousel.Slide key={sl.k} style={{ minWidth: 0 }}>
+              <Carousel.Slide key={sl.k} style={{ minWidth: 0 }} inert={i !== idx} aria-hidden={i !== idx}>
                 <ScrollArea h={height} type="auto" scrollbars="y" offsetScrollbars="y">
                   <Container size={wide ? 1280 : 900} px={compact ? 'xs' : 'md'} py="md">
                     {Math.abs(i - idx) <= 1 && <Slide sl={sl} L={L} D={D} G={G} st={st} setSt={setSt} twoCol={twoCol} />}

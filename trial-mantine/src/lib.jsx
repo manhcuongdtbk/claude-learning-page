@@ -5,9 +5,10 @@ import { IconArrowRight, IconCheck, IconX, IconArrowDown } from '@tabler/icons-r
 /* ---------- lưu tiến độ trên máy người đọc (cùng khoá với bản 0.11.2) ---------- */
 export const KEY = 'hoc-claude-v1';
 export function loadSt() {
-  const st = { done: {}, quiz: {}, pos: {} };
+  let st = { done: {}, quiz: {}, pos: {} };
   try {
     const o = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (o && typeof o === 'object' && !Array.isArray(o)) st = { ...o, done: {}, quiz: {}, pos: {} }; // giữ trường của bản cũ (ví dụ howto)
     if (o && typeof o.done === 'object' && !Array.isArray(o.done)) st.done = o.done;
     if (o && typeof o.quiz === 'object' && !Array.isArray(o.quiz)) st.quiz = o.quiz;
     if (o && typeof o.pos === 'object' && !Array.isArray(o.pos)) st.pos = o.pos;

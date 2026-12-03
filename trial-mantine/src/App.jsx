@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   MantineProvider, AppShell, Group, Title, Text, Badge, NavLink, ScrollArea, Stack, Alert, Center, Loader, Button,
-  ActionIcon, Tooltip, UnstyledButton, Drawer, Textarea, Paper, List, Accordion, DataList, Affix, Kbd, Divider, Box,
+  ActionIcon, Tooltip, UnstyledButton, Drawer, Textarea, Paper, List, Accordion, DataList, Kbd, Divider, Box,
 } from '@mantine/core';
 import { Spotlight, spotlight } from '@mantine/spotlight';
 import { useMediaQuery } from '@mantine/hooks';
@@ -84,7 +84,7 @@ function Help({ D, G }) {
       <Divider />
       <List size="sm" spacing={6}>
         <List.Item>Chữ gạch chấm, ví dụ <T s="[[model]]" G={G} />: bấm để xem nghĩa.</List.Item>
-        <List.Item>Bài học chia thành thẻ, mỗi thẻ 1 ý: vuốt ngang trên điện thoại/tablet, hoặc bấm Trước / Sau, hoặc phím ← →.</List.Item>
+        <List.Item>Bài học chia thành thẻ, mỗi thẻ 1 ý: vuốt ngang trên điện thoại/tablet, bấm nút ‹ › trên đầu thẻ, hoặc phím ← → (khi không đang gõ chữ hay chọn đáp án).</List.Item>
         <List.Item>Tìm thuật ngữ: nút kính lúp, hoặc <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> (<Kbd>⌘</Kbd> + <Kbd>K</Kbd> trên Mac).</List.Item>
         <List.Item>Tiến độ, thẻ đang đọc và điểm quiz chỉ lưu trong trình duyệt của bạn.</List.Item>
       </List>
@@ -93,11 +93,12 @@ function Help({ D, G }) {
 }
 
 /* ---------- Thanh tab đáy / rail bên cho điện thoại và tablet ---------- */
-function TabBtn({ icon: I, label, active, onClick, href, vertical }) {
+function TabBtn({ icon: I, label, active, onClick, href, vertical, iconOnly }) {
+  if (vertical) return <Tooltip label={label} position="right" withArrow events={{ hover: true, focus: true, touch: true }}><span><TabBtn icon={I} label={label} active={active} onClick={onClick} href={href} vertical={false} iconOnly /></span></Tooltip>;
   return (
     <UnstyledButton component={href ? 'a' : 'button'} href={href} onClick={onClick} aria-label={label} aria-current={active ? 'page' : undefined}
-      c={active ? 'blue' : 'dimmed'} style={{ flex: vertical ? 'none' : 1, minHeight: 48, minWidth: 48 }}>
-      <Stack gap={2} align="center" justify="center" h="100%"><I size={22} stroke={1.6} />{!vertical && <Text size="xs" c="inherit">{label}</Text>}</Stack>
+      c={active ? 'blue' : 'dimmed'} style={{ flex: iconOnly ? 'none' : 1, minHeight: 48, minWidth: 48 }}>
+      <Stack gap={2} align="center" justify="center" h="100%"><I size={22} stroke={1.6} />{!iconOnly && <Text size="xs" c="inherit">{label}</Text>}</Stack>
     </UnstyledButton>);
 }
 
@@ -116,11 +117,12 @@ function Shell({ D }) {
   useEffect(() => { if (L) setSt(s => ({ ...s, last: L.id })); }, [L && L.id]);
   const actions = useMemo(() => D.glossary.map(g => ({ id: g.t, label: g.t, description: g.vi + (g.ex ? ' Ví dụ: ' + g.ex : ''), keywords: [g.vi] })), [D]);
   const stats = tierStats(D, st);
+  const [sq, setSq] = useState(''); const openTerm = k => { setSq(k); spotlight.open(); };
 
   const tabs = [
     { icon: IconPlayerPlay, label: 'Học tiếp', href: '#bai-' + cur.id, active: view === 'lesson' },
     { icon: IconMap, label: 'Bản đồ', href: '#ban-do', active: view === 'map' },
-    { icon: IconSearch, label: 'Thuật ngữ', onClick: () => spotlight.open() },
+    { icon: IconSearch, label: 'Thuật ngữ', onClick: () => openTerm('') },
     { icon: IconMessage, label: 'Hỏi Claude', onClick: () => setAsk(true) },
   ];
   const shell = desktop
@@ -134,7 +136,8 @@ function Shell({ D }) {
         <Group h="100%" px="md" justify="space-between" wrap="nowrap">
           <Title order={1} size={desktop ? 'h4' : 'h5'} lineClamp={1}>{desktop || view === 'map' ? 'Hướng dẫn dùng Claude' : `Bài ${L.no}: ${L.title}`}</Title>
           <Group gap="xs" wrap="nowrap">
-            {desktop && <Button variant="default" size="xs" leftSection={<IconSearch size={14} />} onClick={() => spotlight.open()}>Tìm thuật ngữ <Kbd ml={6} size="sm">Ctrl K</Kbd></Button>}
+            {desktop && <Button variant="default" size="xs" leftSection={<IconSearch size={14} />} onClick={() => openTerm('')}>Tìm thuật ngữ <Kbd ml={6} size="sm">Ctrl K</Kbd></Button>}
+            {desktop && <Button size="xs" leftSection={<IconMessage size={14} />} onClick={() => setAsk(true)}>Hỏi Claude</Button>}
             <Tooltip label="Cách dùng trang"><ActionIcon variant="subtle" size="lg" aria-label="Cách dùng trang" onClick={() => setHelp(true)}><IconHelpCircle size={22} /></ActionIcon></Tooltip>
           </Group>
         </Group>
@@ -166,7 +169,7 @@ function Shell({ D }) {
           <Text size="xs" c="dimmed" px="sm" mb={4}>Trong bài</Text>
           {lessonSlides.map((s, i) => <NavLink key={s.k} label={`${i + 1}. ${s.t}`} active={i === idx} onClick={() => setIdx(i)} />)}
           <Text size="xs" c="dimmed" px="sm" mt="md" mb={4}>Thuật ngữ của bài</Text>
-          <Group gap={6} px="sm">{termsOf(L).filter(k => G[k]).map(k => <Badge key={k} size="lg" variant="default" tt="none" style={{ cursor: 'pointer' }} onClick={() => spotlight.open()}>{k}</Badge>)}</Group>
+          <Group gap={6} px="sm">{termsOf(L).filter(k => G[k]).map(k => <Badge key={k} component="button" type="button" size="lg" variant="default" tt="none" style={{ cursor: 'pointer' }} onClick={() => openTerm(k)}>{k}</Badge>)}</Group>
         </AppShell.Section>
       </AppShell.Aside>}
 
@@ -181,17 +184,13 @@ function Shell({ D }) {
         <Group h="100%" gap={0} wrap="nowrap">{tabs.map(t => <TabBtn key={t.label} {...t} />)}</Group>
       </AppShell.Footer>}
 
-      {desktop && <Affix position={{ bottom: 20, right: view === 'lesson' ? 280 : 20 }}>
-        <Button radius="xl" size="md" leftSection={<IconMessage size={18} />} onClick={() => setAsk(true)}>Hỏi Claude</Button>
-      </Affix>}
-
       <Drawer opened={help} onClose={() => setHelp(false)} title="Cách dùng trang" position={desktop ? 'right' : 'bottom'} size={desktop ? 'md' : '85%'}>
         <Help D={D} G={G} />
       </Drawer>
       <Drawer opened={ask} onClose={() => setAsk(false)} title="Hỏi Claude" position={desktop ? 'right' : 'bottom'} size={desktop ? 'md' : '85%'}>
         <Ask L={cur} sample={sample} />
       </Drawer>
-      <Spotlight actions={actions} shortcut={['mod + K']} nothingFound="Không có thuật ngữ này" highlightQuery limit={50} scrollable maxHeight={420}
+      <Spotlight query={sq} onQueryChange={setSq} actions={actions} shortcut={['mod + K']} nothingFound="Không có thuật ngữ này" highlightQuery limit={50} scrollable maxHeight={420}
         searchProps={{ leftSection: <IconSearch size={18} />, placeholder: 'Tìm thuật ngữ: harness, bộ não…' }} />
     </AppShell>);
 }

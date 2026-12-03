@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Loader, Text, useComputedColorScheme } from '@mantine/core';
+import { Loader, Text, useComputedColorScheme, useMantineTheme } from '@mantine/core';
 
 // Hình seq21 viết bằng chữ Mermaid. Mermaid cài bằng npm, đóng gói vào bản build, chỉ tải khi hình được mở.
 const SEQ21 = `sequenceDiagram
@@ -19,7 +19,7 @@ const SEQ21 = `sequenceDiagram
 
 let n = 0;
 export default function Mermaid() {
-  const scheme = useComputedColorScheme('light'); const [svg, setSvg] = useState(''); const [err, setErr] = useState('');
+  const scheme = useComputedColorScheme('light'); const t = useMantineTheme(); const c = t.colors; const [svg, setSvg] = useState(''); const [err, setErr] = useState('');
   useEffect(() => {
     let live = true;
     (async () => {
@@ -28,14 +28,12 @@ export default function Mermaid() {
         const dark = scheme === 'dark';
         mermaid.initialize({
           startOnLoad: false, securityLevel: 'strict', theme: 'base',
-          fontFamily: 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',
+          fontFamily: 'var(--mantine-font-family)',
+          // Màu lấy từ theme Mantine mặc định (useMantineTheme); khối Harness/Model dùng biến màu của Mantine
           themeVariables: dark
-            ? { darkMode: true, background: '#242424', primaryColor: '#2e2e2e', primaryTextColor: '#c9c9c9', primaryBorderColor: '#a6a7ab', lineColor: '#a6a7ab', textColor: '#c9c9c9', noteBkgColor: '#1f4365', labelBoxBkgColor: '#1f4365', labelBoxBorderColor: '#74c0fc', labelTextColor: '#d0ebff', loopTextColor: '#74c0fc', fontSize: '15px' }
-            : { primaryColor: '#ffffff', primaryTextColor: '#212529', primaryBorderColor: '#495057', lineColor: '#495057', textColor: '#212529', noteBkgColor: '#e7f5ff', labelBoxBkgColor: '#d0ebff', labelBoxBorderColor: '#1971c2', labelTextColor: '#0b3a66', loopTextColor: '#1971c2', fontSize: '15px' },
-          // Giữ màu riêng: Harness xanh lá nhạt, Model hồng (như hình vẽ tay)
-          themeCSS: dark
-            ? 'rect.actor[name="H"]{fill:#1d3324!important}rect.actor[name="M"]{fill:#4a2a33!important}'
-            : 'rect.actor[name="H"]{fill:#ebfbee!important}rect.actor[name="M"]{fill:#ffdeeb!important}',
+            ? { darkMode: true, background: c.dark[7], primaryColor: c.dark[6], primaryTextColor: c.dark[0], primaryBorderColor: c.dark[3], lineColor: c.dark[2], textColor: c.dark[0], labelBoxBkgColor: c.blue[9], labelBoxBorderColor: c.blue[4], labelTextColor: c.blue[1], loopTextColor: c.blue[4], fontSize: '15px' }
+            : { primaryColor: t.white, primaryTextColor: c.dark[7], primaryBorderColor: c.gray[5], lineColor: c.gray[7], textColor: c.dark[7], labelBoxBkgColor: c.blue[0], labelBoxBorderColor: c.blue[6], labelTextColor: c.blue[9], loopTextColor: c.blue[7], fontSize: '15px' },
+          themeCSS: 'rect.actor[name="H"]{fill:var(--mantine-color-green-light)!important}rect.actor[name="M"]{fill:var(--mantine-color-pink-light)!important}',
           sequence: { mirrorActors: false, width: 76, height: 44, actorMargin: 14, boxMargin: 6, messageMargin: 34, diagramMarginX: 4, diagramMarginY: 4, wrap: true, messageFontSize: 15, noteFontSize: 15, actorFontSize: 16, useMaxWidth: true },
         });
         const r = await mermaid.render('mmd-seq21-' + (++n), SEQ21);
