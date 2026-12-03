@@ -1,5 +1,5 @@
 import { Stack, Title, Text, Card, Group, Button, Progress, Timeline, NavLink, Badge, Paper, SimpleGrid, Container } from '@mantine/core';
-import { IconPlayerPlay } from '@tabler/icons-react';
+import { IconPlayerPlay, IconCircleCheck } from '@tabler/icons-react';
 import { slidesOf } from './Lesson.jsx';
 
 export const TRIAL = ['giao-viec']; // bài đã chuyển sang bản thử
@@ -47,7 +47,7 @@ export default function MapView({ D, st, wide }) {
                     <NavLink key={l.id} href={TRIAL.includes(l.id) ? '#bai-' + l.id : undefined} disabled={!TRIAL.includes(l.id)}
                       label={`${s.code} ${l.title === s.title ? s.title : l.title}`}
                       description={!TRIAL.includes(l.id) ? 'chưa chuyển sang bản thử' : undefined}
-                      rightSection={st.done[l.id] ? <Badge size="lg" color="green" variant="light">đã học</Badge> : undefined} />));
+                      rightSection={st.done[l.id] ? <IconCircleCheck size={18} color="var(--mantine-primary-color-filled)" aria-label="đã học" /> : undefined} />));
                 })}
               </SimpleGrid>
             </Timeline.Item>))}

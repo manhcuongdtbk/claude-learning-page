@@ -136,8 +136,8 @@ function Shell({ D }) {
         <Group h="100%" px="md" justify="space-between" wrap="nowrap">
           <Title order={1} size={desktop ? 'h4' : 'h5'} lineClamp={1}>{desktop || view === 'map' ? 'Hướng dẫn dùng Claude' : `Bài ${L.no}: ${L.title}`}</Title>
           <Group gap="xs" wrap="nowrap">
-            {desktop && <Button variant="default" size="xs" leftSection={<IconSearch size={14} />} onClick={() => openTerm('')}>Tìm thuật ngữ <Kbd ml={6} size="sm">Ctrl K</Kbd></Button>}
-            {desktop && <Button size="xs" leftSection={<IconMessage size={14} />} onClick={() => setAsk(true)}>Hỏi Claude</Button>}
+            {desktop && <Button variant="default" w={240} justify="space-between" fw={400} c="dimmed" leftSection={<IconSearch size={16} />} rightSection={<Text size="xs" c="dimmed">{/Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘ + K' : 'Ctrl + K'}</Text>} onClick={() => openTerm('')}>Tìm thuật ngữ</Button>}
+            {desktop && <Button variant="light" leftSection={<IconMessage size={16} />} onClick={() => setAsk(true)}>Hỏi Claude</Button>}
             <Tooltip label="Cách dùng trang"><ActionIcon variant="subtle" size="lg" aria-label="Cách dùng trang" onClick={() => setHelp(true)}><IconHelpCircle size={22} /></ActionIcon></Tooltip>
           </Group>
         </Group>

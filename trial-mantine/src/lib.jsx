@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Anchor, Badge, Popover, Text, Stack, Group, Paper, SimpleGrid, ThemeIcon, Timeline, List } from '@mantine/core';
-import { IconArrowRight, IconCheck, IconX, IconArrowDown } from '@tabler/icons-react';
+import { Anchor, Badge, Popover, Text, Stack, Group, Paper, SimpleGrid, Timeline, List, Box, Center } from '@mantine/core';
+import { useElementSize } from '@mantine/hooks';
+import { IconArrowRight, IconArrowLeft, IconArrowDown, IconArrowUp, IconArrowsLeftRight, IconArrowsUpDown, IconCircleCheck, IconCircleX, IconBook2, IconFlask, IconBulb } from '@tabler/icons-react';
 
 /* ---------- lưu tiến độ trên máy người đọc (cùng khoá với bản 0.11.2) ---------- */
 export const KEY = 'hoc-claude-v1';
@@ -39,18 +40,18 @@ function Term({ k, G }) {
     </Popover>
   );
 }
-export const T = ({ s, G }) => String(s ?? '').split(/(\[\[.+?\]\])/).map((x, i) => {
+export const T = ({ s, G }) => String(s ?? '').replace(/^[\u2460-\u2473]\s*/, '').split(/(\[\[.+?\]\])/).map((x, i) => {
   const m = x.match(/^\[\[(.+)\]\]$/); return m ? <Term key={i} k={m[1]} G={G} /> : x;
 });
 
-/* ---------- nhãn nguồn: bấm để xem nghĩa (chạm được trên điện thoại) ---------- */
-export const LB_COLOR = { TL: 'blue', 'Thử': 'green', 'Suy ra': 'grape' };
+/* ---------- nhãn nguồn: trung tính, phân biệt bằng icon thay vì màu; bấm để xem nghĩa ---------- */
+const LB_ICON = { TL: IconBook2, 'Thử': IconFlask, 'Suy ra': IconBulb };
 export function Label({ k, D, sources }) {
-  const l = D.labels[k] || { name: k, hint: '' };
+  const l = D.labels[k] || { name: k, hint: '' }; const I = LB_ICON[k] || IconBook2;
   return (
     <Popover width={300} withArrow shadow="md">
       <Popover.Target>
-        <Badge component="button" type="button" size="lg" variant="light" color={LB_COLOR[k] || 'gray'} style={{ cursor: 'pointer' }}>{l.name}</Badge>
+        <Badge component="button" type="button" variant="default" size="lg" tt="none" fw={500} leftSection={<I size={14} />} style={{ cursor: 'pointer' }}>{l.name}</Badge>
       </Popover.Target>
       <Popover.Dropdown>
         <Text size="sm">{l.hint}</Text>
@@ -60,62 +61,68 @@ export function Label({ k, D, sources }) {
   );
 }
 
-/* ---------- hình bài 2.1 dựng bằng component Mantine (thay SVG vẽ tay) ---------- */
-const ARROW = { a1: 'Bạn → Harness', a2: 'Harness → Model', a3: 'Model → Harness: xin chạy tool', a4: 'Harness → tool', a5: 'tool → Harness: kết quả', a6: 'Harness → Bạn: báo cáo' };
-function Actor({ on, color, children, ...p }) {
-  return <Paper withBorder p="xs" radius="md" bg={color ? `var(--mantine-color-${color}-light)` : undefined}
-    bd={on ? '2px solid var(--mantine-primary-color-filled)' : undefined} {...p}>{children}</Paper>;
+/* ---------- hình bài 2.1 dựng bằng component Mantine: nền trung tính, chỉ phần đang nói tới mới dùng màu nhấn ---------- */
+function Actor({ on, children, ...p }) {
+  return <Paper withBorder p="sm" radius="md" bg={on ? 'var(--mantine-primary-color-light)' : undefined}
+    bd={on ? '1px solid var(--mantine-primary-color-filled)' : undefined} {...p}>{children}</Paper>;
+}
+/* Mũi tên giữa 2 hộp: chiều đi sáng màu nhấn theo bước; không có bước nào thì mờ */
+function Arrow({ fwd, back, vertical }) {
+  const I = fwd && back ? (vertical ? IconArrowsUpDown : IconArrowsLeftRight)
+    : fwd ? (vertical ? IconArrowDown : IconArrowRight) : back ? (vertical ? IconArrowUp : IconArrowLeft) : (vertical ? IconArrowsUpDown : IconArrowsLeftRight);
+  const on = fwd || back;
+  return <Center><I size={on ? 24 : 18} stroke={on ? 2.2 : 1.5} color={on ? 'var(--mantine-primary-color-filled)' : 'var(--mantine-color-dimmed)'} aria-hidden /></Center>;
 }
 export function ActorFlow({ hl }) {
-  const h = new Set(hl || []);
+  const h = new Set(hl || []); const { ref, width } = useElementSize(); const v = width > 0 && width < 460;
+  const you = <Actor on={h.has('you')} ta="center"><Text size="sm">Bạn</Text></Actor>;
+  const harness = (
+    <Actor on={h.has('h')}>
+      <Text size="sm" ta="center">Harness</Text>
+      <Arrow fwd={h.has('a2')} back={h.has('a3')} vertical />
+      <Actor on={h.has('m')} ta="center"><Text size="sm">Model</Text></Actor>
+    </Actor>);
+  const tool = <Actor on={h.has('t')} ta="center"><Text size="sm">tool sửa, tool kiểm</Text></Actor>;
   return (
-    <Stack gap="xs" aria-label="Sơ đồ: Bạn ở ngoài, Harness bọc Model, tool ở ngoài; sáng theo từng bước">
-      <SimpleGrid cols={3} spacing="xs">
-        <Actor on={h.has('you')}><Text size="sm" ta="center">Bạn</Text></Actor>
-        <Actor on={h.has('h')} color="green">
-          <Text size="sm" ta="center" mb={4}>Harness</Text>
-          <Actor on={h.has('m')} color="pink"><Text size="sm" ta="center">Model</Text></Actor>
-        </Actor>
-        <Actor on={h.has('t')}><Text size="sm" ta="center">tool sửa, tool kiểm</Text></Actor>
-      </SimpleGrid>
-      <Group gap={6} justify="center" mih={26}>
-        {(hl || []).filter(k => ARROW[k]).map(k => <Badge key={k} size="lg" variant="light" leftSection={<IconArrowRight size={14} />} tt="none">{ARROW[k]}</Badge>)}
-      </Group>
-    </Stack>
+    <Box ref={ref} aria-label="Sơ đồ: Bạn, Harness bọc Model, tool; mũi tên sáng theo từng bước">
+      {v ? <Stack gap={6}>{you}<Arrow vertical fwd={h.has('a1')} back={h.has('a6')} />{harness}<Arrow vertical fwd={h.has('a4')} back={h.has('a5')} />{tool}</Stack>
+        : <Group gap={6} wrap="nowrap" align="center" grow preventGrowOverflow={false}>
+            {you}<Box style={{ flex: 'none' }}><Arrow fwd={h.has('a1')} back={h.has('a6')} /></Box>{harness}<Box style={{ flex: 'none' }}><Arrow fwd={h.has('a4')} back={h.has('a5')} /></Box>{tool}</Group>}
+    </Box>
   );
 }
 function Compare({ left, right }) {
   const Side = ({ x, good }) => (
     <Paper withBorder p="sm" radius="md">
-      <Badge size="lg" variant="light" color={good ? 'blue' : 'gray'} tt="none" mb={6}>{x.tag}</Badge>
+      <Text size="sm" c="dimmed" mb={4}>{x.tag}</Text>
       <Text size="sm">{x.say}</Text>
       <Group gap={6} mt="sm" wrap="nowrap" align="flex-start">
-        <ThemeIcon size="sm" radius="xl" variant="light" color={good ? 'green' : 'red'}>{good ? <IconCheck size={14} /> : <IconX size={14} />}</ThemeIcon>
-        <Text size="sm" c="dimmed">{x.out}</Text>
+        {good ? <IconCircleCheck size={18} color="var(--mantine-color-green-filled)" style={{ flex: 'none' }} /> : <IconCircleX size={18} color="var(--mantine-color-red-filled)" style={{ flex: 'none' }} />}
+        <Text size="sm">{x.out}</Text>
       </Group>
     </Paper>);
   return <SimpleGrid cols={2} spacing="xs"><Side x={left} /><Side x={right} good /></SimpleGrid>;
 }
 function Checks() {
   return (
-    <Stack gap="xs" align="center">
-      <Group gap={6} justify="center">
-        {['kiểm thử tự động', 'chương trình dựng báo lỗi', 'công cụ soát lỗi', 'chương trình so mẫu', 'ảnh chụp cạnh thiết kế'].map(x => <Badge key={x} size="lg" variant="outline" color="gray" tt="none">{x}</Badge>)}
-      </Group>
-      <IconArrowDown size={18} color="var(--mantine-color-dimmed)" />
-      <Group gap={6}><Badge size="lg" color="green" variant="light" tt="none">đạt</Badge><Text size="sm">hay</Text><Badge size="lg" color="red" variant="light" tt="none">chưa đạt</Badge></Group>
-      <Text size="sm" c="dimmed">ví dụ; Claude đọc được kết quả</Text>
-    </Stack>);
+    <Paper withBorder p="sm" radius="md">
+      <List size="sm" spacing={4}>
+        {['kiểm thử tự động', 'chương trình dựng báo lỗi', 'công cụ soát lỗi', 'chương trình so mẫu', 'ảnh chụp cạnh thiết kế'].map(x => <List.Item key={x}>{x}</List.Item>)}
+      </List>
+      <Center my={6}><IconArrowDown size={20} color="var(--mantine-color-dimmed)" /></Center>
+      <Text size="sm" ta="center">đạt hay chưa đạt</Text>
+      <Text size="sm" c="dimmed" ta="center">ví dụ; Claude đọc được kết quả</Text>
+    </Paper>);
 }
 function Template() {
   return (
-    <Timeline active={3} bulletSize={22} lineWidth={2}>
+    <Timeline active={-1} bulletSize={24} lineWidth={2}>
       {[['mục tiêu', 'vì sao làm việc này'], ['xong khi', 'điều kiểm được'], ['không làm', 'giới hạn'], ['bằng chứng', 'muốn thấy gì']].map(([a, b], i) =>
         <Timeline.Item key={a} bullet={<Text size="xs">{i + 1}</Text>} title={a}><Text size="sm" c="dimmed">{b}</Text></Timeline.Item>)}
     </Timeline>);
 }
 export const FIGS = {
-  vague21: () => <Compare left={{ tag: 'giao mơ hồ', say: '“sửa lỗi đăng nhập”', out: 'Claude tự đoán thế nào là xong → thêm 1 vòng sửa' }}
+  vague21: () => <Compare left={{ tag: 'giao mơ hồ', say: '“sửa lỗi đăng nhập”', out: 'Claude tự đoán thế nào là xong, thêm 1 vòng sửa' }}
     right={{ tag: 'giao có tiêu chí', say: 'lỗi sau khi phiên hết hạn; chỉ chỗ cần xem; viết phép thử tái hiện lỗi rồi mới sửa', out: 'xong khi phép thử đạt' }} />,
   check21: () => <Checks />,
   proof21: () => <Compare left={{ tag: 'chỉ có lời', say: '“xong rồi, mọi phép kiểm đạt”', out: 'bạn phải tự kiểm lại' }}

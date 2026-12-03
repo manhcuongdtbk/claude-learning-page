@@ -5,7 +5,7 @@ import {
 } from '@mantine/core';
 import { Carousel } from '@mantine/carousel';
 import { useElementSize } from '@mantine/hooks';
-import { IconArrowRight, IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
+import { IconArrowRight, IconChevronLeft, IconChevronRight, IconTarget } from '@tabler/icons-react';
 import { T, Label, ActorFlow, FIGS, Bullets, sig, termsOf } from './lib.jsx';
 import Mermaid from './Mermaid.jsx';
 
@@ -15,15 +15,14 @@ export function slidesOf(L) {
     ...L.sections.map((s, i) => ({ k: 'sec' + i, t: s.h, s })), { k: 'quiz', t: 'Tự kiểm tra' }];
 }
 
-const WHO = { 'Bạn': 'dark', Harness: 'green', Model: 'pink' };
 function Flow({ L, G }) {
   const [i, setI] = useState(0); const [acc, setAcc] = useState(null); const n = L.flow.length; const f = L.flow[i];
   return (
     <Stack gap="md">
       <ActorFlow hl={f.hl} />
       <Paper withBorder p="md" radius="md" mih={120} aria-live="polite">
-        <Group gap="xs"><Badge size="lg" color={WHO[f.who]} variant="light" tt="none">{f.who}</Badge><Text size="sm" c="dimmed">Bước {i + 1}/{n}</Text></Group>
-        <Text mt={6}><T s={f.text} G={G} /></Text>
+        <Text size="sm" c="dimmed">Bước {i + 1}/{n} · {f.who}</Text>
+        <Text mt={4}><T s={f.text} G={G} /></Text>
       </Paper>
       <Group justify="space-between">
         <Button variant="default" disabled={i === 0} onClick={() => setI(i - 1)}>Bước trước</Button>
@@ -77,16 +76,12 @@ function Slide({ sl, L, D, G, st, setSt, twoCol, next }) {
       <Stack gap="md">
         <Text size="sm" c="dimmed">Bài {L.no}{tier && <> · <Anchor href="#ban-do" size="sm">{tier}</Anchor></>}</Text>
         <Title order={2}>{L.title}</Title>
-        {L.goal && <Alert variant="light" title="Mục tiêu"><T s={L.goal} G={G} /></Alert>}
+        {L.goal && <Paper withBorder p="md" radius="md"><Group gap="xs" mb={4}><IconTarget size={18} color="var(--mantine-primary-color-filled)" /><Text fw={500}>Mục tiêu</Text></Group><Text><T s={L.goal} G={G} /></Text></Paper>}
         <Text><T s={L.lead} G={G} /></Text>
         {fresh.length > 0 && <>
           <Title order={4}>Thuật ngữ mới</Title>
           <Table verticalSpacing="xs"><Table.Tbody>{fresh.map(x => <Table.Tr key={x}><Table.Td w={110} fw={500}>{x}</Table.Td><Table.Td>{G[x].vi}{G[x].ex && <Text span size="sm" c="dimmed"> Ví dụ: {G[x].ex}</Text>}</Table.Td></Table.Tr>)}</Table.Tbody></Table></>}
-        {seen.length > 0 && <>
-          <Text size="sm" c="dimmed">Đã gặp ở bài trước, bấm để xem lại:</Text>
-          <Group gap={6}>{seen.map(x => (
-            <Popover key={x} width={280} withArrow shadow="md"><Popover.Target><Pill component="button" type="button" size="md" style={{ cursor: 'pointer' }}>{x}</Pill></Popover.Target>
-              <Popover.Dropdown><Text fw={500}>{x}</Text><Text size="sm">{G[x].vi}</Text>{G[x].ex && <Text size="sm" c="dimmed">Ví dụ: {G[x].ex}</Text>}</Popover.Dropdown></Popover>))}</Group></>}
+        {seen.length > 0 && <Text size="sm"><Text span c="dimmed">Đã gặp ở bài trước: </Text>{seen.map((x, i) => <span key={x}>{i > 0 && ', '}<T s={`[[${x}]]`} G={G} /></span>)}</Text>}
       </Stack>);
   }
   if (sl.k === 'flow') return <Stack gap="md"><Title order={3}>{L.flowTitle}</Title><Flow L={L} G={G} /></Stack>;

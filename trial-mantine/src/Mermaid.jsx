@@ -33,7 +33,6 @@ export default function Mermaid() {
           themeVariables: dark
             ? { darkMode: true, background: c.dark[7], primaryColor: c.dark[6], primaryTextColor: c.dark[0], primaryBorderColor: c.dark[3], lineColor: c.dark[2], textColor: c.dark[0], labelBoxBkgColor: c.blue[9], labelBoxBorderColor: c.blue[4], labelTextColor: c.blue[1], loopTextColor: c.blue[4], fontSize: '15px' }
             : { primaryColor: t.white, primaryTextColor: c.dark[7], primaryBorderColor: c.gray[5], lineColor: c.gray[7], textColor: c.dark[7], labelBoxBkgColor: c.blue[0], labelBoxBorderColor: c.blue[6], labelTextColor: c.blue[9], loopTextColor: c.blue[7], fontSize: '15px' },
-          themeCSS: 'rect.actor[name="H"]{fill:var(--mantine-color-green-light)!important}rect.actor[name="M"]{fill:var(--mantine-color-pink-light)!important}',
           sequence: { mirrorActors: false, width: 76, height: 44, actorMargin: 14, boxMargin: 6, messageMargin: 34, diagramMarginX: 4, diagramMarginY: 4, wrap: true, messageFontSize: 15, noteFontSize: 15, actorFontSize: 16, useMaxWidth: true },
         });
         const r = await mermaid.render('mmd-seq21-' + (++n), SEQ21);
