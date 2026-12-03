@@ -6,12 +6,12 @@
    Chữ: font hệ thống; chữ đọc chỉ 4 cỡ 14/16/18/24px; chữ đậm (600) chỉ cho tiêu đề, nút, nhãn (D12).
    Màu: nền gray-0, thẻ trắng có bóng nhẹ, nhấn blue-6. Màu riêng của hình giữ nghĩa: Harness = xanh lá nhạt, Model = hồng. */
 :root{color-scheme:light dark;
---bg:light-dark(#f8f9fa,#1a1b1e);--card:light-dark(#fff,#25262b);--ink:light-dark(#212529,#c1c2c5);--mute:light-dark(#868e96,#909296);
+--bg:light-dark(#f8f9fa,#1a1b1e);--card:light-dark(#fff,#25262b);--ink:light-dark(#212529,#c1c2c5);--mute:light-dark(#5c636a,#909296);
 --line:light-dark(#dee2e6,#373a40);--line2:light-dark(#ced4da,#4a4d55);--stroke:light-dark(#495057,#a6a7ab);
---ac:light-dark(#228be6,#4dabf7);--ack:light-dark(#1c7ed6,#74c0fc);--ac0:light-dark(#e7f5ff,#1b2f44);--ac1:light-dark(#d0ebff,#1f4365);--acT:light-dark(#0b3a66,#d0ebff);
---ok:light-dark(#2f9e44,#69db7c);--ok0:light-dark(#ebfbee,#1d3324);--no:light-dark(#e03131,#ff8787);--no0:light-dark(#fff5f5,#3b2124);
+--ac:light-dark(#1971c2,#1971c2);--ack:light-dark(#1971c2,#74c0fc);--ac0:light-dark(#e7f5ff,#1b2f44);--ac1:light-dark(#d0ebff,#1f4365);--acT:light-dark(#0b3a66,#d0ebff);
+--ok:light-dark(#237a36,#69db7c);--ok0:light-dark(#ebfbee,#1d3324);--no:light-dark(#e03131,#ff8787);--no0:light-dark(#fff5f5,#3b2124);
 --soft:light-dark(#ebfbee,#1d3324);--pk:light-dark(#ffdeeb,#4a2a33);--pkk:light-dark(#a61e4d,#ffdeeb);
---em:light-dark(#74c0fc,#1c7ed6);--emk:var(--ack);
+--em:light-dark(#74c0fc,#1864ab);--emk:var(--ack);
 --sh:0 1px 3px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.1);--sh2:0 1px 3px rgba(0,0,0,.05),0 4px 12px rgba(0,0,0,.07)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -109,7 +109,7 @@ footer{font-size:14px;color:var(--mute)}
 </div></header>
 <div class="top"><div class="in"><span class="ttl" id="where"></span><button type="button" class="btn" id="tocbtn" aria-expanded="false" aria-controls="toc">☰ Mục lục</button></div><nav id="toc" aria-label="Mục lục" hidden></nav></div>
 <main class="band"><div class="wrap" id="view"><p>Đang tải bài học…</p></div></main>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--stroke)"/></marker><marker id="ahe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--em)"/></marker></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--stroke)"/></marker><marker id="ahe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--emk)"/></marker></defs></svg>
 <div id="pop" role="dialog" aria-live="polite" aria-labelledby="popt"><button type="button" aria-label="Đóng" id="popx">×</button><div id="popc"></div></div>
 <script>{
 const $=s=>document.querySelector(s);
