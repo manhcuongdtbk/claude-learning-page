@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  MantineProvider, AppShell, Group, Title, Text, Badge, NavLink, ScrollArea, Stack, Alert, Center, Loader, Button,
-  ActionIcon, Tooltip, UnstyledButton, Drawer, Textarea, Paper, List, Accordion, DataList, Kbd, Divider, Box, SegmentedControl, TableOfContents, Typography,
+  MantineProvider, createTheme, AppShell, Group, Title, Text, NavLink, ScrollArea, Stack, Alert, Button, Highlight, Skeleton, Container,
+  ActionIcon, Tooltip, UnstyledButton, Drawer, Textarea, Paper, List, Accordion, DataList, Kbd, Divider, SegmentedControl, TableOfContents, Typography,
 } from '@mantine/core';
 import { Spotlight, spotlight } from '@mantine/spotlight';
 import { useMediaQuery } from '@mantine/hooks';
@@ -10,7 +10,18 @@ import { T, Label, usePersist, lessonRaw, termsOf } from './lib.jsx';
 import Lesson, { slidesOf, LessonPage } from './Lesson.jsx';
 import MapView, { TRIAL, tierStats } from './MapView.jsx';
 
-/* Theme Mantine mặc định: không createTheme, không CSS tự viết (CPB-103). */
+/* Theme Mantine mặc định, chỉ đổi 4 thứ (3 thứ người dùng chọn + con trỏ bàn tay) (CPB-103, 03/12):
+   - màu xanh chính đậm hơn 1 bậc (blue.8) để chữ trắng trên nút và link đạt tương phản 4.5:1;
+   - tiêu đề đậm 600, cỡ giống mantine.dev (h1 40px, h2 26px trên màn rộng; nhỏ dần trên điện thoại);
+   - tiêu đề màu "bright" (trắng ở nền tối, đen ở nền sáng) như mantine.dev. */
+const theme = createTheme({
+  cursorType: 'pointer', // Mantine mặc định 'default': chữ bấm được (thuật ngữ, checkbox, radio) không hiện bàn tay
+  primaryShade: { light: 8, dark: 8 },
+  headings: { fontWeight: '600', sizes: {
+    h1: { fontSize: 'clamp(1.5rem, min(1.25rem + 2vw, 1rem + 4vh), 2.5rem)', lineHeight: '1.3' }, // điện thoại xoay ngang (thấp) không bị tiêu đề chiếm hết màn
+    h2: { fontSize: 'clamp(1.25rem, min(1.2rem + 0.8vw, 1rem + 2vh), 1.625rem)', lineHeight: '1.35' } } },
+  components: { Title: Title.extend({ defaultProps: { c: 'bright' } }) },
+});
 const useMq = q => useMediaQuery(q, false, { getInitialValueInEffect: false });
 
 function useScheme() {
@@ -80,11 +91,12 @@ function Help({ D, G }) {
   return (
     <Stack gap="md">
       <div><Text fw={500} mb={6}>Nhãn nguồn</Text>
-        <Stack gap={6}>{Object.entries(D.labels).map(([k, l]) => <Group key={k} gap="xs" wrap="nowrap" align="flex-start"><Box flex="none"><Label k={k} D={D} /></Box><Text size="sm">{l.hint}</Text></Group>)}</Stack></div>
+        <Stack gap="sm">{Object.entries(D.labels).map(([k, l]) => <Stack key={k} gap={4} align="flex-start"><Label k={k} D={D} /><Text size="sm">{l.hint}</Text></Stack>)}</Stack></div>
       <Divider />
       <List size="sm" spacing={6}>
         <List.Item>Chữ màu xanh, ví dụ <T s="[[model]]" G={G} />: rê chuột vào (máy tính) hoặc chạm (điện thoại, tablet) để xem nghĩa. Nhãn nguồn cũng vậy.</List.Item>
-        <List.Item>Bài học chia thành thẻ, mỗi thẻ 1 ý: vuốt ngang trên điện thoại/tablet, bấm nút ‹ › trên đầu thẻ, hoặc phím ← → (khi không đang gõ chữ hay chọn đáp án).</List.Item>
+        <List.Item>Máy tính: chọn "Trang dài" (cả bài 1 trang, mục lục bên phải) hoặc "Thẻ" (mỗi lần 1 ý) ở thanh trên cùng.</List.Item>
+        <List.Item>Kiểu thẻ: vuốt ngang trên điện thoại/tablet, bấm nút ‹ › trên đầu thẻ, hoặc phím ← → (khi không đang gõ chữ hay chọn đáp án).</List.Item>
         <List.Item>Tìm thuật ngữ: nút kính lúp, hoặc <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> (<Kbd>⌘</Kbd> + <Kbd>K</Kbd> trên Mac).</List.Item>
         <List.Item>Tiến độ, thẻ đang đọc và điểm quiz chỉ lưu trong trình duyệt của bạn.</List.Item>
       </List>
@@ -93,14 +105,19 @@ function Help({ D, G }) {
 }
 
 /* ---------- Thanh tab đáy / rail bên cho điện thoại và tablet ---------- */
-function TabBtn({ icon: I, label, active, onClick, href, vertical, iconOnly }) {
-  if (vertical) return <Tooltip label={label} position="right" withArrow events={{ hover: true, focus: true, touch: true }}><span><TabBtn icon={I} label={label} active={active} onClick={onClick} href={href} vertical={false} iconOnly /></span></Tooltip>;
+function TabBtn({ icon: I, label, short, active, onClick, href, vertical }) {
   return (
     <UnstyledButton component={href ? 'a' : 'button'} href={href} onClick={onClick} aria-label={label} aria-current={active ? 'page' : undefined}
-      c={active ? 'blue' : 'dimmed'} flex={iconOnly ? 'none' : 1} mih={48} miw={48}>
-      <Stack gap={2} align="center" justify="center" h="100%"><I size={22} stroke={1.6} />{!iconOnly && <Text size="xs" c="inherit">{label}</Text>}</Stack>
+      c={active ? 'blue' : 'dimmed'} flex={1} w={vertical ? '100%' : undefined} mih={44} display="flex">
+      <Stack gap={2} align="center" justify="center" flex={1}><I size={vertical ? 20 : 22} stroke={1.6} /><Text size="xs" c="inherit" lh={1.2} truncate maw="100%">{vertical && short ? short : label}</Text></Stack>
     </UnstyledButton>);
 }
+
+/* Nhảy tới 1 tiêu đề, chừa chỗ cho header cố định để header không che tiêu đề */
+const scrollBelowHeader = el => { const hh = document.querySelector('.mantine-AppShell-header')?.offsetHeight || 0;
+  window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - hh - 16, behavior: 'smooth' }); };
+const termFilter = (q, list) => { const x = q.trim().toLowerCase(); if (!x) return list;
+  const a = list.filter(i => i.label.toLowerCase().includes(x)), b = list.filter(i => !a.includes(i) && i.text.toLowerCase().includes(x)); return [...a, ...b]; };
 
 function Shell({ D }) {
   const desktop = useMq('(min-width: 75em)'), shortQ = useMq('(max-height: 500px)'), wide = useMq('(min-width: 1800px)'), md = useMq('(min-width: 62em)');
@@ -115,9 +132,11 @@ function Shell({ D }) {
   const idx = L ? Math.min(st.pos[L.id] || 0, slidesOf(L).length - 1) : 0;
   const setIdx = i => setSt(s => ({ ...s, last: L.id, pos: { ...s.pos, [L.id]: Math.max(0, Math.min(i, slidesOf(L).length - 1)) } }));
   useEffect(() => { if (L) setSt(s => ({ ...s, last: L.id })); }, [L && L.id]);
-  const actions = useMemo(() => D.glossary.map(g => ({ id: g.t, label: g.t, description: g.vi + (g.ex ? ' Ví dụ: ' + g.ex : ''), keywords: [g.vi] })), [D]);
-  const stats = tierStats(D, st);
   const [sq, setSq] = useState(''); const openTerm = k => { setSq(k); spotlight.open(); };
+  /* Ô tìm thuật ngữ: tô sáng chỗ khớp cả ở phần nghĩa (Highlight của Mantine), chữ nghĩa cỡ sm */
+  const actions = useMemo(() => D.glossary.map(g => { const text = g.vi + (g.ex ? ' Ví dụ: ' + g.ex : '');
+    return { id: g.t, label: g.t, text, description: <Highlight component="span" size="sm" c="dimmed" highlight={sq.trim()}>{text}</Highlight> }; }), [D, sq]);
+  const stats = tierStats(D, st);
 
   const tabs = [
     { icon: IconPlayerPlay, label: 'Học tiếp', href: '#bai-' + cur.id, active: view === 'lesson' },
@@ -127,7 +146,7 @@ function Shell({ D }) {
   ];
   const shell = desktop
     ? { header: { height: 56 }, navbar: { width: 280, breakpoint: 'lg' }, aside: { width: 260, breakpoint: 'lg', collapsed: { desktop: view !== 'lesson', mobile: true } } }
-    : short ? { navbar: { width: 64, breakpoint: 0 } } : { header: { height: 48 }, footer: { height: 64 } };
+    : short ? { navbar: { width: 84, breakpoint: 0 } } : { header: { height: 48 }, footer: { height: 64 } };
   const lessonSlides = L ? slidesOf(L) : [];
   const layout = desktop ? (st.layout === 'cards' ? 'cards' : 'page') : 'cards';
   const tocRef = useRef(null); useEffect(() => { tocRef.current?.(); }, [L && L.id, layout]);
@@ -136,12 +155,12 @@ function Shell({ D }) {
     <AppShell {...shell} padding={0}>
       {!short && <AppShell.Header>
         <Group h="100%" px="md" justify="space-between" wrap="nowrap">
-          <Title order={1} size={desktop ? 'h4' : 'h5'} lineClamp={1}>{desktop || view === 'map' ? 'Hướng dẫn dùng Claude' : `Bài ${L.no}: ${L.title}`}</Title>
+          <Text fw={600} size={desktop ? 'lg' : 'md'} c="bright" lineClamp={1}>{desktop || view === 'map' ? 'Hướng dẫn dùng Claude' : `Bài ${L.no}: ${L.title}`}</Text>
           <Group gap="xs" wrap="nowrap">
             {desktop && view === 'lesson' && <SegmentedControl size="xs" value={layout} onChange={v => setSt(s => ({ ...s, layout: v }))} data={[{ label: 'Trang dài', value: 'page' }, { label: 'Thẻ', value: 'cards' }]} aria-label="Kiểu đọc" />}
             {desktop && <Button variant="default" w={240} justify="space-between" fw={400} c="dimmed" leftSection={<IconSearch size={16} />} rightSection={<Text size="xs" c="dimmed">{/Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘ + K' : 'Ctrl + K'}</Text>} onClick={() => openTerm('')}>Tìm thuật ngữ</Button>}
             {desktop && <Button variant="light" leftSection={<IconMessage size={16} />} onClick={() => setAsk(true)}>Hỏi Claude</Button>}
-            <Tooltip label="Cách dùng trang"><ActionIcon variant="subtle" size="lg" aria-label="Cách dùng trang" onClick={() => setHelp(true)}><IconHelpCircle size={22} /></ActionIcon></Tooltip>
+            <Tooltip label="Cách dùng trang"><ActionIcon variant="subtle" size={desktop ? 'lg' : 'xl'} aria-label="Cách dùng trang" onClick={() => setHelp(true)}><IconHelpCircle size={22} /></ActionIcon></Tooltip>
           </Group>
         </Group>
       </AppShell.Header>}
@@ -152,7 +171,7 @@ function Shell({ D }) {
           <NavLink href="#ban-do" label="Bản đồ học" leftSection={<IconMap size={18} />} active={view === 'map'} />
           <Text size="xs" c="dimmed" px="sm" mt="md" mb={4}>Lộ trình</Text>
           {stats.map(({ t, ready: r, done }) => (
-            <NavLink key={t.id} label={t.name} description={`${done}/${r} bài đã học`} defaultOpened={t.slots.some(s => s.lessons.includes(cur.id))} childrenOffset={12}>
+            <NavLink key={t.id} component="button" label={t.name} description={r ? `${done}/${r} bài đã học` : 'sắp có'} defaultOpened={t.slots.some(s => s.lessons.includes(cur.id))} childrenOffset={12}>
               {t.slots.flatMap(s => s.lessons).map(id => D.lessons.find(l => l.id === id)).filter(l => l && l.status === 'ready').map(l => (
                 <NavLink key={l.id} label={`${l.no} ${l.title}`} href={TRIAL.includes(l.id) ? '#bai-' + l.id : undefined} disabled={!TRIAL.includes(l.id)}
                   description={!TRIAL.includes(l.id) ? 'chưa chuyển' : st.done[l.id] ? 'đã học' : undefined} active={!!L && L.id === l.id} />))}
@@ -161,9 +180,9 @@ function Shell({ D }) {
       </AppShell.Navbar>}
 
       {short && <AppShell.Navbar>
-        <Stack h="100%" justify="center" gap={4} align="center">
+        <Stack h="100%" justify="space-evenly" gap={0} align="stretch" px={2}>
           {tabs.map(t => <TabBtn key={t.label} {...t} vertical />)}
-          <TabBtn icon={IconHelpCircle} label="Cách dùng trang" onClick={() => setHelp(true)} vertical />
+          <TabBtn icon={IconHelpCircle} label="Cách dùng trang" short="Cách dùng" onClick={() => setHelp(true)} vertical />
         </Stack>
       </AppShell.Navbar>}
 
@@ -171,18 +190,17 @@ function Shell({ D }) {
         <AppShell.Section grow component={ScrollArea}>
           <Text size="xs" c="dimmed" px="sm" mb={4}>Trong bài</Text>
           {layout === 'cards' ? lessonSlides.map((s, i) => <NavLink key={s.k} label={`${i + 1}. ${s.t}`} active={i === idx} onClick={() => setIdx(i)} />)
-            : <TableOfContents variant="light" size="sm" radius="sm" reinitializeRef={tocRef} scrollSpyOptions={{ selector: '[data-toc]', getDepth: () => 1, getValue: e => e.textContent || '' }}
-                getControlProps={({ data }) => ({ onClick: () => data.getNode().scrollIntoView({ behavior: 'smooth', block: 'start' }), children: data.value })} />}
+            : <TableOfContents variant="light" size="sm" radius="sm" reinitializeRef={tocRef} scrollSpyOptions={{ selector: '[data-toc]', getDepth: () => 1, getValue: e => e.textContent || '', offset: 80 }}
+                getControlProps={({ data }) => ({ onClick: () => scrollBelowHeader(data.getNode()), children: data.value })} />}
           <Text size="xs" c="dimmed" px="sm" mt="md" mb={4}>Thuật ngữ của bài</Text>
           <Group gap={6} px="sm">{termsOf(L).filter(k => G[k]).map(k => <Button key={k} size="compact-sm" variant="default" fw={400} onClick={() => openTerm(k)}>{k}</Button>)}</Group>
         </AppShell.Section>
       </AppShell.Aside>}
 
       <AppShell.Main>
-        {view === 'lesson' && layout === 'page' ? <LessonPage L={L} D={D} G={G} st={st} setSt={setSt} wide={wide} />
+        {view === 'lesson' && layout === 'page' ? <LessonPage L={L} D={D} G={G} st={st} setSt={setSt} />
           : view === 'lesson'
-          ? <Box h="calc(100dvh - var(--app-shell-header-offset, 0rem) - var(--app-shell-footer-offset, 0rem))">
-              <Lesson L={L} D={D} G={G} st={st} setSt={setSt} idx={idx} setIdx={setIdx} twoCol={md || short} wide={wide} compact={short} /></Box>
+          ? <Lesson L={L} D={D} G={G} st={st} setSt={setSt} idx={idx} setIdx={setIdx} twoCol={md || short} compact={short} />
           : <MapView D={D} st={st} wide={wide} />}
       </AppShell.Main>
 
@@ -193,10 +211,10 @@ function Shell({ D }) {
       <Drawer opened={help} onClose={() => setHelp(false)} title="Cách dùng trang" position={desktop ? 'right' : 'bottom'} size={desktop ? 'md' : '85%'}>
         <Help D={D} G={G} />
       </Drawer>
-      <Drawer opened={ask} onClose={() => setAsk(false)} title="Hỏi Claude" position={desktop ? 'right' : 'bottom'} size={desktop ? 'md' : '85%'}>
+      <Drawer opened={ask} onClose={() => setAsk(false)} title="Hỏi Claude" position={desktop ? 'right' : 'bottom'} size={desktop ? 'md' : 'auto'}>
         <Ask L={cur} sample={sample} />
       </Drawer>
-      <Spotlight query={sq} onQueryChange={setSq} actions={actions} shortcut={['mod + K']} nothingFound="Không có thuật ngữ này" highlightQuery limit={50} scrollable maxHeight={420}
+      <Spotlight query={sq} onQueryChange={setSq} actions={actions} filter={termFilter} shortcut={['mod + K']} nothingFound="Không có thuật ngữ này" highlightQuery limit={50} scrollable maxHeight={420}
         searchProps={{ leftSection: <IconSearch size={18} />, placeholder: 'Tìm thuật ngữ: harness, bộ não…' }} />
     </AppShell>);
 }
@@ -205,7 +223,8 @@ export default function App() {
   const scheme = useScheme(); const [D, setD] = useState(null); const [err, setErr] = useState('');
   useEffect(() => { fetch('data.json').then(r => r.json()).then(setD).catch(e => setErr(e.message)); }, []);
   return (
-    <MantineProvider forceColorScheme={scheme}>
-      {err ? <Alert color="red" m="md" title="Không tải được data.json">{err}</Alert> : D ? <Shell D={D} /> : <Center h="100dvh"><Loader /></Center>}
+    <MantineProvider theme={theme} forceColorScheme={scheme}>
+      {err ? <Alert color="red" m="md" title="Không tải được data.json">{err}</Alert> : D ? <Shell D={D} />
+        : <Container size="md" py="xl" aria-busy="true" aria-label="Đang tải bài học"><Skeleton h={28} w="60%" mb="lg" /><Skeleton h={14} mb="sm" /><Skeleton h={14} mb="sm" /><Skeleton h={14} w="80%" mb="xl" /><Skeleton h={180} radius="md" /></Container>}
     </MantineProvider>);
 }

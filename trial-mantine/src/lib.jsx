@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Anchor, Badge, Popover, HoverCard, Text, Stack, Group, Paper, SimpleGrid, Timeline, List, Box, Center } from '@mantine/core';
+import { Anchor, Button, Popover, HoverCard, Text, Stack, Group, Paper, SimpleGrid, Timeline, List, Box, Center } from '@mantine/core';
 import { useElementSize, useMediaQuery } from '@mantine/hooks';
 import { IconArrowRight, IconArrowLeft, IconArrowDown, IconArrowUp, IconArrowsLeftRight, IconArrowsUpDown, IconCircleCheck, IconCircleX, IconBook2, IconFlask, IconBulb } from '@tabler/icons-react';
 
@@ -31,11 +31,15 @@ function Peek({ target, children, width = 300 }) {
   const C = hover ? HoverCard : Popover;
   return <C width={width} position="top" withArrow shadow="md" {...(hover ? { openDelay: 200, closeDelay: 100 } : {})}><C.Target>{target}</C.Target><C.Dropdown>{children}</C.Dropdown></C>;
 }
+/* Máy cảm ứng (ngón tay): nút to hơn để dễ chạm */
+export const useTouch = () => useMediaQuery('(pointer: coarse)', false, { getInitialValueInEffect: false });
+/* Thuật ngữ là thẻ <a> (nằm cùng dòng chữ, con trỏ bàn tay, không rớt dòng tách khỏi dấu ngoặc) nhưng không chuyển trang */
+const peekKey = e => { if (e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } };
 function Term({ k, G }) {
   const g = G[k];
   if (!g) return k;
   return (
-    <Peek target={<Anchor component="button" type="button" fz="inherit">{k}</Anchor>}>
+    <Peek target={<Anchor href={'#tu-' + encodeURIComponent(k)} role="button" onClick={e => e.preventDefault()} onKeyDown={peekKey} fz="inherit">{k}</Anchor>}>
       <Text fw={500}>{g.t}</Text><Text size="sm">{g.vi}</Text>
       {g.ex && <Text size="sm" c="dimmed">Ví dụ: {g.ex}</Text>}
     </Peek>
@@ -50,9 +54,9 @@ const LB_ICON = { TL: IconBook2, 'Thử': IconFlask, 'Suy ra': IconBulb };
 export function Label({ k, D, sources }) {
   const l = D.labels[k] || { name: k, hint: '' }; const I = LB_ICON[k] || IconBook2;
   return (
-    <Peek target={<Badge component="button" type="button" variant="default" leftSection={<I size={12} />}>{l.name}</Badge>}>
+    <Peek target={<Button variant="default" size="compact-sm" radius="xl" fw={500} leftSection={<I size={14} />}>{l.name}</Button>}>
       <Text size="sm">{l.hint}</Text>
-      {k === 'TL' && sources && <Stack gap={4} mt="xs">{sources.map(s => <Anchor key={s.u} size="sm" href={s.u} target="_blank" rel="noopener">{s.t}</Anchor>)}</Stack>}
+      {k === 'TL' && sources && <List size="sm" spacing={4} mt="xs">{sources.map(s => <List.Item key={s.u}><Anchor size="sm" href={s.u} target="_blank" rel="noopener">{s.t}</Anchor></List.Item>)}</List>}
     </Peek>
   );
 }
@@ -67,16 +71,18 @@ function Arrow({ fwd, back, vertical }) {
   const I = fwd && back ? (vertical ? IconArrowsUpDown : IconArrowsLeftRight)
     : fwd ? (vertical ? IconArrowDown : IconArrowRight) : back ? (vertical ? IconArrowUp : IconArrowLeft) : (vertical ? IconArrowsUpDown : IconArrowsLeftRight);
   const on = fwd || back;
-  return <Center><I size={on ? 24 : 18} stroke={on ? 2.2 : 1.5} color={on ? 'var(--mantine-primary-color-filled)' : 'var(--mantine-color-dimmed)'} aria-hidden /></Center>;
+  return <Center><I size={22} stroke={2} color={on ? 'var(--mantine-primary-color-filled)' : 'var(--mantine-color-dimmed)'} aria-hidden /></Center>;
 }
 export function ActorFlow({ hl }) {
   const h = new Set(hl || []); const { ref, width } = useElementSize(); const v = width > 0 && width < 460;
   const you = <Actor on={h.has('you')} ta="center"><Text size="sm">Bạn</Text></Actor>;
   const harness = (
     <Actor on={h.has('h')}>
-      <Text size="sm" ta="center">Harness</Text>
-      <Arrow fwd={h.has('a2')} back={h.has('a3')} vertical />
-      <Actor on={h.has('m')} ta="center"><Text size="sm">Model</Text></Actor>
+      <Stack gap={6}>
+        <Text size="sm" ta="center">Harness</Text>
+        <Arrow fwd={h.has('a2')} back={h.has('a3')} vertical />
+        <Actor on={h.has('m')} ta="center"><Text size="sm">Model</Text></Actor>
+      </Stack>
     </Actor>);
   const tool = <Actor on={h.has('t')} ta="center"><Text size="sm">tool sửa, tool kiểm</Text></Actor>;
   return (
@@ -97,7 +103,7 @@ function Compare({ left, right }) {
         <Text size="sm">{x.out}</Text>
       </Group>
     </Paper>);
-  return <SimpleGrid cols={2} spacing="xs"><Side x={left} /><Side x={right} good /></SimpleGrid>;
+  return <SimpleGrid cols={{ base: 1, xs: 2 }} spacing="xs"><Side x={left} /><Side x={right} good /></SimpleGrid>;
 }
 function Checks() {
   return (

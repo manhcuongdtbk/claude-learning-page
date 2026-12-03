@@ -16,6 +16,7 @@
     "@mantine/spotlight": "^9.8.3",
     "@tabler/icons-react": "^3.55.0",
     "embla-carousel": "^8.6.0",
+    "embla-carousel-auto-height": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
     "mermaid": "^12.4.1",
     "react": "^19.3.1",
