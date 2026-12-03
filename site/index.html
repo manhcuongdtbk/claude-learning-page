@@ -43,6 +43,14 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .lesson{border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
 .lhead{background:var(--pk);padding:22px clamp(16px,3vw,32px);border-bottom:2px solid var(--line)}
 .lhead .no{font-size:15px;font-weight:600;color:var(--pkk)}.lhead p{margin:10px 0 0;max-width:68ch}
+.lhead .no a{color:inherit}.lhead .goal{border-left:4px solid var(--pkk);padding-left:10px}
+.tier{border-top:2px solid var(--line);padding:16px 0 20px}.tier h3{margin:0}.tier>.note{margin:4px 0 10px}
+.slots{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}
+.slot{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--card);min-height:44px}
+.slot.soon{opacity:.6;border-style:dashed}.slot .code{font-weight:700;margin-right:6px}.slot .st{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.slot a{display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:40px;color:var(--ink);text-decoration:none;border-top:1px solid var(--line);margin-top:6px;padding-top:4px}
+.slot a>span:first-child{flex:1;min-width:0}.slot a:first-of-type{border-top:0;margin-top:0;padding-top:0}.slot a:hover,.slot a:focus-visible{color:var(--emk)}.slot .ok{color:var(--emk);font-weight:600;white-space:nowrap}
+.axis{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--soft);margin-top:8px}.axis p{margin:4px 0 0;font-size:15px}
 .lbody{padding:clamp(16px,3vw,32px)}
 .flow{margin:0 0 28px}.flowtop{margin-bottom:12px}
 .fig svg{display:block;width:100%;height:auto}.tst{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:15px;margin:0 0 10px}.tst dt{font-weight:600}.tst dd{margin:0}@media(max-width:520px){.tst{grid-template-columns:minmax(0,1fr)}.tst dd{margin-bottom:6px}}.seq{max-width:480px;margin:8px auto}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -135,7 +143,8 @@ function lessonHTML(L0){
   const quiz=`<div class="sec"><h3>Tự kiểm tra</h3><form class="quiz" data-quiz="${L.id}">${L.quiz.map((q,i)=>`<fieldset class="q"><legend>${i+1}. ${esc(q.q)}</legend>${q.a.map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}"><span>${esc(a)}</span></label>`).join('')}<p class="why" hidden>${esc(q.why)}</p></fieldset>`).join('')}
   <div class="row"><button class="btn" type="submit">Chấm điểm</button><button class="btn alt" type="button" data-reset="${L.id}">Làm lại</button><span class="score" aria-live="polite"></span></div></form></div>`;
   const src=`<div class="sec src"><h3>Nguồn</h3><ul>${L.sources.map(s=>`<li><a href="${s.u.startsWith('https://')?esc(s.u):'#'}">${esc(s.t)}</a> · kiểm ${esc(s.d)}</li>`).join('')}</ul></div>`;
-  return `<article class="lesson" id="bai-${L.id}"><div class="lhead"><div class="no">Bài ${L.no}</div><h2>${esc(L.title)}</h2><p>${terms(L.lead)}</p></div>
+  const tier=(D.map.tiers.find(t=>t.slots.some(s=>s.lessons.includes(L0.id)))||{}).name||'';
+  return `<article class="lesson" id="bai-${L.id}"><div class="lhead"><div class="no">Bài ${L.no}${tier?` · <a href="#ban-do">${esc(tier)}</a>`:''}</div><h2>${esc(L.title)}</h2>${L0.goal?`<p class="goal"><b>Mục tiêu:</b> ${terms(L0.goal)}</p>`:''}<p>${terms(L.lead)}</p></div>
   <div class="lbody">${gl}${flow}${secs}${quiz}${ask}${src}${foot}</div></article>`;
 }
 const glCard=g=>`<div><b>${esc(g.t)}</b><p>${esc(g.vi)}</p>${g.ex?`<p class="ex">Ví dụ: ${esc(g.ex)}</p>`:''}</div>`;
@@ -145,7 +154,7 @@ function howto(){
   return `<details class="howto" id="cach-dung"${st.howto==='closed'?'':' open'}><summary>Cách dùng trang</summary><div class="hgrid">
   <div style="grid-column:1/-1"><div class="smp">${ks.map(lb).join('')}</div><p>Nhãn cho biết điều đó lấy từ đâu:</p><ul style="margin:4px 0 0;padding-left:20px;font-size:15px">${ks.map(k=>`<li><b>${esc(D.labels[k].name)}</b>: ${esc(D.labels[k].hint)}</li>`).join('')}</ul></div>
   <div><div class="smp">${terms('[[model]]')}</div><p>Chữ gạch chấm: bấm để xem nghĩa.</p></div>
-  <div><div class="smp"><span class="mini dk">☰ Mục lục</span></div><p>Chọn bài, xem tất cả thuật ngữ.</p></div>
+  <div><div class="smp"><span class="mini dk">☰ Mục lục</span></div><p>Mở Bản đồ học, chọn bài, xem tất cả thuật ngữ.</p></div>
   <div><div class="smp"><span class="mini">← Lui</span><span class="mini dk">Tới →</span></div><p>Sơ đồ: bấm Tới để đi từng bước.</p></div>
   <div><div class="smp"><span class="mini">Mở trong Claude của bạn ↗</span></div><p>Cuối mỗi bài: hỏi Claude về bài đó.</p></div>
   <div><div class="smp"><span class="donebox" style="min-height:0"><input type="checkbox" checked disabled aria-label="ví dụ ô đánh dấu"> Tôi đã học bài này</span></div><p>Đánh dấu bài đã học; chỉ lưu trên máy bạn.</p></div>
@@ -153,10 +162,10 @@ function howto(){
 }
 let cur=null,view='lesson';
 function toc(){
-  const ready=D.lessons.filter(l=>l.status==='ready'),n=ready.filter(l=>st.done[l.id]).length;
-  $('#progtxt').textContent=`Đã học ${n}/${ready.length} bài sẵn sàng · ${D.lessons.length-ready.length} bài sắp có`;
+  const ready=D.lessons.filter(l=>l.status==='ready'),n=ready.filter(l=>st.done[l.id]).length,slots=D.map.tiers.flatMap(t=>t.slots),soon=slots.filter(s=>!s.lessons.length).length;
+  $('#progtxt').textContent=`Đã học ${n}/${ready.length} bài sẵn sàng · ${soon}/${slots.length} ô trên bản đồ sắp có`;
   const me=(v,id)=>view===v&&(!id||id===cur)?' aria-current="page"':'';
-  $('#toc').innerHTML=`<h3>Bài học</h3><ol>${D.lessons.map(l=>l.status==='ready'?`<li><a href="#bai-${esc(l.id)}"${me('lesson',l.id)}><span>Bài ${esc(l.no)}: ${esc(l.title)}</span>${st.done[l.id]?'<span class="ok">✓ đã học</span>':''}</a></li>`:`<li><span class="soon"><span>Bài ${esc(l.no)}: ${esc(l.title)}</span><span>sắp có</span></span></li>`).join('')}</ol>
+  $('#toc').innerHTML=`<h3>Lộ trình</h3><ol><li><a href="#ban-do"${me('map')}><span>Bản đồ học: 5 tầng, ${slots.length} ô</span></a></li></ol><h3>Bài đã có</h3><ol>${ready.map(l=>`<li><a href="#bai-${esc(l.id)}"${me('lesson',l.id)}><span>Bài ${esc(l.no)}: ${esc(l.title)}</span>${st.done[l.id]?'<span class="ok">✓ đã học</span>':''}</a></li>`).join('')}</ol>
   <h3>Khác</h3><ol><li><a href="#cach-dung">Cách dùng trang</a></li><li><a href="#thuat-ngu"${me('gl')}>Tất cả thuật ngữ (có ô tìm)</a></li><li><a href="#nhat-ky"${me('log')}>Nhật ký cập nhật</a></li></ol>`;
 }
 function setToc(open){$('#toc').hidden=!open;$('#tocbtn').setAttribute('aria-expanded',String(open));$('#tocbtn').textContent=open?'✕ Đóng mục lục':'☰ Mục lục'}
@@ -169,6 +178,13 @@ function route(first){
   }else if(h==='nhat-ky'){view='log';where='Nhật ký cập nhật';
     const li=c=>`<li><time>${esc(c.d)}</time>${esc(c.n)}</li>`,[a,...rest]=D.changelog;
     $('#view').innerHTML=`<h2>Nhật ký cập nhật</h2><ul class="log">${a?li(a):''}</ul>${rest.length?`<details class="more"><summary>Các bản trước (${rest.length})</summary><ul class="log">${rest.map(li).join('')}</ul></details>`:''}<footer>Trang cập nhật sau mỗi buổi học. Tiến độ và điểm quiz chỉ lưu trong trình duyệt của bạn.</footer>`;
+  }else if(h==='ban-do'||(h!=='cach-dung'&&!ready.some(l=>'bai-'+l.id===h))){view='map';where='Bản đồ học';
+    const byId=Object.fromEntries(D.lessons.map(l=>[l.id,l]));
+    const slot=s=>{const ls=s.lessons.map(i=>byId[i]).filter(l=>l&&l.status==='ready');
+      return `<li class="slot${ls.length?'':' soon'}"><span class="code">${esc(s.code)}</span>${esc(s.title)}${ls.length?ls.map(l=>`<a href="#bai-${esc(l.id)}"><span>${l.title===s.title?`Mở bài ${esc(l.no)}`:`Bài ${esc(l.no)}: ${esc(l.title)}`}</span>${st.done[l.id]?'<span class="ok">✓ đã học</span>':'<span class="ok">mở →</span>'}</a>`).join(''):'<span class="st">sắp có</span>'}</li>`};
+    $('#view').innerHTML=`<h2>Bản đồ học</h2><p class="note">Học từ dưới lên: tầng 1 là nền, tầng 2 dùng cho mọi AI, tầng 3 là nút bấm của từng AI (mau cũ), tầng 4 là việc thật, tầng 5 là tự cải tiến. Ô nét đứt là bài sắp có.</p>
+    ${D.map.tiers.map(t=>`<section class="tier"><h3>${esc(t.name)}</h3><p class="note">${esc(t.note)}</p><ul class="slots">${t.slots.map(slot).join('')}</ul></section>`).join('')}
+    <section class="tier"><h3>2 trục đi qua mọi tầng</h3>${D.map.axes.map(a=>`<div class="axis"><b>${esc(a.name)}</b><p>${esc(a.note)}</p><span class="note">sắp có</span></div>`).join('')}</section>`;
   }else{view='lesson';
     const L=ready.find(l=>'bai-'+l.id===h)||ready.find(l=>l.id===cur)||ready[0];cur=L.id;where=`Bài ${L.no}: ${L.title}`;
     if(h==='cach-dung'){st.howto='open';save()}
@@ -196,7 +212,7 @@ function setStep(id,i){
   box.querySelector('[data-step="-1"]').disabled=i===0;
   const nx=box.querySelector('[data-step="1"]');nx.textContent=i===n-1?'Xem lại từ đầu ↺':'Tới →';
 }
-const lessonRaw=L=>[L.title,L.lead,...(L.flow||[]).map((f,i)=>`Bước ${i+1} (${f.who}): ${f.text}`),...L.sections.map(s=>[s.h,s.s,...(s.p||[]),...(s.list||[])].filter(Boolean).join('\n'))].join('\n');
+const lessonRaw=L=>[L.title,L.goal||'',L.lead,...(L.flow||[]).map((f,i)=>`Bước ${i+1} (${f.who}): ${f.text}`),...L.sections.map(s=>[s.h,s.s,...(s.p||[]),...(s.list||[])].filter(Boolean).join('\n'))].join('\n');
 const lessonText=L=>lessonRaw(L).replace(/\[\[(.+?)\]\]/g,'$1');
 const DEFQ='Giải thích ngắn bài này cho người mới.';
 const askPrompt=(L,q,here)=>`Bạn là trợ giảng cho người mới dùng AI. Trả lời bằng tiếng Việt, ngắn (tối đa 5 câu), dễ hiểu; giữ thuật ngữ tiếng Anh (model, harness, tool…). Chỉ dựa trên nội dung bài học bên dưới; nếu câu hỏi nằm ngoài bài hoặc bạn không chắc, nói rõ là bài chưa nói tới điều đó.${here?' Chỉ viết chữ thường, không dùng markdown.':''}\n\n--- BÀI HỌC ---\n${lessonText(L)}\n--- HẾT BÀI ---\n\nCâu hỏi: ${q||DEFQ}`;

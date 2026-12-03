@@ -1,6 +1,6 @@
 {
- "version": "0.9.3",
- "updated": "2026-12-01",
+ "version": "0.10.0",
+ "updated": "2026-12-03",
  "figs": {
   "seq": "<svg viewBox='0 0 370 520' role='img' aria-label='Sequence diagram: Bạn, Harness, Model, tool nhắn qua lại theo 6 bước; bước 3 đến 5 có thể lặp (agent loop)'><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M45 58V512'/><rect class='f-box' x='3' y='10' width='84' height='46' rx='10'/><text x='45' y='34'>Bạn</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M140 58V512'/><rect class='f-soft' x='98' y='10' width='84' height='46' rx='10'/><text x='140' y='34'>Harness</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M235 58V512'/><rect class='f-pk' x='193' y='10' width='84' height='46' rx='10'/><text class='f-pkt' x='235' y='34'>Model</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M325 58V512'/><rect class='f-box' x='283' y='10' width='84' height='46' rx='10'/><text x='325' y='25' style='font-size:15px'>tool</text><text x='325' y='43' style='font-size:15px'>tìm web</text><rect x='6' y='186' width='358' height='214' rx='8' style='fill:none;stroke:var(--em);stroke-width:2;stroke-dasharray:7 5'/><text class='f-l' x='16' y='388' style='fill:var(--emk);font-size:15px'>↻ lặp khi cần = agent loop</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M58 104H134'/><circle cx='45' cy='104' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='45' y='105'>1</text><text x='92.5' y='89' style='font-size:15px;font-weight:400'>câu hỏi</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 156H229'/><circle cx='140' cy='156' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='157'>2</text><text x='187.5' y='141' style='font-size:15px;font-weight:400'>câu hỏi + tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M222 218H146'/><circle cx='235' cy='218' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='235' y='219'>3</text><text x='187.5' y='203' style='font-size:15px;font-weight:400'>xin chạy tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 268H319'/><circle cx='140' cy='268' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='269'>4</text><text x='232.5' y='253' style='font-size:15px;font-weight:400'>chạy tìm web</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M312 316H146'/><circle cx='325' cy='316' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='325' y='317'>4</text><text x='232.5' y='301' style='font-size:15px;font-weight:400'>kết quả</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 364H229'/><circle cx='140' cy='364' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='365'>5</text><text x='187.5' y='349' style='font-size:15px;font-weight:400'>kết quả tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M222 438H146'/><circle cx='235' cy='438' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='235' y='439'>5</text><text x='187.5' y='423' style='font-size:15px;font-weight:400'>câu trả lời</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M127 488H51'/><circle cx='140' cy='488' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='489'>6</text><text x='92.5' y='473' style='font-size:15px;font-weight:400'>câu trả lời</text></svg>",
   "loop": "<svg class='v' viewBox='0 0 320 330' role='img' aria-label='Sơ đồ dọc: Bạn, Harness, Model và tool tìm web, sáng theo từng bước'><rect class='f-box n' data-k='you' x='50' y='10' width='120' height='56' rx='12'/><text x='110' y='38'>Bạn</text><rect class='f-soft n' data-k='h' x='20' y='110' width='180' height='110' rx='14'/><text x='110' y='165'>Harness</text><rect class='f-pk n' data-k='m' x='50' y='264' width='120' height='56' rx='12'/><text class='f-pkt' x='110' y='292'>Model</text><rect class='f-box n' data-k='t' x='226' y='138' width='86' height='56' rx='10'/><text class='f-s' x='269' y='156'>tool</text><text class='f-s' x='269' y='176'>tìm web</text><path class='f-ar n' data-k='a1' d='M90 66V102'/><path class='f-ar n' data-k='a6' d='M130 110V74'/><path class='f-ar n' data-k='a2' d='M90 220V256'/><path class='f-ar n' data-k='a3' d='M130 264V228'/><path class='f-ar n' data-k='a4' d='M200 152H218'/><path class='f-ar n' data-k='a5' d='M226 182H208'/></svg><svg class='h' viewBox='0 0 640 270' role='img' aria-label='Sơ đồ: Bạn, Harness, Model và tool tìm web, sáng theo từng bước'><rect class='f-box n' data-k='you' x='16' y='80' width='120' height='80' rx='12'/><text x='76' y='120'>Bạn</text><rect class='f-soft n' data-k='h' x='216' y='30' width='208' height='150' rx='14'/><text x='320' y='105'>Harness</text><rect class='f-pk n' data-k='m' x='504' y='80' width='120' height='80' rx='12'/><text class='f-pkt' x='564' y='120'>Model</text><rect class='f-box n' data-k='t' x='250' y='212' width='140' height='46' rx='10'/><text class='f-s' x='320' y='235'>tool tìm web</text><path class='f-ar n' data-k='a1' d='M136 100H208'/><path class='f-ar n' data-k='a6' d='M216 140H144'/><path class='f-ar n' data-k='a2' d='M424 100H496'/><path class='f-ar n' data-k='a3' d='M504 140H432'/><path class='f-ar n' data-k='a4' d='M300 180V204'/><path class='f-ar n' data-k='a5' d='M340 212V188'/></svg>",
@@ -44,7 +44,14 @@
   "ask6": "<svg viewBox='0 0 320 150' role='img' aria-label='Lần gửi đầu tới mỗi app: Claude luôn hỏi bạn, kể cả khi bật Auto hay Always allow. Các lần sau: tuỳ quyền của tool'><rect class='f-box' x='8' y='8' width='130' height='60' rx='10'/><text class='f-s' x='73' y='32'>lần đầu</text><text class='f-s' x='73' y='50'>tới mỗi app</text><path class='f-ar' d='M138 38H176'/><rect class='f-em' x='182' y='8' width='130' height='60' rx='10'/><text class='f-dk f-s' x='247' y='32'>luôn hỏi</text><text class='f-dk f-s' x='247' y='50'>bạn</text><rect class='f-box' x='8' y='82' width='130' height='60' rx='10'/><text class='f-s' x='73' y='106'>các lần</text><text class='f-s' x='73' y='124'>sau</text><path class='f-ar' d='M138 112H176'/><rect class='f-box' x='182' y='82' width='130' height='60' rx='10'/><text class='f-s' x='247' y='106'>tuỳ quyền</text><text class='f-s' x='247' y='124'>của tool</text></svg>",
   "app6": "<svg viewBox='0 0 340 92' role='img' aria-label='App trong danh bạ connector, nhà phát triển đã thêm hỗ trợ file: gửi, lưu được. Connector hay MCP bạn tự thêm: không dùng được tính năng này'><g><rect class='f-box' x='8' y='6' width='150' height='34' rx='8'/><text class='f-s' x='83' y='23'>app trong danh bạ</text><path class='f-ar' d='M158 23H172'/><rect class='f-em' x='178' y='6' width='154' height='34' rx='8'/><text class='f-dk f-s' x='255' y='23'>hỗ trợ file: được</text></g><g style='opacity:.55'><rect class='f-box' x='8' y='50' width='150' height='34' rx='8'/><text class='f-s' x='83' y='67'>connector tự thêm</text><path class='f-ar' d='M158 67H172'/><rect class='f-box' x='178' y='50' width='154' height='34' rx='8'/><text class='f-s' x='255' y='67'>✕ không dùng được</text></g></svg>",
   "keep6": "<svg viewBox='0 0 340 150' role='img' aria-label='File đi từ chat qua máy chủ Anthropic (giữ tạm bản sao mã hoá) sang app. Xoá chat thì file trong app vẫn còn'><rect class='f-box' x='8' y='8' width='80' height='56' rx='10'/><text class='f-s' x='48' y='36'>chat</text><path class='f-ar' d='M88 36H112'/><rect class='f-box' x='118' y='8' width='120' height='56' rx='10'/><text class='f-s' x='178' y='28'>máy chủ</text><text class='f-s' x='178' y='46'>Anthropic</text><path class='f-ar' d='M238 36H258'/><rect class='f-em' x='264' y='8' width='68' height='56' rx='10'/><text class='f-dk f-s' x='298' y='36'>app</text><text class='f-s' x='178' y='84'>giữ tạm 1 bản sao mã hoá</text><g style='opacity:.55'><rect class='f-box' x='8' y='100' width='80' height='40' rx='10'/><text class='f-s' x='48' y='120'>✕ xoá chat</text></g><path class='f-ar' d='M88 120H258'/><rect class='f-em' x='264' y='100' width='68' height='40' rx='10'/><text class='f-dk f-s' x='298' y='120'>file còn</text></svg>",
-  "check6": "<svg viewBox='0 0 320 150' role='img' aria-label='3 bước: tự xem file trước, nói rõ tên file và thư mục, gửi xong mở app kiểm lại'><rect class='f-box' x='8' y='8' width='304' height='38' rx='10'/><text class='f-s f-l' x='22' y='27'>① tự xem file trước</text><rect class='f-box' x='8' y='56' width='304' height='38' rx='10'/><text class='f-s f-l' x='22' y='75'>② nói rõ tên file, thư mục đích</text><rect class='f-box' x='8' y='104' width='304' height='38' rx='10'/><text class='f-s f-l' x='22' y='123'>③ gửi xong, mở app kiểm lại</text></svg>"
+  "check6": "<svg viewBox='0 0 320 150' role='img' aria-label='3 bước: tự xem file trước, nói rõ tên file và thư mục, gửi xong mở app kiểm lại'><rect class='f-box' x='8' y='8' width='304' height='38' rx='10'/><text class='f-s f-l' x='22' y='27'>① tự xem file trước</text><rect class='f-box' x='8' y='56' width='304' height='38' rx='10'/><text class='f-s f-l' x='22' y='75'>② nói rõ tên file, thư mục đích</text><rect class='f-box' x='8' y='104' width='304' height='38' rx='10'/><text class='f-s f-l' x='22' y='123'>③ gửi xong, mở app kiểm lại</text></svg>",
+  "loop21": "<svg class='v' viewBox='0 0 320 330' role='img' aria-label='Sơ đồ dọc: Bạn, Harness, Model và tool sửa, tool kiểm, sáng theo từng bước'><rect class='f-box n' data-k='you' x='50' y='10' width='120' height='56' rx='12'/><text x='110' y='38'>Bạn</text><rect class='f-soft n' data-k='h' x='20' y='110' width='180' height='110' rx='14'/><text x='110' y='165'>Harness</text><rect class='f-pk n' data-k='m' x='50' y='264' width='120' height='56' rx='12'/><text class='f-pkt' x='110' y='292'>Model</text><rect class='f-box n' data-k='t' x='226' y='138' width='86' height='56' rx='10'/><text class='f-s' x='269' y='156'>tool sửa,</text><text class='f-s' x='269' y='176'>tool kiểm</text><path class='f-ar n' data-k='a1' d='M90 66V102'/><path class='f-ar n' data-k='a6' d='M130 110V74'/><path class='f-ar n' data-k='a2' d='M90 220V256'/><path class='f-ar n' data-k='a3' d='M130 264V228'/><path class='f-ar n' data-k='a4' d='M200 152H218'/><path class='f-ar n' data-k='a5' d='M226 182H208'/></svg><svg class='h' viewBox='0 0 640 270' role='img' aria-label='Sơ đồ: Bạn, Harness, Model và tool sửa, tool kiểm, sáng theo từng bước'><rect class='f-box n' data-k='you' x='16' y='80' width='120' height='80' rx='12'/><text x='76' y='120'>Bạn</text><rect class='f-soft n' data-k='h' x='216' y='30' width='208' height='150' rx='14'/><text x='320' y='105'>Harness</text><rect class='f-pk n' data-k='m' x='504' y='80' width='120' height='80' rx='12'/><text class='f-pkt' x='564' y='120'>Model</text><rect class='f-box n' data-k='t' x='250' y='212' width='140' height='46' rx='10'/><text class='f-s' x='320' y='235'>tool sửa, tool kiểm</text><path class='f-ar n' data-k='a1' d='M136 100H208'/><path class='f-ar n' data-k='a6' d='M216 140H144'/><path class='f-ar n' data-k='a2' d='M424 100H496'/><path class='f-ar n' data-k='a3' d='M504 140H432'/><path class='f-ar n' data-k='a4' d='M300 180V204'/><path class='f-ar n' data-k='a5' d='M340 212V188'/></svg>",
+  "seq21": "<svg viewBox='0 0 370 520' role='img' aria-label='Sequence diagram: Bạn, Harness, Model, tool theo 6 bước: giao việc kèm tiêu chí, gửi kèm tool, xin sửa và kiểm, chạy tool, đọc kết quả kiểm, báo cáo kèm bằng chứng; bước 3 đến 5 lặp tới khi đạt (agent loop)'><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M45 58V512'/><rect class='f-box' x='3' y='10' width='84' height='46' rx='10'/><text x='45' y='34'>Bạn</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M140 58V512'/><rect class='f-soft' x='98' y='10' width='84' height='46' rx='10'/><text x='140' y='34'>Harness</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M235 58V512'/><rect class='f-pk' x='193' y='10' width='84' height='46' rx='10'/><text class='f-pkt' x='235' y='34'>Model</text><path class='f-dash' style='stroke:var(--mute);stroke-width:1.5' d='M325 58V512'/><rect class='f-box' x='283' y='10' width='84' height='46' rx='10'/><text x='325' y='34' style='font-size:15px'>tool</text><rect x='6' y='186' width='358' height='214' rx='8' style='fill:none;stroke:var(--em);stroke-width:2;stroke-dasharray:7 5'/><text class='f-l' x='16' y='388' style='fill:var(--emk);font-size:15px'>↻ chưa đạt thì lặp = agent loop</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M58 104H134'/><circle cx='45' cy='104' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='45' y='105'>1</text><text x='92.5' y='89' style='font-size:15px;font-weight:400'>việc + tiêu chí</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 156H229'/><circle cx='140' cy='156' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='157'>2</text><text x='187.5' y='141' style='font-size:15px;font-weight:400'>việc + tool</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M222 218H146'/><circle cx='235' cy='218' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='235' y='219'>3</text><text x='187.5' y='203' style='font-size:15px;font-weight:400'>xin chạy</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 268H319'/><circle cx='140' cy='268' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='269'>4</text><text x='232.5' y='253' style='font-size:15px;font-weight:400'>sửa, rồi kiểm</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M312 316H146'/><circle cx='325' cy='316' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='325' y='317'>4</text><text x='232.5' y='301' style='font-size:15px;font-weight:400'>đạt / chưa đạt</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M153 364H229'/><circle cx='140' cy='364' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='365'>5</text><text x='187.5' y='349' style='font-size:15px;font-weight:400'>kết quả kiểm</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M222 438H146'/><circle cx='235' cy='438' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='235' y='439'>5</text><text x='187.5' y='423' style='font-size:15px;font-weight:400'>báo cáo</text><path class='f-ar' style='stroke:var(--emk);marker-end:url(#ahe)' d='M127 488H51'/><circle cx='140' cy='488' r='12' style='fill:var(--em);stroke:var(--line);stroke-width:1.5'/><text class='f-dk' style='font-size:15px' x='140' y='489'>6</text><text x='92.5' y='473' style='font-size:15px;font-weight:400'>bằng chứng</text></svg>",
+  "vague21": "<svg viewBox='0 0 320 210' role='img' aria-label='Giao mơ hồ: sửa lỗi đăng nhập, Claude tự đoán thế nào là xong, thêm 1 vòng sửa. Giao có tiêu chí: lỗi sau khi phiên hết hạn, chỉ chỗ cần xem, viết phép thử tái hiện lỗi rồi mới sửa, xong khi phép thử đạt'><rect class='f-box' style='opacity:.55' x='8' y='8' width='148' height='194' rx='12'/><text class='f-s' x='82' y='30'>giao mơ hồ</text><text class='f-s f-l' x='18' y='64'>“sửa lỗi</text><text class='f-s f-l' x='18' y='84'>đăng nhập”</text><text class='f-s f-l' x='18' y='122'>Claude tự đoán</text><text class='f-s f-l' x='18' y='142'>thế nào là xong</text><text class='f-s f-l' x='18' y='180'>→ thêm 1 vòng sửa</text><rect class='f-em' x='164' y='8' width='148' height='194' rx='12'/><text class='f-dk f-s' x='238' y='30'>giao có tiêu chí</text><text class='f-dk f-s f-l' x='174' y='64'>lỗi sau khi phiên</text><text class='f-dk f-s f-l' x='174' y='84'>hết hạn; chỉ chỗ</text><text class='f-dk f-s f-l' x='174' y='104'>cần xem; viết</text><text class='f-dk f-s f-l' x='174' y='124'>phép thử tái hiện</text><text class='f-dk f-s f-l' x='174' y='144'>lỗi rồi mới sửa</text><text class='f-dk f-s f-l' x='174' y='184'>→ xong khi đạt</text></svg>",
+  "check21": "<svg viewBox='0 0 320 220' role='img' aria-label='4 kiểu phép kiểm: kiểm thử tự động, chương trình so kết quả với mẫu, ảnh chụp đặt cạnh bản thiết kế, công cụ soát lỗi; tất cả trả về đạt hay chưa đạt mà Claude đọc được'><rect class='f-box' x='8' y='8' width='180' height='38' rx='10'/><text class='f-s f-l' x='18' y='27'>kiểm thử tự động</text><rect class='f-box' x='8' y='54' width='180' height='38' rx='10'/><text class='f-s f-l' x='18' y='73'>chương trình so mẫu</text><rect class='f-box' x='8' y='100' width='180' height='38' rx='10'/><text class='f-s f-l' x='18' y='119'>ảnh chụp cạnh thiết kế</text><rect class='f-box' x='8' y='146' width='180' height='38' rx='10'/><text class='f-s f-l' x='18' y='165'>công cụ soát lỗi</text><path style='fill:none;stroke:var(--line);stroke-width:2' d='M188 27H198V165H188'/><path class='f-ar' d='M198 96H212'/><rect class='f-em' x='218' y='46' width='94' height='100' rx='12'/><text class='f-dk' x='265' y='78'>đạt</text><text class='f-dk f-s' x='265' y='98'>hay</text><text class='f-dk' x='265' y='118'>chưa đạt</text><text class='f-s' x='160' y='204'>Claude đọc được kết quả</text></svg>",
+  "proof21": "<svg viewBox='0 0 320 200' role='img' aria-label='Chỉ có câu đã xong, mọi phép kiểm đạt thì nói lên rất ít. Có bằng chứng: lệnh đã chạy kèm kết quả, ảnh chụp trước và sau'><rect class='f-box' style='opacity:.55' x='8' y='8' width='148' height='120' rx='12'/><text class='f-s' x='82' y='30'>chỉ có lời</text><text class='f-s f-l' x='18' y='66'>“xong rồi, mọi</text><text class='f-s f-l' x='18' y='86'>phép kiểm đạt”</text><rect class='f-em' x='164' y='8' width='148' height='184' rx='12'/><text class='f-dk f-s' x='238' y='30'>có bằng chứng</text><text class='f-dk f-s f-l' x='174' y='62'>lệnh đã chạy</text><text class='f-dk f-s f-l' x='174' y='82'>+ kết quả in ra</text><text class='f-dk f-s f-l' x='174' y='116'>ảnh chụp</text><text class='f-dk f-s f-l' x='174' y='136'>trước và sau</text><text class='f-dk f-s f-l' x='174' y='172'>→ bạn đọc, duyệt</text><text class='f-s' x='82' y='160'>bạn phải tự</text><text class='f-s' x='82' y='180'>kiểm lại</text></svg>",
+  "why21": "<svg viewBox='0 0 320 200' role='img' aria-label='Chỉ dặn không dùng dấu ba chấm: tài liệu gọi là kém hiệu quả hơn. Dặn kèm lý do vì bài sẽ được máy đọc thành tiếng: hiệu quả hơn, Claude suy rộng ra từ lý do'><rect class='f-box' style='opacity:.55' x='8' y='8' width='148' height='184' rx='12'/><text class='f-s' x='82' y='30'>chỉ dặn</text><text class='f-s f-l' x='18' y='64'>“không dùng</text><text class='f-s f-l' x='18' y='84'>dấu ba chấm”</text><text class='f-s f-l' x='18' y='144'>tài liệu: kém</text><text class='f-s f-l' x='18' y='164'>hiệu quả hơn</text><rect class='f-em' x='164' y='8' width='148' height='184' rx='12'/><text class='f-dk f-s' x='238' y='30'>dặn kèm lý do</text><text class='f-dk f-s f-l' x='174' y='64'>“… vì bài sẽ được</text><text class='f-dk f-s f-l' x='174' y='84'>máy đọc thành</text><text class='f-dk f-s f-l' x='174' y='104'>tiếng”</text><text class='f-dk f-s f-l' x='174' y='134'>hiệu quả hơn:</text><text class='f-dk f-s f-l' x='174' y='154'>Claude suy rộng</text><text class='f-dk f-s f-l' x='174' y='174'>ra từ lý do</text></svg>",
+  "tpl21": "<svg viewBox='0 0 320 200' role='img' aria-label='Mẫu giao việc 4 dòng: mục tiêu, vì sao làm; xong khi, điều kiểm được; không làm, giới hạn; bằng chứng, muốn thấy gì'><rect class='f-box' x='8' y='8' width='304' height='40' rx='10'/><text class='f-l' x='22' y='28'>1. mục tiêu</text><text class='f-s f-l' x='150' y='28'>vì sao làm việc này</text><rect class='f-em' x='8' y='56' width='304' height='40' rx='10'/><text class='f-dk f-l' x='22' y='76'>2. xong khi</text><text class='f-dk f-s f-l' x='150' y='76'>điều kiểm được</text><rect class='f-box' x='8' y='104' width='304' height='40' rx='10'/><text class='f-l' x='22' y='124'>3. không làm</text><text class='f-s f-l' x='150' y='124'>giới hạn</text><rect class='f-box' x='8' y='152' width='304' height='40' rx='10'/><text class='f-l' x='22' y='172'>4. bằng chứng</text><text class='f-s f-l' x='150' y='172'>muốn thấy gì</text></svg>"
  },
  "labels": {
   "TL": {
@@ -63,7 +70,7 @@
  "lessons": [
   {
    "id": "harness",
-   "no": 1,
+   "no": "1.1",
    "status": "ready",
    "title": "Claude gồm 2 phần: model và harness",
    "lead": "Claude có 2 phần: [[model]] là bộ não, [[harness]] là phần app bọc quanh. Hiểu 2 phần này thì hiểu vì sao chỗ này Claude làm được, chỗ kia không.",
@@ -268,11 +275,217 @@
      "u": "https://support.claude.com/en/articles/16761823",
      "d": "2026-11-29"
     }
+   ],
+   "goal": "Học xong, bạn chỉ ra được trong 1 câu hỏi phần nào do [[model]] làm, phần nào do [[harness]] làm, và vì sao Claude có thể chạy nhiều vòng trước khi trả lời."
+  },
+  {
+   "id": "giao-viec",
+   "no": "2.1",
+   "status": "ready",
+   "title": "Giao việc: mục tiêu + tiêu chí xong",
+   "goal": "Học xong, bạn viết được 1 lời giao việc ([[prompt]]) có mục tiêu, tiêu chí xong kiểm được và bằng chứng muốn thấy, để Claude tự kiểm trước khi báo xong.",
+   "lead": "Claude dừng khi việc trông như đã xong. Muốn Claude dừng đúng chỗ, lời giao việc ([[prompt]]) cần nói ngay từ đầu: làm để làm gì, thế nào thì gọi là xong, và kiểm bằng cách nào.",
+   "flowTitle": "Giao việc có tiêu chí: Claude tự kiểm trước khi báo xong",
+   "flowFig": "loop21",
+   "flowSeq": "seq21",
+   "flow": [
+    {
+     "who": "Bạn",
+     "hl": [
+      "you",
+      "a1"
+     ],
+     "text": "① Giao việc kèm mục tiêu và tiêu chí xong. Ví dụ: \"sửa hình 3 cho dễ đọc trên điện thoại; xong khi chữ trong hình từ 12px trở lên ở màn rộng 390px và không phải cuộn ngang; gửi kèm ảnh chụp\"."
+    },
+    {
+     "who": "Harness",
+     "hl": [
+      "h",
+      "a2"
+     ],
+     "text": "② [[harness]] gửi lời giao việc cho [[model]], kèm [[context]] và danh sách [[tool]]."
+    },
+    {
+     "who": "Model",
+     "hl": [
+      "m",
+      "a3"
+     ],
+     "text": "③ Model xin chạy tool để sửa file, rồi xin chạy tool kiểm: đo cỡ chữ, chụp màn hình rộng 390px."
+    },
+    {
+     "who": "Harness",
+     "hl": [
+      "h",
+      "a4",
+      "t",
+      "a5"
+     ],
+     "text": "④ Harness chạy tool, đưa kết quả kiểm (đạt hay chưa đạt, ảnh chụp) vào context."
+    },
+    {
+     "who": "Model",
+     "hl": [
+      "a2",
+      "m",
+      "a3"
+     ],
+     "text": "⑤ Chưa đạt: model đọc kết quả, sửa tiếp rồi kiểm lại. Vòng ③→⑤ vẫn là [[agent loop]] như bài 1.1, nay có điểm dừng rõ: mọi tiêu chí đạt."
+    },
+    {
+     "who": "Bạn",
+     "hl": [
+      "a6",
+      "you"
+     ],
+     "text": "⑥ Đạt hết: bạn nhận báo cáo kèm bằng chứng (lệnh đã chạy và kết quả, ảnh chụp trước và sau) rồi duyệt."
+    }
+   ],
+   "sections": [
+    {
+     "h": "Nói trước \"xong\" trông thế nào",
+     "label": "TL",
+     "fig": "vague21",
+     "s": "Nói rõ việc nằm ở đâu, triệu chứng là gì và thế nào thì gọi là đã sửa xong ngay từ đầu thường giúp bạn đỡ 1 vòng sửa lại.",
+     "list": [
+      "Ví dụ của tài liệu: thay vì \"sửa lỗi đăng nhập\", hãy nói lỗi xảy ra sau khi phiên đăng nhập hết hạn, chỉ chỗ cần xem, nhờ viết 1 phép thử tái hiện lỗi rồi mới sửa.",
+      "Có sẵn thứ Claude cần (file, ảnh chụp lỗi, bản thiết kế) thì gửi kèm, đừng tả lại.",
+      "Đang tìm hiểu, chưa có gì cụ thể để sửa thì hỏi chung chung cũng được: đổi lại bạn sẽ phải chỉnh thêm trong lúc làm."
+     ]
+    },
+    {
+     "h": "Cho Claude 1 phép kiểm tự chạy được",
+     "label": "TL",
+     "fig": "check21",
+     "s": "Có thứ chạy ra kết quả đạt hay chưa đạt thì Claude tự sửa, kiểm lại tới khi đạt; không có thì bạn thành người kiểm, lỗi nằm đó tới lúc bạn tình cờ thấy.",
+     "list": [
+      "Phép kiểm gần như là gì cũng được, miễn Claude đọc được kết quả: kiểm thử tự động, chương trình dựng có báo lỗi hay không, công cụ soát lỗi, chương trình so kết quả với mẫu, ảnh chụp trình duyệt đặt cạnh bản thiết kế.",
+      "Cách đơn giản nhất: ghi ngay trong lời giao việc, ví dụ \"chạy lại phép kiểm, làm tiếp tới khi đạt\"; khi đó Claude tự quyết lúc nào đủ.",
+      "Câu kiểu \"nghĩ kỹ vào\" chỉ là chữ thường, không nâng được [[effort]]; câu kiểu \"làm tới cùng, đừng lười\" dễ làm Claude làm quá tay hơn là giúp; đưa 1 phép kiểm để vượt qua thì khác, vẫn đáng làm."
+     ]
+    },
+    {
+     "h": "Đòi bằng chứng, không chỉ câu \"đã xong\"",
+     "label": "TL",
+     "fig": "proof21",
+     "s": "Hỏi Claude lệnh đã chạy kèm kết quả, hoặc ảnh chụp, vì câu \"mọi phép kiểm đều đạt\" đứng một mình nói lên rất ít.",
+     "list": [
+      "Đọc kết quả nhanh hơn tự chạy lại phép kiểm.",
+      "Việc Claude làm lúc bạn không ngồi xem thì bằng chứng là thứ duy nhất bạn có."
+     ]
+    },
+    {
+     "h": "Nói vì sao, không chỉ nói làm gì",
+     "label": "TL",
+     "fig": "why21",
+     "s": "Kèm lý do cho yêu cầu giúp Claude hiểu mục tiêu của bạn và làm trúng hơn, vì Claude suy rộng ra được từ lời giải thích.",
+     "list": [
+      "Ví dụ của tài liệu: thay vì chỉ dặn \"không bao giờ dùng dấu ba chấm\", hãy nói câu trả lời sẽ được máy đọc thành tiếng, mà máy không biết đọc dấu ba chấm.",
+      "Coi Claude như 1 nhân viên mới rất giỏi nhưng chưa biết thói quen và cách làm của bạn: giải thích càng rõ, kết quả càng tốt.",
+      "Phép thử của tài liệu: đưa lời giao việc cho 1 đồng nghiệp chưa biết gì về việc đó; họ thấy khó hiểu thì Claude cũng vậy."
+     ]
+    },
+    {
+     "h": "Trang này: tiêu chí viết thành chương trình kiểm bắt thêm lỗi",
+     "label": "Thử",
+     "s": "Khi các góp ý cũ được viết thành tiêu chí và chương trình kiểm, lần chạy đầu bắt 14 lỗi trên các bài đã duyệt, trong đó có 2 dòng chữ quá nhỏ trên điện thoại.",
+     "test": {
+      "d": "2026-12-01, khoảng 01:30 (chat học 8)",
+      "where": "Chat trong app Claude, chạy trên máy chủ: chương trình kiểm mở trang bằng trình duyệt Chromium không giao diện, đo ở màn rộng 390px, nền sáng và nền tối",
+      "app": "Mac app Claude/6.28899.6",
+      "model": "Opus 5.5; [[effort]] High theo kế hoạch, chưa xác nhận",
+      "why": "Giả thuyết: các bài đã được chủ trang duyệt bằng mắt thì không còn lỗi đáng kể. Nguồn: tài liệu Claude Code nói không có phép kiểm thì bạn thành người kiểm, lỗi nằm đó tới lúc bạn tình cờ thấy",
+      "result": "Giả thuyết sai: chạy trên bản 0.4.3 báo 14 lỗi phải sửa, gồm 11 chỗ thuật ngữ thiếu bản dịch, bài 2 cũ thiếu hình \"Xem cả N bước\", 2 dòng chữ 11,1px (dưới mức 12px) trong hình bài 1 ở màn 390px. Từ đó mỗi góp ý thành 1 dòng tiêu chí, chương trình kiểm chạy lại mỗi lần sửa trang"
+     }
+    },
+    {
+     "h": "Mẫu giao việc 4 dòng",
+     "label": "Suy ra",
+     "fig": "tpl21",
+     "s": "Trang này gợi ý viết 4 dòng: mục tiêu (vì sao làm), xong khi (điều kiểm được), không làm (giới hạn), bằng chứng muốn thấy.",
+     "list": [
+      "Ví dụ. Mục tiêu: người đọc xem bài trên điện thoại không phải phóng to.",
+      "Xong khi: chữ trong hình từ 12px trở lên ở màn rộng 390px; không phải cuộn ngang; màn máy tính giữ nguyên.",
+      "Không làm: không đổi màu, không đổi nội dung bài.",
+      "Bằng chứng: ảnh chụp trước và sau ở màn 390px, kèm kết quả chương trình kiểm.",
+      "Chưa nghĩ ra dòng nào thì nhờ Claude đề xuất dòng đó trước khi làm, bạn chỉ sửa hoặc duyệt.",
+      "Các mục có nhãn \"Tài liệu nói\" ở trên lấy từ tài liệu Claude Code và tài liệu viết lời nhắc của Anthropic; áp cho chat trên claude.ai là suy ra."
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Bạn nhờ Claude \"làm trang giới thiệu đẹp hơn\". Claude sửa xong, báo đã xong, nhưng kết quả không đúng ý bạn. Lời giao việc thiếu gì nhất?",
+     "a": [
+      "Bật chế độ nghĩ kỹ nhất trước khi giao việc",
+      "Điều kiện cụ thể để biết thế nào là đã xong",
+      "Câu \"hãy làm thật cẩn thận\" đặt ở cuối lời nhắc",
+      "Đổi sang model mới hơn để hiểu ý tốt hơn"
+     ],
+     "ok": 1,
+     "why": "Claude không biết bạn muốn \"đẹp hơn\" kiểu gì; nói trước thế nào là xong thì Claude có điểm dừng đúng. Nghĩ kỹ hơn hay đổi model không cho Claude thêm thông tin nó thiếu. Câu \"làm cẩn thận\" chỉ là chữ thường, không thay được tiêu chí."
+    },
+    {
+     "q": "Bạn giao Claude sửa 1 lỗi rồi đi họp 1 tiếng. Cách nào giúp Claude tự biết đã sửa xong mà không cần bạn ngồi xem?",
+     "a": [
+      "Dặn Claude làm tới khi thấy ổn thì dừng lại",
+      "Dặn Claude đừng lười, cứ làm tiếp tới cùng",
+      "Đưa 1 phép kiểm chạy ra kết quả đạt hay chưa đạt",
+      "Dặn Claude hỏi lại bạn sau mỗi lần sửa xong"
+     ],
+     "ok": 2,
+     "why": "Có phép kiểm thì Claude tự sửa, kiểm lại tới khi đạt. \"Thấy ổn thì dừng\" chính là dừng khi trông như xong. \"Đừng lười\" là chữ thường, dễ làm quá tay. Hỏi lại sau mỗi lần sửa thì cần bạn có mặt, trái với việc bạn đi họp."
+    },
+    {
+     "q": "Claude báo: \"Đã sửa xong, mọi phép kiểm đều đạt.\" Bạn nên hỏi thêm điều gì trước khi duyệt?",
+     "a": [
+      "Lệnh đã chạy kèm kết quả, hoặc ảnh chụp",
+      "Claude có chắc chắn đúng 100% hay không",
+      "Claude đã mất bao lâu để làm việc này",
+      "Claude đã đọc tổng cộng bao nhiêu file"
+     ],
+     "ok": 0,
+     "why": "Bằng chứng (lệnh và kết quả, ảnh chụp) cho bạn tự thấy việc đã đạt hay chưa; đọc nhanh hơn tự kiểm lại. Câu \"chắc chắn 100%\" chỉ đổi lấy thêm 1 lời nói. Thời gian làm và số file đã đọc không cho biết kết quả đúng hay sai."
+    },
+    {
+     "q": "Bạn dặn \"không dùng dấu ba chấm\" cho bài sẽ được máy đọc thành tiếng. Claude bỏ dấu ba chấm nhưng lại dùng kiểu viết khác cũng khó đọc thành tiếng. Sửa lời dặn thế nào?",
+     "a": [
+      "Viết hoa cả câu dặn để nhấn mạnh hơn",
+      "Nhắc lại câu dặn đó 3 lần trong lời nhắc",
+      "Đổi sang model khác hiểu tiếng Việt hơn",
+      "Thêm lý do: bài sẽ được máy đọc thành tiếng"
+     ],
+     "ok": 3,
+     "why": "Biết lý do thì Claude hiểu mục tiêu và tự tránh cả kiểu viết khác khó đọc thành tiếng (tài liệu: Claude suy rộng ra được từ lời giải thích). Viết hoa hay nhắc 3 lần vẫn chỉ cấm đúng dấu ba chấm. Đổi model không giải quyết chỗ thiếu thông tin."
+    },
+    {
+     "q": "Bạn chỉ muốn Claude xem 1 file và gợi ý chỗ nên cải thiện, chưa có lỗi cụ thể nào để sửa. Giao việc thế nào là hợp?",
+     "a": [
+      "Viết đủ tiêu chí xong rồi mới được hỏi",
+      "Hỏi chung chung, chấp nhận chỉnh thêm sau",
+      "Chưa hỏi, đợi có lỗi cụ thể rồi mới hỏi",
+      "Nhờ Claude tự sửa luôn mọi chỗ nó thấy"
+     ],
+     "ok": 1,
+     "why": "Lúc đang tìm hiểu thì hỏi chung chung là hợp; đổi lại bạn chỉnh thêm trong lúc làm. Bắt buộc tiêu chí trước thì vô lý khi chưa biết mình muốn gì. Đợi có lỗi là bỏ lỡ việc tìm hiểu. Tự sửa mọi chỗ là giao việc không giới hạn, khác với \"gợi ý\"."
+    }
+   ],
+   "sources": [
+    {
+     "t": "Best practices for Claude Code: mục \"Write a specific prompt\" và \"Give Claude a check to run\"",
+     "u": "https://code.claude.com/docs/en/best-practices",
+     "d": "2026-12-03"
+    },
+    {
+     "t": "Prompting best practices, \"Be clear and direct\": thêm ngữ cảnh và lý do, nhân viên mới, phép thử đồng nghiệp",
+     "u": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct",
+     "d": "2026-12-03"
+    }
    ]
   },
   {
    "id": "chat-effort",
-   "no": 2,
+   "no": "2.5",
    "status": "ready",
    "title": "Chọn model, effort và giữ hạn mức",
    "lead": "Mỗi chat bạn chọn 2 thứ: [[model]] (bản Claude nào) và [[effort]] (nghĩ kỹ tới đâu). Hai thứ này quyết định chất lượng, tốc độ, và bạn tiêu [[usage limit]] nhanh hay chậm.",
@@ -545,11 +758,12 @@
      "d": "2026-12-01"
     }
    ],
-   "flowSeq": "seq2"
+   "flowSeq": "seq2",
+   "goal": "Học xong, bạn chọn được [[model]] và [[effort]] cho 1 việc, và biết điều gì làm tiêu [[usage limit]] nhanh."
   },
   {
    "id": "project-memory",
-   "no": 3,
+   "no": "3.1a",
    "status": "ready",
    "title": "Project, memory và Instructions",
    "lead": "Claude nhớ bạn qua 3 chỗ: [[Instructions for Claude]] (luật chung), [[project]] (hướng dẫn và file riêng của 1 việc) và [[memory]] (điều Claude tự ghi). Biết chỗ nào để gì thì đỡ phải nhắc lại.",
@@ -752,11 +966,12 @@
      "d": "2026-12-01"
     }
    ],
-   "flowSeqNote": "Số trong vòng tròn = số bước ở trên. Bài này không có vòng lặp."
+   "flowSeqNote": "Số trong vòng tròn = số bước ở trên. Bài này không có vòng lặp.",
+   "goal": "Học xong, bạn biết 1 chat trong [[project]] nhận những gì từ [[memory]] và [[project instructions]], và nên đặt thông tin ở đâu."
   },
   {
    "id": "artifact",
-   "no": 4,
+   "no": "3.1b",
    "status": "ready",
    "title": "Artifact: trang, tài liệu, chia sẻ",
    "lead": "Thứ Claude làm ra mà bạn muốn giữ, sửa hay gửi người khác (tài liệu, bảng, trang web nhỏ) là 1 [[artifact]]: có link riêng, chỉ bạn thấy tới khi bạn bấm Share (chia sẻ cần gói trả phí; gói Free chỉ đăng được artifact kiểu cũ làm trong chat).",
@@ -991,11 +1206,12 @@
      "u": "https://code.claude.com/docs/en/artifacts",
      "d": "2026-12-01"
     }
-   ]
+   ],
+   "goal": "Học xong, bạn biết Claude làm [[artifact]] lúc nào, chia sẻ cho đúng người và nhận góp ý ngay trên trang."
   },
   {
    "id": "browser",
-   "no": 5,
+   "no": "3.4a",
    "status": "ready",
    "title": "Claude dùng trình duyệt",
    "lead": "Khi việc cần thao tác trên trang web (bấm, gõ, điền biểu mẫu, đọc trang phải đăng nhập), Claude dùng 1 trong 2 trình duyệt; chỉ tìm và đọc trang công khai thì tool tìm web ở bài 1 thường đủ. 2 trình duyệt là [[built-in browser]] trong app Claude trên máy tính, hoặc [[Claude in Chrome]] trong Chrome của bạn.",
@@ -1201,11 +1417,12 @@
      "u": "https://support.claude.com/en/articles/12902405-claude-in-chrome-troubleshooting",
      "d": "2026-12-01"
     }
-   ]
+   ],
+   "goal": "Học xong, bạn chọn được [[built-in browser]] hay [[Claude in Chrome]] cho 1 việc trên web, và biết mỗi bên cần gì."
   },
   {
    "id": "files",
-   "no": 6,
+   "no": "3.4b",
    "status": "ready",
    "title": "Gửi và lưu file qua app kết nối",
    "lead": "Với 1 số [[connector]], Claude gửi được file trong chat (file bạn đính kèm hoặc file Claude làm ra) sang app đã kết nối, hoặc lưu file từ app vào chat để mở. Tính năng đang thử nghiệm và mở dần, nên có thể chưa tới tài khoản của bạn.",
@@ -1431,7 +1648,8 @@
      "u": "https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide",
      "d": "2026-12-01"
     }
-   ]
+   ],
+   "goal": "Học xong, bạn nhờ Claude gửi hoặc lưu file qua app đã kết nối ([[connector]]), và biết lúc nào Claude phải hỏi bạn trước."
   }
  ],
  "glossary": [
@@ -1584,9 +1802,18 @@
    "t": "scheduled task",
    "vi": "Tác vụ theo lịch (tạm dịch). Việc bạn lưu sẵn để Claude tự chạy theo lịch (vd. mỗi thứ Hai) hoặc khi bấm; mỗi lần chạy là 1 phiên riêng.",
    "ex": "Mỗi tối thứ Hai, 1 tác vụ theo lịch tự tìm tin mới về Claude và báo lại."
+  },
+  {
+   "t": "prompt",
+   "vi": "Lời nhắc. Nội dung bạn gửi để nhờ model làm việc; trong bài 2.1 là lời giao việc.",
+   "ex": "Sửa hình 3 cho dễ đọc trên điện thoại; xong khi chữ từ 12px trở lên ở màn 390px."
   }
  ],
  "changelog": [
+  {
+   "d": "2026-12-03",
+   "n": "0.10.0: trang mở ra bằng Bản đồ học 5 tầng + 2 trục (26 ô; ô chưa có bài ghi \"sắp có\"); 6 bài cũ mang mã theo bản đồ (1.1, 2.5, 3.1a, 3.1b, 3.4a, 3.4b); mọi bài có dòng Mục tiêu; bài mới 2.1 \"Giao việc: mục tiêu + tiêu chí xong\"."
+  },
   {
    "d": "2026-12-01",
    "n": "0.9.3 (sửa bài 6 theo kiểm tra độc lập lần 4): quiz 4 thay 1 lựa chọn trùng nghĩa."
@@ -1699,5 +1926,196 @@
    "d": "2026-11-30",
    "n": "Bản đầu: khung trang, bài 1 (model và harness), thuật ngữ, quiz."
   }
- ]
+ ],
+ "map": {
+  "tiers": [
+   {
+    "id": "t1",
+    "name": "Tầng 1 · Nền",
+    "note": "Hiểu AI chạy thế nào. Đúng cho mọi AI, ít cũ.",
+    "slots": [
+     {
+      "code": "1.1",
+      "title": "Model, harness, agent loop",
+      "lessons": [
+       "harness"
+      ]
+     },
+     {
+      "code": "1.2",
+      "title": "Token, ngữ cảnh, chi phí",
+      "lessons": []
+     },
+     {
+      "code": "1.3",
+      "title": "AI bịa, kiến thức có hạn",
+      "lessons": []
+     },
+     {
+      "code": "1.4",
+      "title": "Nhớ và quên giữa các chat",
+      "lessons": []
+     }
+    ]
+   },
+   {
+    "id": "t2",
+    "name": "Tầng 2 · Điều khiển AI",
+    "note": "Cách giao việc và kiểm việc. Dùng cho mọi AI.",
+    "slots": [
+     {
+      "code": "2.1",
+      "title": "Giao việc: mục tiêu + tiêu chí xong",
+      "lessons": [
+       "giao-viec"
+      ]
+     },
+     {
+      "code": "2.2",
+      "title": "Chỉ dẫn khác phép kiểm",
+      "lessons": []
+     },
+     {
+      "code": "2.3",
+      "title": "Một nguồn sự thật, bàn giao giữa các chat",
+      "lessons": []
+     },
+     {
+      "code": "2.4",
+      "title": "Kiểm đầu ra không cần đọc code",
+      "lessons": []
+     },
+     {
+      "code": "2.5",
+      "title": "Chọn model, effort theo việc",
+      "lessons": [
+       "chat-effort"
+      ]
+     },
+     {
+      "code": "2.6",
+      "title": "Đặt đúng tầng: chung cho account, riêng cho project",
+      "lessons": []
+     }
+    ]
+   },
+   {
+    "id": "t3",
+    "name": "Tầng 3 · Công cụ từng AI",
+    "note": "Nút bấm, tính năng cụ thể. Mau cũ nên viết ngắn.",
+    "slots": [
+     {
+      "code": "3.1",
+      "title": "Claude: đặt gì ở đâu",
+      "lessons": [
+       "project-memory",
+       "artifact"
+      ]
+     },
+     {
+      "code": "3.2",
+      "title": "Quyền, chế độ Auto, hộp duyệt",
+      "lessons": []
+     },
+     {
+      "code": "3.3",
+      "title": "Subagent, chạy nền, scheduled task",
+      "lessons": []
+     },
+     {
+      "code": "3.4",
+      "title": "Trình duyệt, connector, điều khiển máy tính",
+      "lessons": [
+       "browser",
+       "files"
+      ]
+     },
+     {
+      "code": "3.5",
+      "title": "ChatGPT, Gemini (để trống, chờ dùng thật)",
+      "lessons": []
+     },
+     {
+      "code": "3.6",
+      "title": "Chọn tab Claude hay tab Code, chọn sai thì chuyển",
+      "lessons": []
+     }
+    ]
+   },
+   {
+    "id": "t4",
+    "name": "Tầng 4 · Thực chiến theo loại việc",
+    "note": "Gặp sự cố thì biết vì sao, chỉnh ở đâu, kiến thức ở bài nào.",
+    "slots": [
+     {
+      "code": "4.1",
+      "title": "Viết code theo Sprint",
+      "lessons": []
+     },
+     {
+      "code": "4.2",
+      "title": "Ôn thi",
+      "lessons": []
+     },
+     {
+      "code": "4.3",
+      "title": "Nghiên cứu có nguồn",
+      "lessons": []
+     },
+     {
+      "code": "4.4",
+      "title": "Tạo nội dung",
+      "lessons": []
+     },
+     {
+      "code": "4.5",
+      "title": "Việc định kỳ",
+      "lessons": []
+     },
+     {
+      "code": "4.6",
+      "title": "Việc công ty",
+      "lessons": []
+     }
+    ]
+   },
+   {
+    "id": "t5",
+    "name": "Tầng 5 · Tự cải tiến",
+    "note": "Đo trên việc thật rồi sửa cách làm.",
+    "slots": [
+     {
+      "code": "5.1",
+      "title": "AI tự rà và cải tiến, bạn chỉ duyệt",
+      "lessons": []
+     },
+     {
+      "code": "5.2",
+      "title": "Đo trên việc thật",
+      "lessons": []
+     },
+     {
+      "code": "5.3",
+      "title": "Họp rút kinh nghiệm, chỉnh cách làm theo giai đoạn",
+      "lessons": []
+     },
+     {
+      "code": "5.4",
+      "title": "Kiến thức hết hạn",
+      "lessons": []
+     }
+    ]
+   }
+  ],
+  "axes": [
+   {
+    "name": "Trục · An toàn và dữ liệu",
+    "note": "Quyền, lời nhắc độc hại giấu trong trang web hay file, dữ liệu công ty, repo công khai, bản quyền. Đi qua mọi tầng."
+   },
+   {
+    "name": "Trục · Chi phí và hạn mức",
+    "note": "Token, hạn mức Claude, hạn mức công cụ khác. Đi qua mọi tầng."
+   }
+  ]
+ }
 }

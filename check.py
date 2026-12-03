@@ -25,7 +25,7 @@ VN_PLAIN = re.compile(r'^(?:[bcdghklmnpqrstvx]|ch|gh|gi|kh|ng|ngh|nh|ph|qu|th|tr
 def strip(s): return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
 
 def body_text(L):
-    parts = [L.get('lead', ''), L.get('flowTitle', '')]
+    parts = [L.get('goal', ''), L.get('lead', ''), L.get('flowTitle', '')]
     parts += [f.get('text', '') + ' ' + f.get('who', '') for f in L.get('flow', [])]
     for k in [L.get('flowFig'), L.get('flowSeq')] + [s.get('fig') for s in L.get('sections', [])]:
         if k in FIGS: parts.append(re.sub(r'<[^>]+>', ' ', FIGS[k]))  # chữ trong hình
@@ -47,8 +47,23 @@ def eng_candidates(txt, marked):
     return sorted(out)
 
 ready = [L for L in d['lessons'] if L.get('status') == 'ready']
+# D11 bản đồ học: ô có mã không trùng; mỗi bài sẵn sàng nằm đúng 1 ô; ô chỉ trỏ tới bài có thật; thứ tự bài = thứ tự trên bản đồ
+M = d.get('map') or {}
+slots = [s for t in M.get('tiers', []) for s in t.get('slots', [])]
+if len(M.get('tiers', [])) != 5: F(f'bản đồ: cần 5 tầng, đang có {len(M.get("tiers", []))}')
+if len(M.get('axes', [])) != 2: F(f'bản đồ: cần 2 trục, đang có {len(M.get("axes", []))}')
+codes = [s.get('code') for s in slots]
+if len(set(codes)) != len(codes): F('bản đồ: mã ô bị trùng')
+ids = {L['id'] for L in d['lessons']}
+inslot = [i for s in slots for i in s.get('lessons', [])]
+for i in inslot:
+    if i not in ids: F(f'bản đồ: ô trỏ tới bài không có: {i}')
+for L in ready:
+    if inslot.count(L['id']) != 1: F(f'{L["id"]}: bài sẵn sàng phải nằm đúng 1 ô trên bản đồ (đang {inslot.count(L["id"])})')
+if [i for i in inslot if i in ids] != [L['id'] for L in d['lessons'] if L['id'] in inslot]: W('thứ tự bài trong lessons khác thứ tự trên bản đồ (nút Bài trước / Bài sau sẽ nhảy lung tung)')
 for L in ready:
     lid = L['id']; txt = body_text(L)
+    if not L.get('goal'): F(f'{lid}: thiếu dòng Mục tiêu (goal)')
     marked = {t.lower() for t in re.findall(r'\[\[(.+?)\]\]', txt)}
     # D1 thuật ngữ (hình thức): mọi [[x]] có trong glossary; nghĩa mở đầu bằng bản dịch. Bản dịch đúng repo hay không: Claude đối chiếu.
     for t in sorted(set(re.findall(r'\[\[(.+?)\]\]', txt))):
@@ -138,6 +153,24 @@ async def render(port):
                     first = await pg.evaluate("(document.querySelector('.lbody > .sec h3')||{}).innerText||''")
                     if not first.startswith('Thuật ngữ'): F(f'{tag}: khối đầu bài không phải "Thuật ngữ cần biết trước"')
                     await pg.close()
+        # Màn Bản đồ học (mặc định khi mở trang không có #): lỗi console, tràn ngang, đủ ô
+        for w in (1200, 390):
+            for sch in ('light', 'dark'):
+                pg = await b.new_page(viewport={'width': w, 'height': 900}, color_scheme=sch)
+                errs = []
+                pg.on('pageerror', lambda e: errs.append(str(e)))
+                pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and not ('Failed to load resource' in m.text and re.search(r'font|woff', m.text, re.I)) else None)
+                await pg.goto(f'http://127.0.0.1:{port}/index.html')
+                await pg.wait_for_timeout(700)
+                tag = f'bản đồ {w}px {sch}'
+                if errs: F(f'{tag}: lỗi console {errs[:2]}')
+                n = await pg.evaluate("document.querySelectorAll('#view .slot').length")
+                if n != len(slots): F(f'{tag}: hiện {n} ô, dữ liệu có {len(slots)} ô')
+                over = await pg.evaluate("[...document.querySelectorAll('#view *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1}).slice(0,3).map(e=>e.tagName+'.'+e.className)")
+                if over: F(f'{tag}: phần tử tràn ngang {over}')
+                spill = await pg.evaluate("[...document.querySelectorAll('#view .slot')].filter(c=>c.scrollWidth>c.clientWidth+1).map(c=>c.querySelector('.code').textContent)")
+                if spill: F(f'{tag}: chữ tràn ra ngoài ô {spill}')
+                await pg.close()
         await b.close()
 
 done = False
