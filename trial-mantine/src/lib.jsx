@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Anchor, Badge, Popover, Text, Stack, Group, Paper, SimpleGrid, Timeline, List, Box, Center } from '@mantine/core';
-import { useElementSize } from '@mantine/hooks';
+import { Anchor, Badge, Popover, HoverCard, Text, Stack, Group, Paper, SimpleGrid, Timeline, List, Box, Center } from '@mantine/core';
+import { useElementSize, useMediaQuery } from '@mantine/hooks';
 import { IconArrowRight, IconArrowLeft, IconArrowDown, IconArrowUp, IconArrowsLeftRight, IconArrowsUpDown, IconCircleCheck, IconCircleX, IconBook2, IconFlask, IconBulb } from '@tabler/icons-react';
 
 /* ---------- lưu tiến độ trên máy người đọc (cùng khoá với bản 0.11.2) ---------- */
@@ -25,19 +25,20 @@ export const lessonRaw = L => [L.title, L.goal || '', L.lead, ...(L.flow || []).
 export const termsOf = L => [...new Set((lessonRaw(L).match(/\[\[(.+?)\]\]/g) || []).map(x => x.slice(2, -2)))];
 
 /* ---------- thuật ngữ [[x]] → Popover ---------- */
+/* Máy có chuột: rê chuột vào là hiện (HoverCard); máy cảm ứng: chạm để hiện (Popover) */
+function Peek({ target, children, width = 300 }) {
+  const hover = useMediaQuery('(hover: hover) and (pointer: fine)', false, { getInitialValueInEffect: false });
+  const C = hover ? HoverCard : Popover;
+  return <C width={width} position="top" withArrow shadow="md" {...(hover ? { openDelay: 200, closeDelay: 100 } : {})}><C.Target>{target}</C.Target><C.Dropdown>{children}</C.Dropdown></C>;
+}
 function Term({ k, G }) {
   const g = G[k];
   if (!g) return k;
   return (
-    <Popover width={300} position="top" withArrow shadow="md">
-      <Popover.Target>
-        <Anchor component="button" type="button" fz="inherit" underline="always" style={{ textDecorationStyle: 'dotted' }}>{k}</Anchor>
-      </Popover.Target>
-      <Popover.Dropdown>
-        <Text fw={500}>{g.t}</Text><Text size="sm">{g.vi}</Text>
-        {g.ex && <Text size="sm" c="dimmed">Ví dụ: {g.ex}</Text>}
-      </Popover.Dropdown>
-    </Popover>
+    <Peek target={<Anchor component="button" type="button" fz="inherit">{k}</Anchor>}>
+      <Text fw={500}>{g.t}</Text><Text size="sm">{g.vi}</Text>
+      {g.ex && <Text size="sm" c="dimmed">Ví dụ: {g.ex}</Text>}
+    </Peek>
   );
 }
 export const T = ({ s, G }) => String(s ?? '').replace(/^[\u2460-\u2473]\s*/, '').split(/(\[\[.+?\]\])/).map((x, i) => {
@@ -49,15 +50,10 @@ const LB_ICON = { TL: IconBook2, 'Thử': IconFlask, 'Suy ra': IconBulb };
 export function Label({ k, D, sources }) {
   const l = D.labels[k] || { name: k, hint: '' }; const I = LB_ICON[k] || IconBook2;
   return (
-    <Popover width={300} withArrow shadow="md">
-      <Popover.Target>
-        <Badge component="button" type="button" variant="default" size="lg" tt="none" fw={500} leftSection={<I size={14} />} style={{ cursor: 'pointer' }}>{l.name}</Badge>
-      </Popover.Target>
-      <Popover.Dropdown>
-        <Text size="sm">{l.hint}</Text>
-        {k === 'TL' && sources && <Stack gap={4} mt="xs">{sources.map(s => <Anchor key={s.u} size="sm" href={s.u} target="_blank" rel="noopener">{s.t}</Anchor>)}</Stack>}
-      </Popover.Dropdown>
-    </Popover>
+    <Peek target={<Badge component="button" type="button" variant="default" leftSection={<I size={12} />}>{l.name}</Badge>}>
+      <Text size="sm">{l.hint}</Text>
+      {k === 'TL' && sources && <Stack gap={4} mt="xs">{sources.map(s => <Anchor key={s.u} size="sm" href={s.u} target="_blank" rel="noopener">{s.t}</Anchor>)}</Stack>}
+    </Peek>
   );
 }
 
@@ -87,7 +83,7 @@ export function ActorFlow({ hl }) {
     <Box ref={ref} aria-label="Sơ đồ: Bạn, Harness bọc Model, tool; mũi tên sáng theo từng bước">
       {v ? <Stack gap={6}>{you}<Arrow vertical fwd={h.has('a1')} back={h.has('a6')} />{harness}<Arrow vertical fwd={h.has('a4')} back={h.has('a5')} />{tool}</Stack>
         : <Group gap={6} wrap="nowrap" align="center" grow preventGrowOverflow={false}>
-            {you}<Box style={{ flex: 'none' }}><Arrow fwd={h.has('a1')} back={h.has('a6')} /></Box>{harness}<Box style={{ flex: 'none' }}><Arrow fwd={h.has('a4')} back={h.has('a5')} /></Box>{tool}</Group>}
+            {you}<Box flex="none"><Arrow fwd={h.has('a1')} back={h.has('a6')} /></Box>{harness}<Box flex="none"><Arrow fwd={h.has('a4')} back={h.has('a5')} /></Box>{tool}</Group>}
     </Box>
   );
 }
@@ -97,7 +93,7 @@ function Compare({ left, right }) {
       <Text size="sm" c="dimmed" mb={4}>{x.tag}</Text>
       <Text size="sm">{x.say}</Text>
       <Group gap={6} mt="sm" wrap="nowrap" align="flex-start">
-        {good ? <IconCircleCheck size={18} color="var(--mantine-color-green-filled)" style={{ flex: 'none' }} /> : <IconCircleX size={18} color="var(--mantine-color-red-filled)" style={{ flex: 'none' }} />}
+        <Box flex="none" lh={0}>{good ? <IconCircleCheck size={18} color="var(--mantine-color-green-filled)" /> : <IconCircleX size={18} color="var(--mantine-color-red-filled)" />}</Box>
         <Text size="sm">{x.out}</Text>
       </Group>
     </Paper>);

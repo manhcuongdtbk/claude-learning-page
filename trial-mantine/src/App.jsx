@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   MantineProvider, AppShell, Group, Title, Text, Badge, NavLink, ScrollArea, Stack, Alert, Center, Loader, Button,
-  ActionIcon, Tooltip, UnstyledButton, Drawer, Textarea, Paper, List, Accordion, DataList, Kbd, Divider, Box,
+  ActionIcon, Tooltip, UnstyledButton, Drawer, Textarea, Paper, List, Accordion, DataList, Kbd, Divider, Box, SegmentedControl, TableOfContents, Typography,
 } from '@mantine/core';
 import { Spotlight, spotlight } from '@mantine/spotlight';
 import { useMediaQuery } from '@mantine/hooks';
 import { IconHelpCircle, IconSearch, IconPlayerPlay, IconMap, IconMessage, IconSparkles } from '@tabler/icons-react';
 import { T, Label, usePersist, lessonRaw, termsOf } from './lib.jsx';
-import Lesson, { slidesOf } from './Lesson.jsx';
+import Lesson, { slidesOf, LessonPage } from './Lesson.jsx';
 import MapView, { TRIAL, tierStats } from './MapView.jsx';
 
 /* Theme Mantine mặc định: không createTheme, không CSS tự viết (CPB-103). */
@@ -53,7 +53,7 @@ function Ask({ L, sample }) {
         <Button variant="default" onClick={copy}>Chép câu hỏi</Button>
       </Group>
       {stt && <Text size="sm" c="dimmed" aria-live="polite">{stt}</Text>}
-      {out && <Paper withBorder p="md" radius="md" style={{ whiteSpace: 'pre-wrap' }}>{out}</Paper>}
+      {out && <Paper withBorder p="md" radius="md"><Typography>{out.split(/\n+/).filter(Boolean).map((x, i) => <p key={i}>{x}</p>)}</Typography></Paper>}
       <List size="sm" c="dimmed" spacing={4}>
         <List.Item>{sample ? '“Hỏi ngay ở đây” tính vào hạn mức Claude của người đang mở trang; lần đầu sẽ hỏi cho phép.' : 'Ô trả lời ngay trong trang chỉ chạy khi trang được phép dùng Claude (thường chỉ chủ trang).'}</List.Item>
         <List.Item>“Mở trong Claude của bạn” mở chat mới đã điền sẵn bài + câu hỏi, bạn xem rồi tự gửi.</List.Item>
@@ -79,11 +79,11 @@ function Diag() {
 function Help({ D, G }) {
   return (
     <Stack gap="md">
-      <div><Text fw={500} mb={6}>Nhãn nguồn (bấm vào nhãn để xem)</Text>
-        <Stack gap={6}>{Object.entries(D.labels).map(([k, l]) => <Group key={k} gap="xs" wrap="nowrap" align="flex-start"><Box style={{ flex: 'none' }}><Label k={k} D={D} /></Box><Text size="sm">{l.hint}</Text></Group>)}</Stack></div>
+      <div><Text fw={500} mb={6}>Nhãn nguồn</Text>
+        <Stack gap={6}>{Object.entries(D.labels).map(([k, l]) => <Group key={k} gap="xs" wrap="nowrap" align="flex-start"><Box flex="none"><Label k={k} D={D} /></Box><Text size="sm">{l.hint}</Text></Group>)}</Stack></div>
       <Divider />
       <List size="sm" spacing={6}>
-        <List.Item>Chữ gạch chấm, ví dụ <T s="[[model]]" G={G} />: bấm để xem nghĩa.</List.Item>
+        <List.Item>Chữ màu xanh, ví dụ <T s="[[model]]" G={G} />: rê chuột vào (máy tính) hoặc chạm (điện thoại, tablet) để xem nghĩa. Nhãn nguồn cũng vậy.</List.Item>
         <List.Item>Bài học chia thành thẻ, mỗi thẻ 1 ý: vuốt ngang trên điện thoại/tablet, bấm nút ‹ › trên đầu thẻ, hoặc phím ← → (khi không đang gõ chữ hay chọn đáp án).</List.Item>
         <List.Item>Tìm thuật ngữ: nút kính lúp, hoặc <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> (<Kbd>⌘</Kbd> + <Kbd>K</Kbd> trên Mac).</List.Item>
         <List.Item>Tiến độ, thẻ đang đọc và điểm quiz chỉ lưu trong trình duyệt của bạn.</List.Item>
@@ -97,7 +97,7 @@ function TabBtn({ icon: I, label, active, onClick, href, vertical, iconOnly }) {
   if (vertical) return <Tooltip label={label} position="right" withArrow events={{ hover: true, focus: true, touch: true }}><span><TabBtn icon={I} label={label} active={active} onClick={onClick} href={href} vertical={false} iconOnly /></span></Tooltip>;
   return (
     <UnstyledButton component={href ? 'a' : 'button'} href={href} onClick={onClick} aria-label={label} aria-current={active ? 'page' : undefined}
-      c={active ? 'blue' : 'dimmed'} style={{ flex: iconOnly ? 'none' : 1, minHeight: 48, minWidth: 48 }}>
+      c={active ? 'blue' : 'dimmed'} flex={iconOnly ? 'none' : 1} mih={48} miw={48}>
       <Stack gap={2} align="center" justify="center" h="100%"><I size={22} stroke={1.6} />{!iconOnly && <Text size="xs" c="inherit">{label}</Text>}</Stack>
     </UnstyledButton>);
 }
@@ -129,6 +129,8 @@ function Shell({ D }) {
     ? { header: { height: 56 }, navbar: { width: 280, breakpoint: 'lg' }, aside: { width: 260, breakpoint: 'lg', collapsed: { desktop: view !== 'lesson', mobile: true } } }
     : short ? { navbar: { width: 64, breakpoint: 0 } } : { header: { height: 48 }, footer: { height: 64 } };
   const lessonSlides = L ? slidesOf(L) : [];
+  const layout = desktop ? (st.layout === 'cards' ? 'cards' : 'page') : 'cards';
+  const tocRef = useRef(null); useEffect(() => { tocRef.current?.(); }, [L && L.id, layout]);
 
   return (
     <AppShell {...shell} padding={0}>
@@ -136,6 +138,7 @@ function Shell({ D }) {
         <Group h="100%" px="md" justify="space-between" wrap="nowrap">
           <Title order={1} size={desktop ? 'h4' : 'h5'} lineClamp={1}>{desktop || view === 'map' ? 'Hướng dẫn dùng Claude' : `Bài ${L.no}: ${L.title}`}</Title>
           <Group gap="xs" wrap="nowrap">
+            {desktop && view === 'lesson' && <SegmentedControl size="xs" value={layout} onChange={v => setSt(s => ({ ...s, layout: v }))} data={[{ label: 'Trang dài', value: 'page' }, { label: 'Thẻ', value: 'cards' }]} aria-label="Kiểu đọc" />}
             {desktop && <Button variant="default" w={240} justify="space-between" fw={400} c="dimmed" leftSection={<IconSearch size={16} />} rightSection={<Text size="xs" c="dimmed">{/Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘ + K' : 'Ctrl + K'}</Text>} onClick={() => openTerm('')}>Tìm thuật ngữ</Button>}
             {desktop && <Button variant="light" leftSection={<IconMessage size={16} />} onClick={() => setAsk(true)}>Hỏi Claude</Button>}
             <Tooltip label="Cách dùng trang"><ActionIcon variant="subtle" size="lg" aria-label="Cách dùng trang" onClick={() => setHelp(true)}><IconHelpCircle size={22} /></ActionIcon></Tooltip>
@@ -167,14 +170,17 @@ function Shell({ D }) {
       {desktop && view === 'lesson' && <AppShell.Aside p="xs">
         <AppShell.Section grow component={ScrollArea}>
           <Text size="xs" c="dimmed" px="sm" mb={4}>Trong bài</Text>
-          {lessonSlides.map((s, i) => <NavLink key={s.k} label={`${i + 1}. ${s.t}`} active={i === idx} onClick={() => setIdx(i)} />)}
+          {layout === 'cards' ? lessonSlides.map((s, i) => <NavLink key={s.k} label={`${i + 1}. ${s.t}`} active={i === idx} onClick={() => setIdx(i)} />)
+            : <TableOfContents variant="light" size="sm" radius="sm" reinitializeRef={tocRef} scrollSpyOptions={{ selector: '[data-toc]', getDepth: () => 1, getValue: e => e.textContent || '' }}
+                getControlProps={({ data }) => ({ onClick: () => data.getNode().scrollIntoView({ behavior: 'smooth', block: 'start' }), children: data.value })} />}
           <Text size="xs" c="dimmed" px="sm" mt="md" mb={4}>Thuật ngữ của bài</Text>
-          <Group gap={6} px="sm">{termsOf(L).filter(k => G[k]).map(k => <Badge key={k} component="button" type="button" size="lg" variant="default" tt="none" style={{ cursor: 'pointer' }} onClick={() => openTerm(k)}>{k}</Badge>)}</Group>
+          <Group gap={6} px="sm">{termsOf(L).filter(k => G[k]).map(k => <Button key={k} size="compact-sm" variant="default" fw={400} onClick={() => openTerm(k)}>{k}</Button>)}</Group>
         </AppShell.Section>
       </AppShell.Aside>}
 
       <AppShell.Main>
-        {view === 'lesson'
+        {view === 'lesson' && layout === 'page' ? <LessonPage L={L} D={D} G={G} st={st} setSt={setSt} wide={wide} />
+          : view === 'lesson'
           ? <Box h="calc(100dvh - var(--app-shell-header-offset, 0rem) - var(--app-shell-footer-offset, 0rem))">
               <Lesson L={L} D={D} G={G} st={st} setSt={setSt} idx={idx} setIdx={setIdx} twoCol={md || short} wide={wide} compact={short} /></Box>
           : <MapView D={D} st={st} wide={wide} />}
