@@ -182,7 +182,7 @@ function route(first){
     const byId=Object.fromEntries(D.lessons.map(l=>[l.id,l]));
     const slot=s=>{const ls=s.lessons.map(i=>byId[i]).filter(l=>l&&l.status==='ready');
       return `<li class="slot${ls.length?'':' soon'}"><span class="code">${esc(s.code)}</span>${esc(s.title)}${ls.length?ls.map(l=>`<a href="#bai-${esc(l.id)}"><span>${l.title===s.title?`Mở bài ${esc(l.no)}`:`Bài ${esc(l.no)}: ${esc(l.title)}`}</span>${st.done[l.id]?'<span class="ok">✓ đã học</span>':'<span class="ok">mở →</span>'}</a>`).join(''):'<span class="st">sắp có</span>'}</li>`};
-    $('#view').innerHTML=`<h2>Bản đồ học</h2><p class="note">Học từ dưới lên: tầng 1 là nền, tầng 2 dùng cho mọi AI, tầng 3 là nút bấm của từng AI (mau cũ), tầng 4 là việc thật, tầng 5 là tự cải tiến. Ô nét đứt là bài sắp có.</p>
+    $('#view').innerHTML=`<h2>Bản đồ học</h2><p class="note">Học từ trên xuống: tầng 1 là nền, tầng 2 dùng cho mọi AI, tầng 3 là nút bấm của từng AI (mau cũ), tầng 4 là việc thật, tầng 5 là tự cải tiến. Ô nét đứt là bài sắp có.</p>
     ${D.map.tiers.map(t=>`<section class="tier"><h3>${esc(t.name)}</h3><p class="note">${esc(t.note)}</p><ul class="slots">${t.slots.map(slot).join('')}</ul></section>`).join('')}
     <section class="tier"><h3>2 trục đi qua mọi tầng</h3>${D.map.axes.map(a=>`<div class="axis"><b>${esc(a.name)}</b><p>${esc(a.note)}</p><span class="note">sắp có</span></div>`).join('')}</section>`;
   }else{view='lesson';
