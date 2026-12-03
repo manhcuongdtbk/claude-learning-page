@@ -35,13 +35,19 @@ function Peek({ target, children, width = 300 }) {
 export const useTouch = () => useMediaQuery('(pointer: coarse)', false, { getInitialValueInEffect: false });
 /* Thuật ngữ là thẻ <a> (nằm cùng dòng chữ, con trỏ bàn tay, không rớt dòng tách khỏi dấu ngoặc) nhưng không chuyển trang */
 const peekKey = e => { if (e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } };
+/* Bấm thuật ngữ (máy có chuột) = mở ô tìm thuật ngữ điền sẵn từ đó; Shell nghe sự kiện này. Gạch chân chấm để khác link thật. */
+export const openTermEvent = k => dispatchEvent(new CustomEvent('mo-thuat-ngu', { detail: k }));
+const DOTTED = { textDecorationStyle: 'dotted', textUnderlineOffset: 3 };
 function Term({ k, G }) {
-  const g = G[k];
+  const g = G[k]; const hover = useMediaQuery('(hover: hover) and (pointer: fine)', false, { getInitialValueInEffect: false });
   if (!g) return k;
   return (
-    <Peek target={<Anchor href={'#tu-' + encodeURIComponent(k)} role="button" onClick={e => e.preventDefault()} onKeyDown={peekKey} fz="inherit">{k}</Anchor>}>
+    <Peek target={<Anchor href={'#tu-' + encodeURIComponent(k)} role="button" underline="always" style={DOTTED} fz="inherit"
+      onClick={e => { e.preventDefault(); if (hover) openTermEvent(k); }} onKeyDown={peekKey}>{k}</Anchor>}>
       <Text fw={500}>{g.t}</Text><Text size="sm">{g.vi}</Text>
       {g.ex && <Text size="sm" c="dimmed">Ví dụ: {g.ex}</Text>}
+      {hover ? <Text size="xs" c="dimmed" mt={6}>Bấm để mở ô tìm thuật ngữ</Text>
+        : <Anchor component="button" type="button" size="sm" mt={6} onClick={() => openTermEvent(k)}>Mở ô tìm thuật ngữ</Anchor>}
     </Peek>
   );
 }

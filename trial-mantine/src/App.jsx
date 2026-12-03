@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  MantineProvider, createTheme, AppShell, Group, Title, Text, NavLink, ScrollArea, Stack, Alert, Button, Highlight, Skeleton, Container,
+  MantineProvider, createTheme, Drawer as MDrawer, Center, Box, AppShell, Group, Title, Text, NavLink, ScrollArea, Stack, Alert, Button, Highlight, Skeleton, Container,
   ActionIcon, Tooltip, UnstyledButton, Drawer, Textarea, Paper, List, Accordion, DataList, Kbd, Divider, SegmentedControl, TableOfContents, Typography,
 } from '@mantine/core';
 import { Spotlight, spotlight } from '@mantine/spotlight';
 import { useMediaQuery } from '@mantine/hooks';
-import { IconHelpCircle, IconSearch, IconPlayerPlay, IconMap, IconMessage, IconSparkles } from '@tabler/icons-react';
+import { IconHelpCircle, IconSearch, IconPlayerPlay, IconMap, IconMessage, IconSparkles, IconFileText, IconCards } from '@tabler/icons-react';
 import { T, Label, usePersist, lessonRaw, termsOf } from './lib.jsx';
 import Lesson, { slidesOf, LessonPage } from './Lesson.jsx';
 import MapView, { TRIAL, tierStats } from './MapView.jsx';
@@ -20,8 +20,15 @@ const theme = createTheme({
   headings: { fontWeight: '600', sizes: {
     h1: { fontSize: 'clamp(1.5rem, min(1.25rem + 2vw, 1rem + 4vh), 2.5rem)', lineHeight: '1.3' }, // điện thoại xoay ngang (thấp) không bị tiêu đề chiếm hết màn
     h2: { fontSize: 'clamp(1.25rem, min(1.2rem + 0.8vw, 1rem + 2vh), 1.625rem)', lineHeight: '1.35' } } },
-  components: { Title: Title.extend({ defaultProps: { c: 'bright' } }) },
+  components: {
+    Title: Title.extend({ defaultProps: { c: 'bright' } }),
+    // tiêu đề ngăn trượt (Cách dùng trang, Hỏi Claude) theo cùng quy tắc tiêu đề
+    Drawer: MDrawer.extend({ styles: { title: { fontWeight: 600, color: 'var(--mantine-color-bright)' } } }),
+  },
 });
+/* Chữ phụ (dimmed) mặc định của Mantine dưới chuẩn tương phản 4.5:1 (nền tối 4.04, trên khung xám 3.53; nền sáng 3.32).
+   Đổi đúng 1 biến dùng chung, màu giữa chữ thường và dimmed cũ để vẫn còn phân cấp (đề xuất của designer, 04/12). */
+const cssVars = () => ({ variables: {}, light: { '--mantine-color-dimmed': '#6b7178' }, dark: { '--mantine-color-dimmed': '#a3a3a3' } });
 const useMq = q => useMediaQuery(q, false, { getInitialValueInEffect: false });
 
 function useScheme() {
@@ -94,9 +101,9 @@ function Help({ D, G }) {
         <Stack gap="sm">{Object.entries(D.labels).map(([k, l]) => <Stack key={k} gap={4} align="flex-start"><Label k={k} D={D} /><Text size="sm">{l.hint}</Text></Stack>)}</Stack></div>
       <Divider />
       <List size="sm" spacing={6}>
-        <List.Item>Chữ màu xanh, ví dụ <T s="[[model]]" G={G} />: rê chuột vào (máy tính) hoặc chạm (điện thoại, tablet) để xem nghĩa. Nhãn nguồn cũng vậy.</List.Item>
-        <List.Item>Máy tính: chọn "Trang dài" (cả bài 1 trang, mục lục bên phải) hoặc "Thẻ" (mỗi lần 1 ý) ở thanh trên cùng.</List.Item>
-        <List.Item>Kiểu thẻ: vuốt ngang trên điện thoại/tablet, bấm nút ‹ › trên đầu thẻ, hoặc phím ← → (khi không đang gõ chữ hay chọn đáp án).</List.Item>
+        <List.Item>Chữ màu xanh, ví dụ <T s="[[model]]" G={G} />: (gạch chân chấm) rê chuột vào (máy tính) hoặc chạm (điện thoại, tablet) để xem nghĩa; bấm (máy tính) để mở ô tìm thuật ngữ. Nhãn nguồn cũng rê/chạm để xem.</List.Item>
+        <List.Item>Máy tính: chọn "Trang dài" (cả bài 1 trang, mục lục bên phải) hoặc "Từng thẻ" (mỗi lần 1 ý) ở thanh trên cùng.</List.Item>
+        <List.Item>Kiểu thẻ: vuốt ngang trên điện thoại/tablet, bấm "Ý trước / Ý tiếp" ở cuối thẻ, hoặc phím ← → (khi không đang gõ chữ hay chọn đáp án).</List.Item>
         <List.Item>Tìm thuật ngữ: nút kính lúp, hoặc <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> (<Kbd>⌘</Kbd> + <Kbd>K</Kbd> trên Mac).</List.Item>
         <List.Item>Tiến độ, thẻ đang đọc và điểm quiz chỉ lưu trong trình duyệt của bạn.</List.Item>
       </List>
@@ -116,8 +123,10 @@ function TabBtn({ icon: I, label, short, active, onClick, href, vertical }) {
 /* Nhảy tới 1 tiêu đề, chừa chỗ cho header cố định để header không che tiêu đề */
 const scrollBelowHeader = el => { const hh = document.querySelector('.mantine-AppShell-header')?.offsetHeight || 0;
   window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - hh - 16, behavior: 'smooth' }); };
-const termFilter = (q, list) => { const x = q.trim().toLowerCase(); if (!x) return list;
-  const a = list.filter(i => i.label.toLowerCase().includes(x)), b = list.filter(i => !a.includes(i) && i.text.toLowerCase().includes(x)); return [...a, ...b]; };
+/* Tìm không phân biệt dấu: "bo nao" ra "bộ não" */
+const plain = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
+const termFilter = (q, list) => { const x = plain(q.trim()); if (!x) return list;
+  const a = list.filter(i => plain(i.label).includes(x)), b = list.filter(i => !a.includes(i) && plain(i.text).includes(x)); return [...a, ...b]; };
 
 function Shell({ D }) {
   const desktop = useMq('(min-width: 75em)'), shortQ = useMq('(max-height: 500px)'), wide = useMq('(min-width: 1800px)'), md = useMq('(min-width: 62em)');
@@ -133,9 +142,10 @@ function Shell({ D }) {
   const setIdx = i => setSt(s => ({ ...s, last: L.id, pos: { ...s.pos, [L.id]: Math.max(0, Math.min(i, slidesOf(L).length - 1)) } }));
   useEffect(() => { if (L) setSt(s => ({ ...s, last: L.id })); }, [L && L.id]);
   const [sq, setSq] = useState(''); const openTerm = k => { setSq(k); spotlight.open(); };
-  /* Ô tìm thuật ngữ: tô sáng chỗ khớp cả ở phần nghĩa (Highlight của Mantine), chữ nghĩa cỡ sm */
+  useEffect(() => { const f = e => openTerm(e.detail); addEventListener('mo-thuat-ngu', f); return () => removeEventListener('mo-thuat-ngu', f); }, []);
+  /* Ô tìm thuật ngữ: tô sáng chỗ khớp cả ở phần nghĩa (Highlight của Mantine); màu chữ nghĩa để Spotlight tự lo (trắng mờ khi dòng đang chọn tô xanh, như mantine.dev) */
   const actions = useMemo(() => D.glossary.map(g => { const text = g.vi + (g.ex ? ' Ví dụ: ' + g.ex : '');
-    return { id: g.t, label: g.t, text, description: <Highlight component="span" size="sm" c="dimmed" highlight={sq.trim()}>{text}</Highlight> }; }), [D, sq]);
+    return { id: g.t, label: g.t, text, description: <Highlight component="span" size="sm" lineClamp={2} highlight={sq.trim()}>{text}</Highlight> }; }), [D, sq]);
   const stats = tierStats(D, st);
 
   const tabs = [
@@ -155,9 +165,10 @@ function Shell({ D }) {
     <AppShell {...shell} padding={0}>
       {!short && <AppShell.Header>
         <Group h="100%" px="md" justify="space-between" wrap="nowrap">
-          <Text fw={600} size={desktop ? 'lg' : 'md'} c="bright" lineClamp={1}>{desktop || view === 'map' ? 'Hướng dẫn dùng Claude' : `Bài ${L.no}: ${L.title}`}</Text>
+          <Text fw={600} size={desktop ? 'lg' : 'md'} c="bright" lineClamp={1}>{desktop || view === 'map' ? 'Hướng dẫn dùng Claude' : `Bài ${L.no}`}</Text>
           <Group gap="xs" wrap="nowrap">
-            {desktop && view === 'lesson' && <SegmentedControl size="xs" value={layout} onChange={v => setSt(s => ({ ...s, layout: v }))} data={[{ label: 'Trang dài', value: 'page' }, { label: 'Thẻ', value: 'cards' }]} aria-label="Kiểu đọc" />}
+            {desktop && view === 'lesson' && <SegmentedControl size="sm" value={layout} onChange={v => setSt(s => ({ ...s, layout: v }))} aria-label="Kiểu đọc"
+              data={[{ value: 'page', label: <Center><IconFileText size={16} /><Box ml={6}>Trang dài</Box></Center> }, { value: 'cards', label: <Center><IconCards size={16} /><Box ml={6}>Từng thẻ</Box></Center> }]} />}
             {desktop && <Button variant="default" w={240} justify="space-between" fw={400} c="dimmed" leftSection={<IconSearch size={16} />} rightSection={<Text size="xs" c="dimmed">{/Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘ + K' : 'Ctrl + K'}</Text>} onClick={() => openTerm('')}>Tìm thuật ngữ</Button>}
             {desktop && <Button variant="light" leftSection={<IconMessage size={16} />} onClick={() => setAsk(true)}>Hỏi Claude</Button>}
             <Tooltip label="Cách dùng trang"><ActionIcon variant="subtle" size={desktop ? 'lg' : 'xl'} aria-label="Cách dùng trang" onClick={() => setHelp(true)}><IconHelpCircle size={22} /></ActionIcon></Tooltip>
@@ -189,7 +200,7 @@ function Shell({ D }) {
       {desktop && view === 'lesson' && <AppShell.Aside p="xs">
         <AppShell.Section grow component={ScrollArea}>
           <Text size="xs" c="dimmed" px="sm" mb={4}>Trong bài</Text>
-          {layout === 'cards' ? lessonSlides.map((s, i) => <NavLink key={s.k} label={`${i + 1}. ${s.t}`} active={i === idx} onClick={() => setIdx(i)} />)
+          {layout === 'cards' ? lessonSlides.map((s, i) => <NavLink key={s.k} label={s.t} active={i === idx} onClick={() => setIdx(i)} />)
             : <TableOfContents variant="light" size="sm" radius="sm" reinitializeRef={tocRef} scrollSpyOptions={{ selector: '[data-toc]', getDepth: () => 1, getValue: e => e.textContent || '', offset: 80 }}
                 getControlProps={({ data }) => ({ onClick: () => scrollBelowHeader(data.getNode()), children: data.value })} />}
           <Text size="xs" c="dimmed" px="sm" mt="md" mb={4}>Thuật ngữ của bài</Text>
@@ -211,10 +222,11 @@ function Shell({ D }) {
       <Drawer opened={help} onClose={() => setHelp(false)} title="Cách dùng trang" position={desktop ? 'right' : 'bottom'} size={desktop ? 'md' : '85%'}>
         <Help D={D} G={G} />
       </Drawer>
-      <Drawer opened={ask} onClose={() => setAsk(false)} title="Hỏi Claude" position={desktop ? 'right' : 'bottom'} size={desktop ? 'md' : 'auto'}>
+      <Drawer opened={ask} onClose={() => setAsk(false)} title="Hỏi Claude" position={desktop ? 'right' : 'bottom'} size={desktop ? 'md' : 'auto'}
+        styles={desktop ? undefined : { content: { flex: '0 0 auto', height: 'auto', maxHeight: '90dvh' } }}>
         <Ask L={cur} sample={sample} />
       </Drawer>
-      <Spotlight query={sq} onQueryChange={setSq} actions={actions} filter={termFilter} shortcut={['mod + K']} nothingFound="Không có thuật ngữ này" highlightQuery limit={50} scrollable maxHeight={420}
+      <Spotlight styles={{ actionDescription: { opacity: 1 } }} query={sq} onQueryChange={setSq} actions={actions} filter={termFilter} shortcut={['mod + K']} nothingFound="Không có thuật ngữ này" highlightQuery limit={50} scrollable maxHeight={420}
         searchProps={{ leftSection: <IconSearch size={18} />, placeholder: 'Tìm thuật ngữ: harness, bộ não…' }} />
     </AppShell>);
 }
@@ -223,7 +235,7 @@ export default function App() {
   const scheme = useScheme(); const [D, setD] = useState(null); const [err, setErr] = useState('');
   useEffect(() => { fetch('data.json').then(r => r.json()).then(setD).catch(e => setErr(e.message)); }, []);
   return (
-    <MantineProvider theme={theme} forceColorScheme={scheme}>
+    <MantineProvider theme={theme} cssVariablesResolver={cssVars} forceColorScheme={scheme}>
       {err ? <Alert color="red" m="md" title="Không tải được data.json">{err}</Alert> : D ? <Shell D={D} />
         : <Container size="md" py="xl" aria-busy="true" aria-label="Đang tải bài học"><Skeleton h={28} w="60%" mb="lg" /><Skeleton h={14} mb="sm" /><Skeleton h={14} mb="sm" /><Skeleton h={14} w="80%" mb="xl" /><Skeleton h={180} radius="md" /></Container>}
     </MantineProvider>);
