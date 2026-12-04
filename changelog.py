@@ -6,14 +6,15 @@
   python3 changelog.py release 0.12.0 [--fix-version <link Jira>]
                                         in tiêu đề + nội dung GitHub Release của bản đó
 
-Cú pháp CHANGELOG.md: mỗi bản 1 tiêu đề `## <tên bản> · <dd/mm/yyyy>` (bản không có tên: `## <dd/mm/yyyy>`),
-dưới là các dòng `- …`. Màn Nhật ký hiện `<tên bản>: <các dòng nối bằng dấu cách>`. Mới nhất ở đầu.
+Cú pháp CHANGELOG.md (kiểu CHANGELOG của Agile Prism): mỗi bản 1 tiêu đề `## v<bản> (dd/mm/yyyy) – <tiêu đề>`
+(tiêu đề có thể bỏ; mục cũ không có số bản: `## dd/mm/yyyy`), dưới là các dòng `- …`. Mới nhất ở đầu.
+Màn Nhật ký hiện `<bản>[ – <tiêu đề>]: <các dòng nối bằng " · ">`.
 """
 import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PAGE = 'https://claude.ai/artifact/34zkECYQ3Do5o19fxAZmUQ'  # trang học (chỉ người được mời mở được)
-HEAD = re.compile(r'^## (?:(?P<label>.+?) · )?(?P<dd>\d{2})/(?P<mm>\d{2})/(?P<yyyy>\d{4})$')
+HEAD = re.compile(r'^## (?:v?(?P<label>.+?) \((?P<dd>\d{2})/(?P<mm>\d{2})/(?P<yyyy>\d{4})\)(?: – (?P<title>.+))?|(?P<dd2>\d{2})/(?P<mm2>\d{2})/(?P<yyyy2>\d{4}))$')
 
 
 def parse(path=os.path.join(ROOT, 'CHANGELOG.md')):
@@ -24,8 +25,12 @@ def parse(path=os.path.join(ROOT, 'CHANGELOG.md')):
         if line.startswith('## '):
             m = HEAD.match(line)
             if not m:
-                sys.exit(f'CHANGELOG.md dòng {n}: tiêu đề sai cú pháp "## <tên bản> · dd/mm/yyyy": {line}')
-            cur = {'label': m['label'], 'd': f"{m['yyyy']}-{m['mm']}-{m['dd']}", 'items': []}
+                sys.exit(f'CHANGELOG.md dòng {n}: tiêu đề sai cú pháp "## v<bản> (dd/mm/yyyy) – <tiêu đề>": {line}')
+            if m['label']:
+                label = m['label'] + (' – ' + m['title'] if m['title'] else '')
+                cur = {'label': label, 'd': f"{m['yyyy']}-{m['mm']}-{m['dd']}", 'items': []}
+            else:
+                cur = {'label': None, 'd': f"{m['yyyy2']}-{m['mm2']}-{m['dd2']}", 'items': []}
             out.append(cur)
         elif line.startswith('- '):
             if cur is None:
@@ -38,7 +43,7 @@ def parse(path=os.path.join(ROOT, 'CHANGELOG.md')):
 
 
 def to_data(entries):
-    return [{'d': e['d'], 'n': (e['label'] + ': ' if e['label'] else '') + ' '.join(e['items'])} for e in entries]
+    return [{'d': e['d'], 'n': (e['label'] + ': ' if e['label'] else '') + ' · '.join(e['items'])} for e in entries]
 
 
 def check(site=os.path.join(ROOT, 'site')):
@@ -61,11 +66,13 @@ def build(site=os.path.join(ROOT, 'site')):
 
 
 def release(version, fix_url=None):
-    e = next((e for e in parse() if e['label'] and re.match(rf'(?:Bản )?{re.escape(version)}\b', e['label'])), None)
-    if not e:
+    pat = re.compile(rf'(?:Bản )?{re.escape(version)}(?![\d.])')
+    hit = next(((e, pat.match(e['label'])) for e in parse() if e['label'] and pat.match(e['label'])), None)
+    if not hit:
         sys.exit(f'không thấy bản {version} trong CHANGELOG.md')
+    e, mt = hit
     y, m, d = e['d'].split('-')
-    rest = e['label'][len(version):].strip()
+    rest = e['label'][mt.end():].strip()
     print(f'Tiêu đề: Hướng dẫn dùng Claude {version} ({d}/{m}){" " + rest if rest else ""}')
     print(f'Tag: v{version} (tạo mới, trỏ main)\n')
     print(f'Mở trang: {PAGE} (chỉ người được mời mở được)\n')
