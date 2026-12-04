@@ -73,7 +73,7 @@ def release(version, fix_url=None):
     e, mt = hit
     y, m, d = e['d'].split('-')
     rest = e['label'][mt.end():].strip()
-    print(f'Tiêu đề: Hướng dẫn dùng Claude {version} ({d}/{m}){" " + rest if rest else ""}')
+    print(f'Tiêu đề: v{version}{" " + rest if rest else ""}')  # = tên Fix version Jira + " – <tiêu đề>" (CPB-124)
     print(f'Tag: v{version} (tạo mới, trỏ main)\n')
     print(f'Mở trang: {PAGE} (chỉ người được mời mở được)\n')
     print('\n'.join('- ' + i for i in e['items']))

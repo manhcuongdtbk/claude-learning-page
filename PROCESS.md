@@ -79,11 +79,11 @@ Phần chỉ chủ trang làm: xác thực GitHub ("Confirm access"), đổi quy
 8. **Góp ý qua comment**: chỉ người được mời qua email (Commenter / Can edit) comment được [TL support.claude.com/en/articles/9547008]. Đã thấy 1 lần: thread gửi cho Claude mở 1 phiên Task tự sửa + đăng + trả lời [Thử] → muốn chat học sửa thì gửi kèm câu "chỉ ghi nhận, để chat học sửa". Trả lời người góp ý là gửi tin cho người khác → hỏi chủ trang trước; `reply_shared_comment` [Tool].
 
 ## Đóng bản (5 bước; người dùng chốt 04/12/2026, CPB-120)
-Mỗi bản trang = 1 mục `CHANGELOG.md` + 1 GitHub Release + 1 Fix version Jira "Trang học <bản>" (project CPB). Fix version để lập kế hoạch (gắn việc vào bản); Release là bản đã ra mắt.
+Mỗi bản trang = 1 mục `CHANGELOG.md` + 1 GitHub Release + 1 Fix version Jira `v<bản>` (project CPB). Tên chung (CPB-124): Fix version, tag và đầu tiêu đề GitHub Release đều là `v<bản>`, ví dụ Fix version `v0.12.0`, tag `v0.12.0`, Release `v0.12.0 – Giao diện Mantine`. Fix version để lập kế hoạch (gắn việc vào bản); Release là bản đã ra mắt.
 1. **Viết mục** (trong bước 2 ở trên): tăng `version`, `updated` trong data.json; đầu `CHANGELOG.md` thêm `## v<bản> (dd/mm/yyyy) – <tiêu đề ngắn cho người đọc>` + mỗi thay đổi 1 dòng `- …` viết cho người đọc (người đọc thấy gì khác, không ghi tên file, commit) → `python3 changelog.py build` → `python3 check.py site`.
 2. **Commit + push** = bước 4 ở trên (mã CPB cuối tiêu đề commit).
 3. **Đăng artifact** = bước 5 ở trên, `label` = số bản (ví dụ `0.12.0`).
 4. **GitHub Release**: `python3 changelog.py release <bản> --fix-version <link Fix version>` in sẵn tiêu đề, tag, nội dung → tạo ở trang web `https://github.com/manhcuongdtbk/claude-playbook-learning-page/releases/new` bằng built-in browser (tag mới `v<bản>` trỏ `main`), người dùng đồng ý ở ô chọn trước khi bấm Publish vì release công khai. API tạo tag và `git push` tag bị proxy của phiên chat chặn [Thử 01/12 và 04/12/2026]; trang web thì được [Thử 04/12/2026: release 0.11.2].
-5. **Jira**: Fix version "Trang học <bản>" → Release (tab Releases của CPB), mô tả ghi link GitHub Release; việc làm trong bản đã gắn Fix version.
+5. **Jira**: Fix version `v<bản>` → Release (tab Releases của CPB), mô tả ghi link GitHub Release; việc làm trong bản đã gắn Fix version.
 
 Câu mở đầu chat có đăng bản ghi sẵn dòng cho phép, ví dụ: "Cho phép `add_repo` push manhcuongdtbk/claude-playbook-learning-page, đăng artifact trang học, tạo GitHub Release v<bản> qua trang web."
