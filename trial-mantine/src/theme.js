@@ -20,4 +20,5 @@ export const theme = createTheme({
 });
 /* Chữ phụ (dimmed) mặc định của Mantine dưới chuẩn tương phản 4.5:1 (nền tối 4.04, trên khung xám 3.53; nền sáng 3.32).
    Đổi đúng 1 biến dùng chung, màu giữa chữ thường và dimmed cũ để vẫn còn phân cấp (đề xuất của designer, 04/12). */
-export const cssVars = () => ({ variables: {}, light: { '--mantine-color-dimmed': '#6b7178' }, dark: { '--mantine-color-dimmed': '#a3a3a3' } });
+/* Chữ lỗi (câu quiz chưa đúng sau khi chấm): đỏ mặc định chỉ đạt 3,28:1 ở nền sáng (axe, CPB-102 đợt 2) → đỏ đậm hơn ở nền sáng, nhạt hơn ở nền tối. */
+export const cssVars = () => ({ variables: {}, light: { '--mantine-color-dimmed': '#6b7178', '--mantine-color-error': 'var(--mantine-color-red-8)' }, dark: { '--mantine-color-dimmed': '#a3a3a3', '--mantine-color-error': 'var(--mantine-color-red-4)' } });

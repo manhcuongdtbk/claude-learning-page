@@ -22,7 +22,7 @@ let n = 0;
 export default function Mermaid({ code = SEQ21, label = 'Sequence diagram bài 2.1 vẽ bằng Mermaid' }) {
   const np = (code.match(/participant /g) || []).length || 4; // 5 người tham gia (bài 3.1b) thì thu hẹp cột cho vừa 358px
   const scheme = useComputedColorScheme('light'); const t = useMantineTheme(); const c = t.colors; const [svg, setSvg] = useState(''); const [err, setErr] = useState('');
-  const { ref, width } = useElementSize(); const wide = width >= 560; // khung rộng: giãn cột cho hình không co vào giữa
+  const { ref, width } = useElementSize(); const wide = width >= (np > 4 ? 680 : 790); // khung đủ rộng cho cột giãn (np × cột + khoảng cách) thì giãn; ngưỡng cũ 560px làm hình co, chữ còn 11,7px ở tablet 640px (check.py, CPB-102 đợt 2)
   useEffect(() => {
     if (!width) return undefined;
     let live = true;
