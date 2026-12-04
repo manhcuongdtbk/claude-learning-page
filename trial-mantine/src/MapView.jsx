@@ -84,18 +84,6 @@ export function Legend() {
     </Group>);
 }
 
-/* Chú giải vòng tiến độ của mỗi tầng */
-export function RingLegend() {
-  return (
-    <Group gap="md">
-      <Text size="xs" c="dimmed">Vòng của mỗi tầng:</Text>
-      {[['teal', 'đã học'], ['blue', 'chưa học']].map(([c, t]) => (
-        <Group key={c} gap={6} wrap="nowrap"><Paper w={14} h={14} radius="xl" bg={`var(--mantine-color-${c}-filled)`} aria-hidden /><Text size="xs" c="dimmed">{t}</Text></Group>))}
-      {/* "sắp có" = phần vòng chưa tô: cùng màu nền vòng của RingProgress (gray.2 nền sáng, dark.4 nền tối) */}
-      <Group gap={6} wrap="nowrap"><Paper w={14} h={14} radius="xl" bg="var(--mantine-color-gray-2)" darkHidden aria-hidden /><Paper w={14} h={14} radius="xl" bg="var(--mantine-color-dark-4)" lightHidden aria-hidden /><Text size="xs" c="dimmed">sắp có</Text></Group>
-    </Group>);
-}
-
 /* Mẫu B · Tầng + chi tiết: 5 thẻ tầng có vòng tiến độ, bấm 1 tầng để xem các ô của tầng đó */
 export function MapTiers({ D, st, cur }) {
   const stats = tierStats(D, st);
@@ -104,13 +92,12 @@ export function MapTiers({ D, st, cur }) {
   return (
     <Stack gap="md">
       <Group justify="space-between" align="flex-end"><Title order={1}>Bản đồ học</Title><Legend /></Group>
-      <RingLegend />
       <SimpleGrid cols={{ base: 2, xs: 3, md: 5 }} spacing="xs">
         {stats.map(({ t, ready, done, slots }, i) => (
           <UnstyledButton key={t.id} onClick={() => setSel(i)} aria-pressed={i === sel}>
             <Paper withBorder radius="md" p="sm" h="100%" bd={i === sel ? '2px solid var(--mantine-primary-color-filled)' : undefined}>
               <Group gap="sm" wrap="nowrap" align="center">
-                <RingProgress size={52} thickness={5} roundCaps sections={[{ value: (done / slots) * 100, color: 'teal' }, { value: ((ready - done) / slots) * 100, color: 'blue' }].filter(x => x.value > 0)} // tầng 0 bài: không vẽ chấm
+                <RingProgress size={52} thickness={5} roundCaps sections={done ? [{ value: (done / slots) * 100, color: 'teal' }] : []} // vòng = phần đã học của tầng (cùng màu "đã học" của ô) // tầng 0 bài: không vẽ chấm
                   label={<Text ta="center" size="xs" fw={600}>{i + 1}</Text>} />
                 <div><Text fw={600} size="sm" lh={1.3}>{t.name.replace(/^Tầng \d · /, '')}</Text>
                   <Text size="xs" c="dimmed">{ready ? `${done}/${ready} bài đã học` : 'sắp có'}</Text></div>

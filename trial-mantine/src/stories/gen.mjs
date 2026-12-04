@@ -1,7 +1,7 @@
 // Sinh 1 file story cho mỗi dòng của NAMES (Storybook cần tiêu đề và tên story là chữ cố định). Chạy: node src/stories/gen.mjs
 import { writeFileSync, readFileSync, readdirSync, unlinkSync } from 'node:fs';
 import { NAMES } from './names.mjs';
-const GROUP = { table: 'Giới thiệu', appshell: 'Khung trang', header: 'Khung trang', navbar: 'Khung trang', rail: 'Khung trang', aside: 'Khung trang', footer: 'Khung trang', navlink: 'Khung trang', toc: 'Khung trang', segmented: 'Khung trang',
+const GROUP = { table: 'Giới thiệu', terms: 'Giới thiệu', appshell: 'Khung trang', header: 'Khung trang', navbar: 'Khung trang', rail: 'Khung trang', aside: 'Khung trang', footer: 'Khung trang', navlink: 'Khung trang', toc: 'Khung trang', segmented: 'Khung trang',
   title: 'Bài học', typography: 'Bài học', goal: 'Bài học', datalist: 'Bài học', term: 'Bài học', label: 'Bài học', accordion: 'Bài học', progress: 'Bài học', carousel: 'Bài học', cardnav: 'Bài học',
   flow: 'Hình', actorflow: 'Hình', mermaid: 'Hình', compare: 'Hình', checks: 'Hình', template: 'Hình',
   quiz: 'Tự kiểm tra', alert: 'Tự kiểm tra', checkbox: 'Tự kiểm tra',

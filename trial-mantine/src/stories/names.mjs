@@ -2,6 +2,7 @@
    Storybook đọc bảng này: tiêu đề mỗi story = tên Việt + tên Mantine, mô tả = chỗ xuất hiện. Thêm thành phần mới: thêm 1 dòng ở đây + 1 story. */
 export const NAMES = {
   table: ['Table', 'bảng tên thành phần', 'trang đầu của Storybook', 'stories/renders.jsx'],
+  terms: ['Table', 'thuật ngữ Storybook', 'trang thứ 2 của Storybook', 'stories/names.mjs TERMS'],
   appshell: ['AppShell', 'khung trang', 'bọc cả trang: thanh trên, cột trái, cột phải, thanh đáy', 'App.jsx Shell'],
   header: ['AppShell.Header', 'thanh trên cùng', 'tên trang, nút đổi kiểu đọc, ô tìm, Hỏi Claude, nút ?', 'App.jsx'],
   navbar: ['AppShell.Navbar', 'cột trái điều hướng', 'máy tính ≥ 1200px: Học tiếp, Bản đồ học, 5 tầng', 'App.jsx'],
@@ -38,3 +39,20 @@ export const NAMES = {
   spotlight: ['Spotlight', 'ô tìm thuật ngữ', 'Ctrl/⌘ + K, nút kính lúp, bấm thuật ngữ', 'App.jsx'],
   termcard: ['Modal', 'thẻ nghĩa thuật ngữ', 'chọn 1 thuật ngữ trong ô tìm', 'App.jsx TermCard'],
 };
+
+/* Thuật ngữ của Storybook (tên các phần trên màn hình), để trao đổi cho đúng. Nguồn: storybook.js.org/docs/writing-stories/naming-components-and-hierarchy (đọc 04/12). */
+export const TERMS = [
+  ['sidebar', 'thanh bên', 'cột trái liệt kê mọi thứ, có ô tìm "Find components" ở trên'],
+  ['root', 'nhóm gốc', 'cấp cao nhất ở thanh bên, chữ nhỏ không có biểu tượng: "Giới thiệu", "Khung trang", "Bài học"…'],
+  ['component', 'thành phần', 'cấp giữa, biểu tượng ô vuông: "Thanh trên cùng · AppShell.Header"; gom các story của 1 thành phần'],
+  ['story', 'câu chuyện (tạm dịch), nên giữ tiếng Anh', 'cấp cuối, biểu tượng dấu trang: 1 trạng thái của thành phần; bấm vào thì hiện ở canvas'],
+  ['canvas', 'khung xem', 'vùng lớn bên phải, nơi story hiện ra'],
+  ['toolbar', 'thanh công cụ', 'hàng nút trên canvas: tải lại, viewport, sáng/tối, phóng to'],
+  ['viewport', 'cỡ màn', 'nút trên toolbar chọn cỡ màn (6 thiết bị của bạn); chỉ đổi kích thước, không giả lập cảm ứng'],
+  ['addon panel', 'ngăn tiện ích', 'vùng dưới canvas có các thẻ Controls, Actions, Interactions, Accessibility'],
+  ['Controls', 'điều chỉnh', 'thẻ để đổi thuộc tính của thành phần ngay trên Storybook (chưa làm, CPB-107)'],
+  ['Actions', 'sự kiện', 'thẻ ghi lại các sự kiện khi bấm, gõ (chưa làm, CPB-107)'],
+  ['Interactions', 'tương tác', 'thẻ chạy lại các bước bấm tự động của story (chưa làm, CPB-107)'],
+  ['Accessibility', 'khả năng tiếp cận', 'thẻ chạy axe-core, liệt kê vi phạm tiếp cận (đang chạy được)'],
+  ['addon', 'tiện ích thêm', 'gói cài thêm vào Storybook, ví dụ a11y (chạy axe-core), themes (sáng/tối)'],
+];

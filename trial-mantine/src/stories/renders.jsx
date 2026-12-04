@@ -9,7 +9,7 @@ import Lesson, { Flow, Quiz, Part, slidesOf, LessonPage } from '../Lesson.jsx';
 import MapView, { MapTiers, Cell, Legend } from '../MapView.jsx';
 import { Shell, Ask, Help, TermCard, TabBtn } from '../App.jsx';
 import Mermaid from '../Mermaid.jsx';
-import { NAMES } from './names.mjs';
+import { NAMES, TERMS } from './names.mjs';
 
 const G = Object.fromEntries(D.glossary.map(g => [g.t, g]));
 const L = D.lessons.find(l => l.id === 'giao-viec');
@@ -19,7 +19,12 @@ function useSt(init = ST) { const [st, set] = useState(init); return [st, f => s
 /* Toàn trang: đặt hash và kiểu đọc trước khi vẽ (Shell đọc location.hash, localStorage).
    hl = bộ chọn CSS của phần cần xem: viền đỏ đúng phần đó (chỉ trong Storybook, không có ở trang thật). */
 const Page = ({ hash, hl, layout = 'cards' }) => {
-  if (location.hash !== hash) history.replaceState(null, '', hash);
+  useState(() => { history.replaceState(null, '', hash); return true; }); // chỉ đặt hash 1 lần khi mở story
+  /* Trong khung artifact, bấm link "#..." trong iframe lồng của Storybook không đổi được hash (Đã thử 04/12):
+     tự đổi hash rồi báo hashchange cho Shell */
+  useEffect(() => { const f = e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); dispatchEvent(new HashChangeEvent('hashchange')); };
+    document.addEventListener('click', f, true); return () => document.removeEventListener('click', f, true); }, []);
   try { localStorage.setItem('hoc-claude-v1', JSON.stringify({ layout })); } catch (e) { /* bỏ qua */ }
   return <>{hl && <HLStyle sel={hl} />}<Shell D={D} /></>;
 };
@@ -31,6 +36,12 @@ const OpenSpot = () => { useEffect(() => { const t = setTimeout(() => spotlight.
 const Wrap = ({ children, w = 680 }) => <Box maw={w}>{children}</Box>;
 
 export const R = {
+  terms: [{ name: 'Tất cả', render: () => (
+    <Stack maw={1100}><Title order={1}>Thuật ngữ Storybook</Title>
+      <Text c="dimmed">Từ dùng để trao đổi về Storybook này. Bản dịch là tạm dịch (repo glossary-en-vi chưa có). Nguồn: storybook.js.org/docs/writing-stories/naming-components-and-hierarchy, đọc 04/12.</Text>
+      <Table striped withTableBorder><Table.Thead><Table.Tr><Table.Th>Thuật ngữ</Table.Th><Table.Th>Tạm dịch</Table.Th><Table.Th>Nghĩa, ở đâu trên màn hình</Table.Th></Table.Tr></Table.Thead>
+        <Table.Tbody>{TERMS.map(([t, vi, m]) => <Table.Tr key={t}><Table.Td fw={600}>{t}</Table.Td><Table.Td>{vi}</Table.Td><Table.Td>{m}</Table.Td></Table.Tr>)}</Table.Tbody></Table>
+    </Stack>) }],
   table: [{ name: 'Tất cả', render: () => (
     <Stack maw={1100}><Title order={1}>Bảng tên thành phần</Title>
       <Text c="dimmed">Tên tiếng Việt là tạm dịch (repo glossary-en-vi chưa có các từ giao diện này). Gọi theo tên tiếng Việt hoặc tên Mantine đều được.</Text>
@@ -38,21 +49,21 @@ export const R = {
         <Table.Tbody>{Object.entries(NAMES).filter(([k]) => k !== 'table').map(([k, [m, vi, where]]) => <Table.Tr key={k}><Table.Td>{vi}</Table.Td><Table.Td>{m}</Table.Td><Table.Td>{where}</Table.Td></Table.Tr>)}</Table.Tbody></Table>
     </Stack>) }],
   appshell: [{ name: 'Bản đồ học', render: () => <Page hash="#ban-do" /> }, { name: 'Bài 2.1, kiểu Từng thẻ', render: () => <Page hash="#bai-giao-viec" /> }],
-  header: [{ name: 'Viền đỏ là thanh trên cùng', render: () => <Page hash="#bai-giao-viec" hl=".mantine-AppShell-header" /> }],
-  navbar: [{ name: 'Viền đỏ là cột trái (máy tính)', render: () => <Page hash="#bai-giao-viec" hl=".mantine-AppShell-navbar" /> }],
-  rail: [{ name: 'Viền đỏ là thanh dọc (điện thoại xoay ngang)', render: () => <Page hash="#bai-giao-viec" hl=".mantine-AppShell-navbar" /> }],
-  aside: [{ name: 'Viền đỏ là cột phải (máy tính)', render: () => <Page hash="#bai-giao-viec" hl=".mantine-AppShell-aside" /> }],
-  footer: [{ name: 'Viền đỏ là thanh tab dưới đáy (điện thoại dọc)', render: () => <Page hash="#bai-giao-viec" hl=".mantine-AppShell-footer" /> }],
+  header: [{ name: 'Trong trang, đánh dấu viền đỏ', render: () => <Page hash="#bai-giao-viec" hl=".mantine-AppShell-header" /> }],
+  navbar: [{ name: 'Trong trang, đánh dấu viền đỏ', render: () => <Page hash="#bai-giao-viec" hl=".mantine-AppShell-navbar" /> }],
+  rail: [{ name: 'Trong trang, đánh dấu viền đỏ', render: () => <Page hash="#bai-giao-viec" hl=".mantine-AppShell-navbar" /> }],
+  aside: [{ name: 'Trong trang, đánh dấu viền đỏ', render: () => <Page hash="#bai-giao-viec" hl=".mantine-AppShell-aside" /> }],
+  footer: [{ name: 'Trong trang, đánh dấu viền đỏ', render: () => <Page hash="#bai-giao-viec" hl=".mantine-AppShell-footer" /> }],
   navlink: [{ name: 'Tầng và bài', render: () => <Box w={280}><NavLink component="button" label="Tầng 2 · Điều khiển AI" description="0/2 bài đã học" defaultOpened childrenOffset={12}><NavLink href="#" label="2.1 Giao việc: mục tiêu + tiêu chí xong" active /><NavLink href="#" label="2.5 Chọn model, effort" description="chưa chuyển" /></NavLink></Box> }],
-  toc: [{ name: 'Viền đỏ là mục lục (kiểu Trang dài, máy tính)', render: () => <Page hash="#bai-giao-viec" layout="page" hl=".mantine-TableOfContents-root" /> }],
+  toc: [{ name: 'Trong trang, đánh dấu viền đỏ', render: () => <Page hash="#bai-giao-viec" layout="page" hl=".mantine-TableOfContents-root" /> }],
   segmented: [{ name: 'Kiểu đọc', render: () => <SegmentedControl data={['Trang dài', 'Từng thẻ']} /> }],
-  title: [{ name: 'Viền đỏ là tiêu đề', render: () => <InPart sl={slidesOf(L)[0]} hl="main h1, main h2, #storybook-root h1, #storybook-root h2" /> }],
-  typography: [{ name: 'Viền đỏ là đoạn chữ bài', render: () => <InPart sl={slidesOf(L)[0]} hl=".mantine-Typography-root" /> }],
-  goal: [{ name: 'Viền đỏ là khung Mục tiêu', render: () => <InPart sl={slidesOf(L)[0]} hl=".mantine-Typography-root > .mantine-Paper-root" /> }],
-  datalist: [{ name: 'Viền đỏ là bảng Thuật ngữ mới', render: () => <InPart sl={slidesOf(L)[0]} hl=".mantine-DataList-root" /> }],
+  title: [{ name: 'Trong bài, đánh dấu viền đỏ', render: () => <InPart sl={slidesOf(L)[0]} hl="main h1, main h2, #storybook-root h1, #storybook-root h2" /> }],
+  typography: [{ name: 'Trong bài, đánh dấu viền đỏ', render: () => <InPart sl={slidesOf(L)[0]} hl=".mantine-Typography-root" /> }],
+  goal: [{ name: 'Trong bài, đánh dấu viền đỏ', render: () => <InPart sl={slidesOf(L)[0]} hl=".mantine-Typography-root > .mantine-Paper-root" /> }],
+  datalist: [{ name: 'Trong bài, đánh dấu viền đỏ', render: () => <InPart sl={slidesOf(L)[0]} hl=".mantine-DataList-root" /> }],
   term: [{ name: 'Trong câu', render: () => <Wrap><Typography><p><T s="Claude đọc lời giao việc ([[prompt]]) rồi [[harness]] gọi [[tool]] để kiểm." G={G} /></p></Typography></Wrap> }],
   label: [{ name: '3 nhãn', render: () => <Group>{Object.keys(D.labels).map(k => <Label key={k} k={k} D={D} sources={L.sources} />)}</Group> }],
-  accordion: [{ name: 'Viền đỏ là mục gập Chi tiết', render: () => <InPart sl={sec(0)} hl=".mantine-Accordion-root" /> }],
+  accordion: [{ name: 'Trong bài, đánh dấu viền đỏ', render: () => <InPart sl={sec(0)} hl=".mantine-Accordion-root" /> }],
   progress: [{ name: 'Đầu thẻ', render: () => <Group w={600} gap="sm" wrap="nowrap"><Progress value={22} size="sm" flex={1} aria-label="Thẻ 2 trên 9" /><Text size="sm" c="dimmed">2/9</Text></Group> }],
   carousel: [{ name: 'Kiểu Từng thẻ', render: () => { const [st, setSt] = useSt(); const [i, setI] = useState(0); return <Lesson L={L} D={D} G={G} st={st} setSt={setSt} idx={i} setIdx={setI} twoCol />; } }],
   cardnav: [{ name: 'Máy tính', render: () => <Group w={680} justify="space-between"><Button variant="default" leftSection={<IconChevronLeft size={16} />}>Ý trước</Button><Button rightSection={<IconArrowRight size={16} />}>Ý tiếp</Button></Group> },
@@ -66,7 +77,7 @@ export const R = {
   quiz: [{ name: 'Chưa làm', render: () => { const [st, setSt] = useSt(); return <Wrap><Quiz L={L} st={st} setSt={setSt} /></Wrap>; } }],
   alert: [{ name: 'Đúng / sai / chưa chọn', render: () => <Wrap><Stack><Alert variant="light" color="green" title="Đúng">Lý do đúng.</Alert><Alert variant="light" color="red" title="Chưa đúng. Đáp án: …">Lý do.</Alert><Alert variant="light" color="yellow" title="Còn 2 câu chưa chọn">Chọn đủ rồi bấm Chấm điểm.</Alert></Stack></Wrap> }],
   checkbox: [{ name: 'Đã học', render: () => <Paper withBorder p="md" radius="md" maw={680}><Checkbox size="md" label="Tôi đã học bài này" /></Paper> }],
-  continue: [{ name: 'Viền đỏ là thẻ Học tiếp', render: () => <><HLStyle sel=".mantine-Card-root" /><MapView D={D} st={ST} setSt={() => {}} /></> }],
+  continue: [{ name: 'Trong Bản đồ học, đánh dấu viền đỏ', render: () => <><HLStyle sel=".mantine-Card-root" /><MapView D={D} st={ST} setSt={() => {}} /></> }],
   maptiers: [{ name: 'Mẫu B', render: () => <MapTiers D={D} st={ST} cur="giao-viec" /> }],
   cell: [{ name: '4 trạng thái', render: () => <Stack><Legend /><Group>{[['done', '1.1'], ['here', '2.1'], ['ready', '2.5'], ['soon', '2.2']].map(([s, c]) => <Box w={130} key={s}><Cell c={{ key: c, code: c, title: 'Tên bài', state: s }} /></Box>)}</Group></Stack> }],
   drawerhelp: [{ name: 'Nội dung ngăn', render: () => <Wrap w={440}><Help D={D} G={G} /></Wrap> }],
