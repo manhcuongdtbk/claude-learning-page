@@ -24,7 +24,7 @@ export function slidesOf(L) {
 
 /* Hình luồng: tiêu đề, sơ đồ, 2 nút bước và chữ của bước nằm chung 1 khung (người dùng góp ý 04/12, designer A2) */
 export function Flow({ L, G, D }) {
-  const [i, setI] = useState(0); const [acc, setAcc] = useState(null); const n = L.flow.length; const f = L.flow[i]; const bs = useTouch() ? 'lg' : 'sm'; const ic = !(useTouch() && useNarrow()); // điện thoại dọc: bỏ icon trên 2 nút bước để chữ không bị cắt ở 360–384px
+  const [i, setI] = useState(0); const [acc, setAcc] = useState(null); const n = L.flow.length; const f = L.flow[i]; const touch = useTouch(); const narrow = useNarrow(); const bs = touch ? 'lg' : 'sm'; const ic = !(touch && narrow); // hook gọi không điều kiện; // điện thoại dọc: bỏ icon trên 2 nút bước để chữ không bị cắt ở 360–384px
   return (
     <Stack gap="sm">
       <Paper withBorder radius="md" p="md">
