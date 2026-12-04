@@ -120,7 +120,7 @@ export function Part({ sl, L, D, G, st, setSt, open }) {
         </Typography>
       </Box>);
   }
-  const s = sl.s; const Fig = s.fig && (FIGS[s.fig] || (D.figs && D.figs[s.fig] ? () => <LegacyFig svg={D.figs[s.fig]} /> : null));
+  const s = sl.s; const Fig = s.fig && FIGS[s.fig]; const legacy = !Fig && s.fig && D.figs && D.figs[s.fig];
   /* Mẫu giao việc: 4 ví dụ đi kèm từng dòng của hình (designer A4), Chi tiết chỉ còn phần còn lại */
   const own = (Fig && Fig.takes) ? Fig.takes(s.list || []) : []; const rest = (s.list || []).filter(x => !own.includes(x));
   const nDetail = (s.p || []).length + rest.length;
@@ -133,6 +133,7 @@ export function Part({ sl, L, D, G, st, setSt, open }) {
       <Stack gap="md">
         {s.s && <Text><T s={s.s} G={G} /></Text>}
         {Fig && <Fig items={own} G={G} />}
+        {legacy && <LegacyFig svg={legacy} />}
         {(nDetail > 0 || s.test) && (
           <Accordion variant="separated" multiple defaultValue={open ? ['more'] : []}>
             {nDetail > 0 && <Accordion.Item value="more"><Accordion.Control>Chi tiết ({nDetail} ý)<VisuallyHidden> về {s.h}</VisuallyHidden></Accordion.Control><Accordion.Panel>

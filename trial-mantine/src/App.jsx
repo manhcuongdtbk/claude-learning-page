@@ -147,7 +147,7 @@ export function Shell({ D }) {
   const G = useMemo(() => Object.fromEntries(D.glossary.map(g => [g.t, g])), [D]);
   useEffect(() => { (async () => { try { const f = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('sample') : null; setSample(() => f); } catch (e) { setSample(null); } })(); }, []);
   const ready = D.lessons.filter(l => l.status === 'ready');
-  if (!TRIAL.length) TRIAL.push(...ready.map(l => l.id));
+  TRIAL.splice(0, TRIAL.length, ...ready.map(l => l.id)); // luôn = các bài ready của data.json đang dùng
   const L = ready.find(l => 'bai-' + l.id === h && TRIAL.includes(l.id));
   const view = L ? 'lesson' : h === 'thuat-ngu' ? 'terms' : h === 'nhat-ky' ? 'log' : 'map';
   const cur = L || ready.find(l => l.id === st.last && TRIAL.includes(l.id)) || ready.find(l => l.id === TRIAL[0]);
