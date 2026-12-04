@@ -24,18 +24,19 @@ export function slidesOf(L) {
 
 /* Hình luồng: tiêu đề, sơ đồ, 2 nút bước và chữ của bước nằm chung 1 khung (người dùng góp ý 04/12, designer A2) */
 export function Flow({ L, G, D }) {
-  const [i, setI] = useState(0); const [acc, setAcc] = useState(null); const n = L.flow.length; const f = L.flow[i]; const bs = useTouch() ? 'lg' : 'sm';
+  const [i, setI] = useState(0); const [acc, setAcc] = useState(null); const n = L.flow.length; const f = L.flow[i]; const bs = useTouch() ? 'lg' : 'sm'; const ic = !(useTouch() && useNarrow()); // điện thoại dọc: bỏ icon trên 2 nút bước để chữ không bị cắt ở 360–384px
   return (
     <Stack gap="sm">
       <Paper withBorder radius="md" p="md">
         <Stack gap="sm">
           <Title order={2} mt={0} mb={0} data-toc id="phan-flow">{L.flowTitle}</Title>
           {actorFlowFits(L) || !D ? <ActorFlow hl={f.hl} /> : FLOWS[L.flowFig] ? <FlowFig name={L.flowFig} hl={f.hl} /> : <LegacyFig svg={D.figs[L.flowFig]} hl={f.hl} flow />}
+          {/* chữ nút cỡ md cả trên máy cảm ứng (nút vẫn cao cỡ lg): cỡ lg cắt chữ "Bước trước" ở 390px (05/12, CPB-102) */}
           {/* 2 nút chia đôi ngay dưới hình: vị trí không đổi theo độ dài chữ của bước; bước cuối nút phải thành "Xem lại" */}
           <Group grow gap="xs">
-            <Button variant="default" size={bs} disabled={i === 0} leftSection={<IconChevronLeft size={16} />} onClick={() => setI(i - 1)}>Bước trước</Button>
-            {i < n - 1 ? <Button variant="default" size={bs} rightSection={<IconChevronRight size={16} />} onClick={() => setI(i + 1)}>Bước sau</Button>
-              : <Button variant="default" size={bs} leftSection={<IconRotate size={16} />} onClick={() => setI(0)} aria-label="Xem lại từ bước 1">Xem lại</Button>}
+            <Button variant="default" size={bs} fz="md" disabled={i === 0} leftSection={ic && <IconChevronLeft size={16} />} onClick={() => setI(i - 1)}>Bước trước</Button>
+            {i < n - 1 ? <Button variant="default" size={bs} fz="md" rightSection={ic && <IconChevronRight size={16} />} onClick={() => setI(i + 1)}>Bước sau</Button>
+              : <Button variant="default" size={bs} fz="md" leftSection={ic && <IconRotate size={16} />} onClick={() => setI(0)} aria-label="Xem lại từ bước 1">Xem lại</Button>}
           </Group>
           <Box aria-live="polite" bg="var(--mantine-color-default-hover)" p="sm" bdrs="sm" mih={{ base: 200, xs: 124 }}>
             <Text size="sm" fw={500}>Bước {i + 1}/{n} · {f.who}</Text>
