@@ -125,7 +125,7 @@ export function Checks() {
   return (
     <Paper withBorder p="sm" radius="md">
       <SimpleGrid cols={{ base: 1, xs: 2 }} spacing="sm">
-        <List size="sm" spacing={4} icon={<IconPointFilled size={12} color="var(--mantine-color-dimmed)" />} center>
+        <List size="sm" spacing={4} icon={<Center w={20}><IconPointFilled size={12} color="var(--mantine-color-dimmed)" /></Center>} center>
           {['kiểm thử tự động', 'chương trình dựng báo lỗi', 'công cụ soát lỗi', 'chương trình so mẫu', 'ảnh chụp cạnh thiết kế'].map(x => <List.Item key={x}>{x}</List.Item>)}
         </List>
         <Group gap="sm" wrap="nowrap" align="center">
