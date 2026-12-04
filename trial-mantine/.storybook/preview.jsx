@@ -3,20 +3,11 @@ import '@mantine/core/styles.css';
 import '@mantine/carousel/styles.css';
 import '@mantine/spotlight/styles.css';
 import { ColorSchemeScript, MantineProvider } from '@mantine/core';
+import { useEffect, useGlobals } from 'storybook/preview-api';
 import { theme, cssVars } from '../src/theme.js';
 
-/* Cỡ màn thiết bị thật của người dùng (CSS px đo bằng Chrome, CPB-98). Storybook chỉ đổi kích thước,
-   không giả lập cảm ứng: nút cỡ lớn cho ngón tay (useTouch) không hiện ở đây. */
-const VIEWPORTS = {
-  s23u: { name: 'S23 Ultra dọc 384×671', styles: { width: '384px', height: '671px' }, type: 'mobile' },
-  's23u-ngang': { name: 'S23 Ultra ngang 790×235', styles: { width: '790px', height: '235px' }, type: 'mobile' },
-  y700: { name: 'Legion Y700 dọc 640×841', styles: { width: '640px', height: '841px' }, type: 'tablet' },
-  'y700-ngang': { name: 'Legion Y700 ngang 1024×457', styles: { width: '1024px', height: '457px' }, type: 'tablet' },
-  mac14: { name: 'MacBook Pro 14" 1512×727', styles: { width: '1512px', height: '727px' }, type: 'desktop' },
-  lg27: { name: 'LG 27" 2560×1187', styles: { width: '2560px', height: '1187px' }, type: 'desktop' },
-};
 const parameters = {
-  viewport: { options: VIEWPORTS },
+  // viewport.options đặt ở từng story (gen.mjs): Storybook gộp sâu parameters, đặt ở đây thì danh sách con của story bị gộp lại thành đủ 19
   layout: 'padded',
   backgrounds: { disable: true },
   a11y: { test: 'error' }, // vi phạm axe làm story FAIL khi chạy kiểm
@@ -27,6 +18,17 @@ const globalTypes = {
     toolbar: { icon: 'mirror', items: [{ value: 'light', title: 'Sáng' }, { value: 'dark', title: 'Tối' }], dynamicTitle: true } },
 };
 const decorators = [
+  // Cỡ màn mặc định nhưng vẫn đổi được: đặt globals ở story thì Storybook khoá nút cỡ màn (tài liệu chính thức),
+  // nên story ghi parameters.viewport.start; nếu cỡ màn đang chọn không thuộc danh sách hợp với story → chuyển sang start.
+  (Story, context) => {
+    const [g, update] = useGlobals();
+    const vp = context.parameters.viewport || {};
+    const cur = g.viewport && g.viewport.value;
+    useEffect(() => {
+      if (vp.start && !(cur && vp.options && vp.options[cur])) update({ viewport: { value: vp.start, isRotated: false } });
+    }, [cur, vp.start]);
+    return <Story />;
+  },
   (Story, context) => {
     const scheme = context.globals.theme || 'light';
     return (
