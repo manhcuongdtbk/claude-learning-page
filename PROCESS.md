@@ -86,4 +86,4 @@ Mỗi bản trang = 1 mục `CHANGELOG.md` + 1 GitHub Release + 1 Fix version Ji
 4. **GitHub Release**: `python3 changelog.py release <bản> --fix-version <link Fix version>` in sẵn tiêu đề, tag, nội dung → tạo ở trang web `https://github.com/manhcuongdtbk/claude-playbook-learning-page/releases/new` bằng built-in browser (tag mới `v<bản>` trỏ `main`), người dùng đồng ý ở ô chọn trước khi bấm Publish vì release công khai. API tạo tag và `git push` tag bị proxy của phiên chat chặn [Thử 01/12 và 04/12/2026]; trang web thì được [Thử 04/12/2026: release 0.11.2].
 5. **Jira**: Fix version `v<bản>` → Release (tab Releases của CPB), mô tả ghi link GitHub Release; việc làm trong bản đã gắn Fix version.
 
-Câu mở đầu chat có đăng bản ghi sẵn dòng cho phép, ví dụ: "Cho phép `add_repo` push manhcuongdtbk/claude-playbook-learning-page, đăng artifact trang học, tạo GitHub Release v<bản> qua trang web."
+Câu mở đầu chat có đăng bản ghi sẵn dòng cho phép, ví dụ: "Cho phép đăng artifact trang học, tạo GitHub Release v<bản> qua trang web." Quyền `add_repo` push repo này đã có sẵn trong Project instructions của Claude/Playbook, không ghi lại (05/12, CPB-122).
