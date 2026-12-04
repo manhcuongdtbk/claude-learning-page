@@ -52,7 +52,7 @@ export function Chain({ nodes, note, label }) {
   const v = width > 0 && (width < 300 || (n > 3 && width < 420));
   const els = nodes.map((x, i) => typeof x === 'string'
     ? <Box key={i} flex="none">{x === '<>' ? <Center>{v ? <IconArrowsUpDown size={22} color={DIM} aria-hidden /> : <IconArrowsLeftRight size={22} color={DIM} aria-hidden />}</Center> : <Arrow fwd vertical={v} />}</Box>
-    : <Actor key={i} on={x.on} ta="center" flex={1} miw={0}><Sm>{x.t}</Sm>{x.sub && <Sm c="dimmed">{x.sub}</Sm>}</Actor>);
+    : <Actor key={i} on={x.on} ta="center" flex={1} miw={0} style={x.dim ? { opacity: 0.55 } : undefined}><Sm>{x.t}</Sm>{x.sub && <Sm c="dimmed">{x.sub}</Sm>}</Actor>);
   return (
     <Paper withBorder p="sm" radius="md" ref={ref} aria-label={label}>
       {v ? <Stack gap={6}>{els}</Stack> : <Group gap={6} wrap="nowrap" align="center">{els}</Group>}
@@ -94,14 +94,14 @@ export const FIGS6 = {
   harness: () => <Nest outer="Harness: phần app bọc quanh" inner={[{ t: 'context', sub: 'hướng dẫn, bộ nhớ' }, { t: 'Model' }, { t: 'tool' }]} note="Model xin dùng tool; harness chạy tool thật" />,
   car: () => <Nest outer="Harness = cả chiếc xe" inner={[{ t: 'Model', sub: '= động cơ' }]} />,
   why: c({ tag: 'ít khi là', say: 'Claude nói “không làm được”', out: 'vì model kém' }, { tag: 'thường là', say: 'Claude nói “không làm được”', out: 'vì chỗ đó thiếu tool hoặc quyền' }),
-  layers: () => <Rows num items={[['Tài khoản (account)'], ['Project'], ['Thiết bị', '', 'quyền điều khiển máy, đăng nhập trình duyệt; áp khi chat dùng máy này'], ['Từng chat', '', 'model, effort']]} />,
+  layers: () => <Rows num items={[['Tài khoản (account)'], ['Project'], ['Thiết bị: máy chạy app Claude', '', 'quyền điều khiển máy, đăng nhập trình duyệt; áp khi chat dùng máy này'], ['Từng chat', '', 'model, effort']]} />,
   // 2.5
   effort: () => <Scale levels={['Low', 'Medium', 'High', 'xhigh', 'Max']} note="sang phải: kỹ hơn, chậm hơn, tốn hạn mức hơn" />,
   swap: c({ tag: 'model mới', say: 'Medium hoặc Low', out: 'thường làm tốt bằng hoặc hơn' }, { tag: 'model cũ', say: 'High hoặc Max', out: 'tốn hạn mức hơn' }, { neutral: true, note: 'Thường vậy, không phải luôn luôn.' }),
   limits: c({ tag: 'hạn mức 5 giờ', say: 'tính từ tin nhắn đầu tiên' }, { tag: 'hạn mức tuần', say: 'đặt lại vào giờ cố định' }, { neutral: true, note: 'Dùng chung cho claude.ai, Claude Code và app máy tính.' }),
   fast: () => <ListTo list={['chat dài', 'việc phức tạp', 'tool, connector', 'model, effort cao']} res="hạn mức tụt nhanh hơn" />,
   mcp: () => <Chain label="Harness nối MCP, MCP nối các app" nodes={[{ t: 'Harness' }, '<>', { t: 'MCP', on: true }, '<>', { t: 'Drive, Jira, Notion', sub: 'mỗi app 1 connector' }]} note="cùng 1 chuẩn cắm, như cổng USB-C" />,
-  compact: () => <Chain label="Context gần đầy: phần cũ thành bản tóm tắt, tin mới giữ nguyên" nodes={[{ t: 'phần cũ' }, '>', { t: 'bản tóm tắt', on: true }, { t: 'tin mới', sub: 'giữ nguyên' }]} note="khi context window gần đầy" />,
+  compact: () => <Chain label="Context gần đầy: phần cũ thành bản tóm tắt, tin mới giữ nguyên" nodes={[{ t: 'phần cũ', dim: true }, '>', { t: 'bản tóm tắt', on: true }, { t: 'tin mới', sub: 'giữ nguyên' }]} note="khi context window gần đầy" />,
   pick: () => <Rows items={[['Học, thảo luận', 'High'], ['Lập trình dài', 'xhigh'], ['Việc lặt vặt', 'Medium'], ['Sai là trả giá đắt', 'Max']]} />,
   // 3.1a
   where3: () => <Rows items={[['Tài khoản: mọi chat', 'Instructions for Claude'], ['Project: chỉ chat trong project', 'project instructions, file project']]} />,
@@ -112,17 +112,17 @@ export const FIGS6 = {
   // 3.1b
   kinds4: c({ tag: 'làm từ template', say: 'Docs, Slides, Sheets, Design', out: 'bạn sửa thẳng, nhiều loại xuất file' }, { tag: 'trang tự dựng', say: 'trang web nhỏ, công cụ, bài học', out: 'tương tác được, nhờ Claude sửa' }, { neutral: true }),
   who4: c({ tag: 'Anyone with the link', say: 'ai có link cũng mở, đa số không cần đăng nhập', out: 'không góp ý được' }, { tag: 'mời qua email', say: 'chỉ người được mời, đăng nhập đúng email', out: 'Commenter, Can edit: góp ý được' }),
-  login4: () => <Rows items={[['Trang tự dựng', 'đa số không cần đăng nhập'], ['Docs, Sheets', 'phải đăng nhập, chỉ xem'], ['Ô hỏi Claude', 'người ngoài: không chạy'], ['Dùng connector', 'người ngoài: không chạy']]} />,
+  login4: () => <Rows items={[['Trang tự dựng', 'đa số không cần đăng nhập'], ['Docs, Sheets', 'phải đăng nhập, chỉ xem'], ['Ô hỏi Claude', '✕ người ngoài: không chạy'], ['Dùng connector', '✕ người ngoài: không chạy']]} />,
   decide4: () => <Rows items={[['Tài liệu đọc, góp ý', 'Docs'], ['Trình chiếu', 'Slides'], ['Bảng điền, tính', 'Sheets'], ['Ấn phẩm, giao diện', 'Design'], ['Công cụ tương tác', 'trang tự dựng']]} />,
   // 3.4a
   two5: c({ tag: 'built-in browser', say: 'trong app Claude trên máy tính', out: 'không cần cài; đăng nhập riêng, tách khỏi Chrome' }, { tag: 'Claude in Chrome', say: 'trong Chrome của bạn', out: 'dùng trang đang mở, tài khoản sẵn có; phải cài thêm' }, { neutral: true }),
   pick5: () => <Rows items={[['Giao hẳn phần web, bạn làm việc khác', 'built-in browser'], ['Trang chỉ đăng nhập trong Chrome', 'Claude in Chrome'], ['Nhiều chat cùng cần, app máy tính đóng', 'Claude in Chrome']]} />,
-  cost5: c({ tag: 'chat thường', say: 'tốn ít hơn' }, { tag: 'làm trên trình duyệt', say: 'tốn nhiều hơn, không theo tỉ lệ cố định' }, { neutral: true, note: 'Cả 2 trừ vào 1 hạn mức chung.' }),
+  cost5: c({ tag: 'chat thường', say: 'tốn ít hơn' }, { tag: 'làm trên trình duyệt', say: 'tốn nhiều hơn, không theo tỉ lệ' }, { neutral: true, note: 'Cả 2 trừ vào 1 hạn mức chung.' }),
   read5: c({ tag: 'đọc chữ trên trang', say: 'rẻ', out: 'dùng khi cần nội dung' }, { tag: 'chụp màn hình', say: 'đắt hơn', out: 'dùng khi cần nhìn bố cục' }, { neutral: true }),
   // 3.4b
   dir6: () => <Chain label="Gửi: chat sang app; lưu: app về chat" nodes={[{ t: 'chat với Claude' }, '<>', { t: 'app đã kết nối' }]} note="gửi: chat → app · lưu: app → chat" />,
   where6: c({ tag: 'không chạy', say: 'chat ẩn danh, scheduled task, điều khiển từ xa', out: 'không gửi, lưu file được' }, { tag: 'chạy được', say: 'chat trên web, app máy tính, app điện thoại, Claude Code', out: 'gửi, lưu file được' }),
-  app6: () => <Rows items={[['App trong danh bạ connector, hỗ trợ file', 'gửi được'], ['Connector bạn tự thêm', 'không gửi được']]} />,
+  app6: () => <Rows items={[['App trong danh bạ connector, hỗ trợ file', 'gửi, lưu file được'], ['Connector bạn tự thêm', 'không gửi, lưu file được']]} />,
   ask6: c({ tag: 'lần đầu tới mỗi app', say: 'luôn hỏi bạn, kể cả ở chế độ Auto' }, { tag: 'các lần sau', say: 'tuỳ quyền của tool' }, { neutral: true }),
   keep6: () => <Chain label="File đi từ chat qua máy chủ Anthropic sang app" nodes={[{ t: 'chat' }, '>', { t: 'máy chủ Anthropic', on: true }, '>', { t: 'app' }]} note="giữ tạm 1 bản sao đã mã hoá · xoá chat, file vẫn còn" />,
   check6: () => <Rows num items={[['Tự xem file trước'], ['Nói rõ tên file, thư mục đích'], ['Gửi xong, mở app kiểm lại']]} />,
@@ -153,7 +153,7 @@ export function FlowFig({ name, hl }) {
               {F.ctx.map(([t, k]) => <Actor key={t} on={k && h.has(k)} p={4} ta="center" miw={0}><Text size="sm">{t}</Text></Actor>)}
             </SimpleGrid>
           </Paper>)}
-        <Arrow fwd={h.has('a2')} back={h.has('a3') || h.has('a2b')} vertical />
+        <Arrow fwd={h.has('a2')} back={h.has('a2b') || (!F.share && h.has('a3'))} vertical />
         <Actor on={h.has('m')} ta="center"><Sm>Model</Sm></Actor>
       </Stack>
     </Actor>);
@@ -163,10 +163,11 @@ export function FlowFig({ name, hl }) {
   if (F.share) {
     const art = <Actor on={h.has('art')} ta="center" flex={1} miw={0}><Sm>Artifact</Sm><Text size="sm" c={h.has('a3') ? 'var(--mantine-primary-color-filled)' : 'dimmed'} fw={h.has('a3') ? 500 : 400}>Bạn bấm Share</Text></Actor>;
     const view = <Actor on={h.has('view')} ta="center" flex={1} miw={0}><Sm>Người xem</Sm></Actor>;
-    const row2 = <Group gap={6} wrap="nowrap" align="center">{art}{ar('a4', 'a6')}{view}</Group>;
+    const sa = (a, b) => <Box flex="none"><Arrow fwd={h.has(a) || h.has(b)} /></Box>; // 3.1b: a5 cùng chiều a1, a6 cùng chiều a4 (như hình SVG cũ)
+    const row2 = <Group gap={6} wrap="nowrap" align="center">{art}{sa('a4', 'a6')}{view}</Group>;
     body = narrow
-      ? <Stack gap={6}><Group gap={6} wrap="nowrap" align="center">{you}{ar('a1', 'a5')}{harness}</Group><Center><Arrow fwd={h.has('a2c')} vertical /></Center>{row2}</Stack>
-      : <Group gap={6} wrap="nowrap" align="center">{you}{ar('a1', 'a5')}{harness}{ar('a2c')}{art}{ar('a4', 'a6')}{view}</Group>;
+      ? <Stack gap={6}><Group gap={6} wrap="nowrap" align="center">{you}{sa('a1', 'a5')}{harness}</Group><Center><Arrow fwd={h.has('a2c')} vertical /></Center>{row2}</Stack>
+      : <Group gap={6} wrap="nowrap" align="center">{you}{sa('a1', 'a5')}{harness}{ar('a2c')}{art}{sa('a4', 'a6')}{view}</Group>;
   } else if (v) {
     body = <Stack gap={6}>{you}<Arrow vertical fwd={h.has('a1')} back={h.has('a6')} />{harness}{tool && <><Arrow vertical fwd={h.has('a4')} back={h.has('a5')} />{tool}</>}</Stack>;
   } else if (narrow && F.ctx && tool) {
@@ -200,7 +201,7 @@ export const SEQS = {
     T-->>H: kết quả
     H->>M: ⑤ kết quả
   end
-  M->>H: câu trả lời
+  M->>H: ⑤ câu trả lời
   H-->>B: ⑥ câu trả lời`,
   seq2: `sequenceDiagram
   participant B as Bạn
@@ -227,6 +228,7 @@ export const SEQS = {
   Note over H,M: ③ project instructions + file
   Note over H,M: ④ memory project + tài khoản
   H->>M: ⑤ cả gói context
+  Note over M: ⑤ ghi memory (nếu có)
   M-->>H: ⑤ câu trả lời
   H-->>B: ⑥ câu trả lời`,
   seq4: `sequenceDiagram
@@ -242,6 +244,8 @@ export const SEQS = {
   B->>A: ③ bấm Share
   V->>A: ④ mở link
   B->>H: ⑤ nhờ sửa
+  H->>M: ⑤ yêu cầu sửa
+  M-->>H: ⑤ nội dung mới
   H->>A: ⑤ đăng bản mới, cùng link
   V->>A: ⑥ mở lại link cũ`,
   seq5: `sequenceDiagram
@@ -257,6 +261,7 @@ export const SEQS = {
     T-->>H: chữ trên trang
     H->>M: ⑤ chữ trang
   end
+  M->>H: ⑤ câu trả lời
   H-->>B: ⑥ kết quả`,
   seq6: `sequenceDiagram
   participant B as Bạn
@@ -270,7 +275,7 @@ export const SEQS = {
   B->>H: ④ đồng ý
   H->>T: ⑤ gửi file qua connector
   T-->>H: tên file, link
-  H->>M: ⑤ kết quả
+  H->>M: ⑥ kết quả
   M->>H: ⑥ câu trả lời
   H-->>B: ⑦ file đã nằm trong Drive`,
 };
