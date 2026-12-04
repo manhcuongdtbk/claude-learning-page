@@ -1,7 +1,7 @@
 /* Cỡ màn cho Storybook (CPB-104). 2 loại:
    - thiết bị thật của người dùng (CSS px đo bằng Chrome, CPB-98);
    - mốc breakpoint mà code đang dùng: ngay dưới và đúng mốc (Mantine mặc định xs 36em = 576px, sm 48em = 768px,
-     md 62em = 992px, lg 75em = 1200px, xl 88em = 1408px) + 2 mốc tự đặt trong App.jsx: "màn thấp" (cao < 500px)
+     md 62em = 992px, lg 75em = 1200px, xl 88em = 1408px) + 2 mốc tự đặt trong App.jsx: "màn thấp" (cao ≤ 500px, App.jsx dùng max-height: 500px)
    và "màn lớn" (rộng ≥ 1800px: Bản đồ học rộng 1280 thay vì 900).
    Storybook chỉ đổi kích thước, không giả lập cảm ứng. */
 const v = (name, w, h, type) => ({ name, styles: { width: `${w}px`, height: `${h}px` }, type });
@@ -25,15 +25,15 @@ export const VIEWPORTS = {
   'xl': v('Mốc xl: 1408px', 1408, 800, 'desktop'),
   '2xl-duoi': v('Mốc màn lớn: 1799px (ngay dưới)', 1799, 900, 'desktop'),
   '2xl': v('Mốc màn lớn: 1800px (Bản đồ học rộng hơn)', 1800, 900, 'desktop'),
-  'thap': v('Mốc màn thấp: cao 499px', 900, 499, 'mobile'),
-  'thap-tren': v('Mốc màn thấp: cao 500px', 900, 500, 'tablet'),
+  'thap': v('Mốc màn thấp: cao 500px (vẫn là màn thấp)', 900, 500, 'mobile'),
+  'thap-tren': v('Mốc màn thấp: cao 501px (hết màn thấp)', 900, 501, 'tablet'),
 };
 /* Nhóm cỡ màn theo loại giao diện: mỗi story chỉ hiện các cỡ màn hợp với nó */
 const pick = ks => Object.fromEntries(ks.map(k => [k, VIEWPORTS[k]]));
 export const GROUPS = {
-  // thanh tab đáy: màn < 1200px và cao ≥ 500px
+  // thanh tab đáy: màn < 1200px và cao > 500px
   touch: pick(['s23u', 'nho', 'y700', 'xs-duoi', 'xs', 'sm-duoi', 'sm', 'md-duoi', 'md', 'lg-duoi', 'thap-tren']),
-  // thanh dọc: màn < 1200px và cao < 500px
+  // thanh dọc: màn < 1200px và cao ≤ 500px
   short: pick(['s23u-ngang', 'y700-ngang', 'thap']),
   // cột trái, cột phải, mục lục, công tắc kiểu đọc: màn ≥ 1200px
   desktop: pick(['lg', 'mac14', 'xl-duoi', 'xl', '2xl-duoi', '2xl', 'lg27']),

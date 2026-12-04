@@ -11,7 +11,7 @@ const GROUP = { table: 'Giới thiệu', terms: 'Giới thiệu', appshell: 'Khu
 const ORDER = ['Giới thiệu', 'Khung trang', 'Bài học', 'Hình', 'Tự kiểm tra', 'Bản đồ học', 'Ngăn và ô tìm'];
 // cỡ màn mặc định khi mở story (tên trong .storybook/preview.jsx): phần chỉ có ở 1 loại màn
 const VIEW = { header: 'mac14', navbar: 'mac14', aside: 'mac14', toc: 'mac14', segmented: 'mac14', footer: 's23u', rail: 's23u-ngang' };
-// loại giao diện của story → chỉ hiện các cỡ màn hợp + tag lọc (phone, tablet, desktop); mặc định 'all'
+// loại giao diện của story → chỉ hiện các cỡ màn hợp + tag lọc (phone, tablet, laptop, monitor); mặc định 'all'
 const KIND = { navbar: 'desktop', aside: 'desktop', toc: 'desktop', segmented: 'desktop', footer: 'touch', rail: 'short' };
 const FULL = new Set(['appshell', 'header', 'navbar', 'aside', 'spotlight', 'toc', 'footer', 'rail']); // vẽ cả trang: cần khung toàn màn
 // tên story lấy thẳng từ renders.jsx: mỗi khoá "  k: [" rồi các name: '...'

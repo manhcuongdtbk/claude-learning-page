@@ -6,7 +6,7 @@ export const NAMES = {
   appshell: ['AppShell', 'khung trang', 'bọc cả trang: thanh trên, cột trái, cột phải, thanh đáy', 'App.jsx Shell'],
   header: ['AppShell.Header', 'thanh trên cùng', 'tên trang, nút đổi kiểu đọc, ô tìm, Hỏi Claude, nút ?', 'App.jsx'],
   navbar: ['AppShell.Navbar', 'cột trái điều hướng', 'máy tính ≥ 1200px: Học tiếp, Bản đồ học, 5 tầng', 'App.jsx'],
-  rail: ['AppShell.Navbar', 'thanh dọc bên trái (màn thấp)', 'điện thoại/tablet xoay ngang (màn thấp < 500px)', 'App.jsx TabBtn'],
+  rail: ['AppShell.Navbar', 'thanh dọc bên trái (màn thấp)', 'điện thoại/tablet xoay ngang (màn thấp, cao ≤ 500px)', 'App.jsx TabBtn'],
   aside: ['AppShell.Aside', 'cột phải Trong bài', 'máy tính, khi đang đọc bài: mục lục + thuật ngữ của bài', 'App.jsx'],
   footer: ['AppShell.Footer', 'thanh tab dưới đáy', 'điện thoại/tablet dọc: Học tiếp, Bản đồ, Thuật ngữ, Hỏi Claude', 'App.jsx TabBtn'],
   navlink: ['NavLink', 'dòng điều hướng', 'cột lộ trình: mỗi tầng, mỗi bài', 'App.jsx'],

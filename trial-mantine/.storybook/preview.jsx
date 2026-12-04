@@ -1,4 +1,4 @@
-// Theo hướng dẫn chính thức mantine.dev/guides/storybook (Storybook 10+): theme dùng chung, đổi sáng/tối bằng toolbar.
+// Theo hướng dẫn chính thức mantine.dev/guides/storybook (Storybook 10+, bản cài 11.0.2): theme dùng chung, đổi sáng/tối bằng toolbar.
 import '@mantine/core/styles.css';
 import '@mantine/carousel/styles.css';
 import '@mantine/spotlight/styles.css';
@@ -7,7 +7,7 @@ import { useEffect, useGlobals } from 'storybook/preview-api';
 import { theme, cssVars } from '../src/theme.js';
 
 const parameters = {
-  // viewport.options đặt ở từng story (gen.mjs): Storybook gộp sâu parameters, đặt ở đây thì danh sách con của story bị gộp lại thành đủ 19
+  // viewport.options đặt ở từng story (gen.mjs): Storybook gộp sâu parameters, đặt ở đây thì danh sách con của story bị gộp lại thành đủ danh sách
   layout: 'padded',
   backgrounds: { disable: true },
   a11y: { test: 'error' }, // vi phạm axe làm story FAIL khi chạy kiểm
@@ -39,5 +39,5 @@ const decorators = [
   },
 ];
 
-// Storybook 10+ đọc storySort trong export default (thứ tự nhóm ở thanh bên)
+// storySort ở đây không được Storybook 11 đọc (đã thử); thứ tự thanh bên lấy theo số đầu tên file, xem gen.mjs
 export default { parameters, globalTypes, decorators };
