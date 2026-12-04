@@ -24,7 +24,6 @@ jobs:
   mantine:
     # Bản React + Mantine (CPB-102 đợt 2): build → check.py trên bản build → Storybook + axe từng story
     name: Bản Mantine (trial-mantine)
-    if: hashFiles('trial-mantine/package-lock.json') != ''
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
