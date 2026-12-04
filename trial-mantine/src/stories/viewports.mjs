@@ -39,4 +39,5 @@ export const GROUPS = {
   desktop: pick(['lg', 'mac14', 'xl-duoi', 'xl', '2xl-duoi', '2xl', 'lg27']),
   all: VIEWPORTS,
 };
-export const TAGS = { touch: ['phone', 'tablet'], short: ['phone', 'tablet'], desktop: ['desktop'], all: ['phone', 'tablet', 'desktop'] };
+// tag thiết bị để lọc ở Find components: laptop = 1200–1799px, monitor = màn lớn ≥ 1800px (mốc tự đặt trong App.jsx)
+export const TAGS = { touch: ['phone', 'tablet'], short: ['phone', 'tablet'], desktop: ['laptop', 'monitor'], all: ['phone', 'tablet', 'laptop', 'monitor'] };

@@ -25,7 +25,7 @@ Mỗi dòng là 1 góp ý đã nhận. Góp ý mới: thêm dòng ở đây **ng
 | D14 | Lần đầu 1 thuật ngữ xuất hiện trong bài: viết thuật ngữ gốc trước, bản dịch trong ngoặc, ví dụ "1 prompt (lời giao việc)" | Chủ trang (04/12/2026, chat CPB-104) | Phép kiểm máy làm ở CPB-105 |
 | D15 | Bài không nhắc kiến thức của bài đứng sau nó (trang có "Đã gặp ở bài trước") | Chủ trang (04/12/2026, chat CPB-104) | Phép kiểm máy làm ở CPB-105 + audit |
 | D16 | Giao diện mới hoặc đổi bố cục: đưa wireframe điện thoại 390px + máy tính 1200px để chủ trang chọn trước khi làm; designer review trước và sau | Chủ trang (03/12 và 04/12/2026) | Audit |
-| D17 | (Bản `trial-mantine/`) Mỗi thành phần mới có story trong Storybook: tên "tên Việt · tên Mantine", chỉ các cỡ màn hợp với nó, mở đúng cỡ màn khi thành phần chỉ có ở 1 loại màn, có tag phone/tablet/desktop; axe 0 vi phạm | Chủ trang (04/12/2026, chat CPB-104) | `trial-mantine/scripts/sb_axe.py` + audit |
+| D17 | (Bản `trial-mantine/`) Mỗi thành phần mới có story trong Storybook: tên "tên Việt · tên Mantine", chỉ các cỡ màn hợp với nó, mở đúng cỡ màn khi thành phần chỉ có ở 1 loại màn, có tag thiết bị phone/tablet/laptop/monitor; axe 0 vi phạm | Chủ trang (04/12/2026, chat CPB-104) | `trial-mantine/scripts/sb_axe.py` + audit |
 
 ## Cấu trúc
 - `site/index.html`: chỉ là khung, không chứa nội dung; đọc `data.json` rồi vẽ trang. Sửa nội dung không cần đụng file này.
@@ -80,3 +80,30 @@ Phần chỉ chủ trang làm: xác thực GitHub ("Confirm access"), đổi quy
 6. **Sau khi đăng**: so lại `sha256sum site/*` với `list_files`; khớp thì ghi version artifact vào chỗ để việc. Không gắn tag git: proxy của phiên chat chặn push tag và API tạo tag [Thử 01/12/2026]; số bản nằm trong `data.json` + commit.
 7. **Capability**: `read_declaration` → `declare_capabilities` (cách truyền `shared_live` như bước 5). Thêm: khai báo trước, đăng code sau; bỏ: đăng code bỏ phần dùng trước, khai báo sau [Tool].
 8. **Góp ý qua comment**: chỉ người được mời qua email (Commenter / Can edit) comment được [TL support.claude.com/en/articles/9547008]. Đã thấy 1 lần: thread gửi cho Claude mở 1 phiên Task tự sửa + đăng + trả lời [Thử] → muốn chat học sửa thì gửi kèm câu "chỉ ghi nhận, để chat học sửa". Trả lời người góp ý là gửi tin cho người khác → hỏi chủ trang trước; `reply_shared_comment` [Tool].
+
+## Team charter (hiến chương đội) — bản nháp 04/12/2026 (chat CPB-104), thử từ chat CPB-105
+Mục đích: mỗi chat có 1 **coordinator** (main agent) điều phối, việc chuyên môn giao cho **subagent** theo vai, để lỗi bị bắt trước khi tới chủ trang. Đánh giá giữ/bỏ cuối chat CPB-105.
+
+| Vai (label Jira) | Làm gì · được sửa gì | Model · effort mặc định |
+|---|---|---|
+| Chủ trang | Duyệt tiêu chí, chọn wireframe, góp ý, nhắn "xong" | — |
+| Coordinator (main agent) | Kế hoạch, giao việc, quyết định trong phạm vi đã duyệt, báo cáo. Không tự viết code/thiết kế (trừ sửa ≤ 1 dòng) | Model của chat, chủ trang chọn khi mở chat |
+| Developer `role-developer` | Sửa code, story, script trong `trial-mantine/`. Không đổi tiêu chí | Opus · medium |
+| UI designer `role-ui-designer` | Review trước/sau, wireframe 390px + 1200px. Không sửa code | Opus · medium |
+| Instructional designer `role-instructional-designer` | Thứ tự bài, mục tiêu, quiz, D14–D15. Sửa dữ liệu bài, coordinator duyệt | Opus · medium |
+| UX writer `role-ux-writer` | Chữ giao diện, tên gọi, song ngữ (D13). Đề xuất, không sửa code | Sonnet · medium |
+| QA tester `role-qa` | Dùng trang thật trên artifact như người dùng (bấm, cuộn, đổi cỡ màn), báo lỗi kèm ảnh. Không sửa | Sonnet · medium |
+| Auditor `role-auditor` | Chấm độc lập theo DoD + 7 phép kiểm. Không sửa | Opus · medium (theo skill working-with-ai) |
+
+Model · effort là giả thuyết (Suy ra, chưa đo): Opus cho việc cần phán đoán (thiết kế, nội dung học, code, chấm), Sonnet cho việc theo checklist (chữ ngắn, dùng thử). Điều chỉnh theo số đo: 1 vai 2 lần liền không có lỗi lọt tới chủ trang → thử bậc rẻ hơn; có lỗi lọt → nâng bậc. Công cụ Agent cho chọn model và effort từng lần giao (Mô tả tool).
+
+**Quy tắc chung**
+- Giao việc theo mẫu: mục tiêu · tiêu chí xong (PASS/FAIL) · file được sửa · bằng chứng phải trả (ảnh, số đo) · estimate.
+- Trả việc: kết quả + bằng chứng + lỗi tự thấy + actual. Chưa tự kiểm thì không báo xong.
+- Quyết định: trong DoD và tiêu chí đã duyệt → coordinator quyết. 4 loại phải hỏi (skill working-with-ai) → hỏi chủ trang. Vai bất đồng → coordinator quyết, ghi lý do vào Subtask.
+- Chỉ developer sửa code; 2 vai không sửa cùng 1 file cùng lúc. Không vai nào sửa Agile Prism.
+
+**Monitor and control**
+- Mỗi lần giao = 1 Subtask Jira CPB dưới việc chính, có label vai; comment estimate / actual (phút + token do công cụ Agent trả về) / lỗi bắt được / lỗi lọt tới chủ trang. Lọc theo label để xem từng vai; tổng kết tuần gom số.
+- Số đo nền: chat CPB-104 (đo bằng `cpb.chat()` sau "xong" + số lỗi chủ trang tự thấy). So với chat CPB-105.
+- Sửa charter: chủ trang duyệt; mỗi lần sửa ghi ngày + chat.
