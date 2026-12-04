@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "prebuild": "mkdir -p public && cp ../site/data.json public/",
     "build": "vite build",
+    "prebuild-storybook": "mkdir -p public && cp ../site/data.json public/",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build -o sb-dist && rm -rf sb-dist/services/core/story-docs sb-dist/manifests",
     "stories": "node src/stories/gen.mjs"

@@ -13,6 +13,33 @@ fails, warns = [], []
 def F(m): fails.append(m)
 def W(m): warns.append(m)
 
+# Bản build Mantine (thư mục dist của trial-mantine: có assets/index.js) hay trang cũ (site/). Bản Mantine: chữ trong hình lấy từ
+# scripts/figs-text.mjs (render từng hình phía server, đúng chữ người đọc thấy); hình chưa dựng lại vẫn đọc SVG trong data.json.
+MANTINE = os.path.exists(os.path.join(SITE, 'assets', 'index.js'))
+FT = {}
+if MANTINE:
+    src = os.path.dirname(os.path.abspath(SITE))
+    try:
+        r = subprocess.run(['node', 'scripts/figs-text.mjs'], cwd=src, capture_output=True, text=True, timeout=120)
+        FT = json.loads(r.stdout) if r.returncode == 0 else {}
+        if not FT: F(f'không lấy được chữ trong hình bản Mantine (node scripts/figs-text.mjs ở {src}): {r.stderr.strip()[-300:]}')
+    except Exception as e: F(f'không chạy được scripts/figs-text.mjs: {type(e).__name__}: {e}')
+CIRCLED = {chr(0x2460 + i): str(i + 1) for i in range(20)}  # ① … ⑳
+def mermaid_plain(code):  # chỉ giữ chữ người đọc thấy: tên người tham gia, chữ trên mũi tên, nhãn loop, Note
+    out = []
+    for ln in code.split('\n'):
+        ln = ln.strip()
+        m = re.match(r'participant \w+ as (.+)', ln) or re.match(r'[\w]+\s*-?-?>>?\+?-?\s*[\w]+\s*:\s*(.+)', ln) or re.match(r'(?:loop|alt|else|opt)\s+(.+)', ln) or re.match(r'Note (?:over|left of|right of) [^:]+:\s*(.+)', ln)
+        if m: out.append(m.group(1))
+    return '\n'.join(out)
+def fig_has(k): return k in FT or k in FIGS
+def fig_text(k):
+    if k in FT: return mermaid_plain(FT[k]['text']) if FT[k]['kind'] == 'mermaid' else FT[k]['text']
+    return re.sub(r'<[^>]+>', ' ', FIGS.get(k, ''))
+def fig_nums(k):  # số bước có trong hình "Xem cả N bước"
+    if k in FT: return {CIRCLED[c] for c in fig_text(k) if c in CIRCLED}
+    return set(re.findall(r'>\s*(\d+)\s*<', FIGS.get(k, '')))
+
 # Chỉ tên riêng (sản phẩm, gói, định dạng file), nhãn giao diện, từ mượn phổ biến (web, file, app, chat, link, email) và từ tiếng Việt không dấu hay gặp. Tên dễ trùng từ thường (Team, Data…) để ở OK_PHRASES theo cụm. KHÔNG thêm thuật ngữ (tool, model, harness…) vào đây.
 OK_WORDS = set('''Claude Anthropic Mac Android iOS Google Drive Notion Jira Settings Usage General Capabilities Help Center
 Opus Sonnet Haiku Fable Code Academy USB-C claude Free Pro Ultra Low Medium High Max xhigh web file File app App chat Chat Menu menu Bạn Hạn mức
@@ -28,7 +55,7 @@ def body_text(L):
     parts = [L.get('goal', ''), L.get('lead', ''), L.get('flowTitle', '')]
     parts += [f.get('text', '') + ' ' + f.get('who', '') for f in L.get('flow', [])]
     for k in [L.get('flowFig'), L.get('flowSeq')] + [s.get('fig') for s in L.get('sections', [])]:
-        if k in FIGS: parts.append(re.sub(r'<[^>]+>', ' ', FIGS[k]))  # chữ trong hình
+        if k and fig_has(k): parts.append(fig_text(k))  # chữ trong hình
     for s in L.get('sections', []):
         parts += [s.get('h', ''), s.get('s', '')] + s.get('p', []) + s.get('list', [])
         parts += [str(v) for v in (s.get('test') or {}).values()]
@@ -78,13 +105,12 @@ for L in ready:
     if cq: W(f'{lid}: quiz dùng từ tiếng Anh chưa có trong khối thuật ngữ của bài: {", ".join(cq)}')
     # D2 sơ đồ bước
     if L.get('flow'):
-        if L.get('flowFig') not in FIGS: F(f'{lid}: có flow nhưng thiếu flowFig')
-        if L.get('flowSeq') not in FIGS: F(f'{lid}: có flow nhưng thiếu flowSeq (sequence diagram cho "Xem cả N bước trong 1 hình")')
+        if not fig_has(L.get('flowFig')): F(f'{lid}: có flow nhưng thiếu flowFig')
+        if not fig_has(L.get('flowSeq')): F(f'{lid}: có flow nhưng thiếu flowSeq (sequence diagram cho "Xem cả N bước trong 1 hình")')
         else:
-            seq = FIGS[L['flowSeq']]
-            nums = set(re.findall(r'>\s*(\d+)\s*<', seq))
+            nums = fig_nums(L['flowSeq'])
             for k in range(1, len(L['flow']) + 1):
-                if str(k) not in nums: F(f'{lid}: sequence diagram không có số bước {k}')
+                if str(k) not in nums: F(f'{lid}: hình "Xem cả các bước" {L["flowSeq"]} không có số bước {k}')
     else:
         W(f'{lid}: bài không có sơ đồ bấm từng bước (flow)')
     # D3 mỗi mục: 1 câu s + hình (văn "1 câu" thì audit)
@@ -94,7 +120,7 @@ for L in ready:
         elif len(re.findall(r'[.!?](\s|$)', s['s'])) > 1 or s['s'].count(';') >= 2: W(f'{lid}: mục "{h}" câu tóm tắt s có hơn 1 câu (hoặc từ 2 dấu ; trở lên)')
         if not s.get('fig') and s.get('label') != 'Thử': W(f'{lid}: mục "{h}" không có hình')
         if s.get('label') not in ('TL', 'Thử', 'Suy ra'): F(f'{lid}: mục "{h}" nhãn lạ {s.get("label")}')
-        if s.get('fig') and s['fig'] not in FIGS: F(f'{lid}: hình {s["fig"]} không có trong figs')
+        if s.get('fig') and not fig_has(s['fig']): F(f'{lid}: hình {s["fig"]} không có trong figs')
         # D5 hồ sơ phép thử
         if s.get('label') == 'Thử':
             t = s.get('test') or {}
@@ -118,6 +144,9 @@ for L in ready:
         if not s.get('u', '').startswith('https://') or not s.get('d'): F(f'{lid}: nguồn "{s.get("t")}" thiếu link https hoặc ngày kiểm')
 
 def report(done_render):
+    used = {k for L in ready for k in [L.get('flowFig'), L.get('flowSeq')] + [x.get('fig') for x in L.get('sections', [])] if k}
+    kinds = [FT[k]['kind'] if k in FT else 'SVG cũ' for k in used]
+    print(f'Chế độ: {"bản build Mantine" if MANTINE else "trang cũ"} ({SITE}) · quét chữ {len(used)} hình: ' + ', '.join(f'{kinds.count(x)} {x}' for x in ('mantine', 'mermaid', 'SVG cũ') if kinds.count(x)))
     print(f'FAIL {len(fails)}'); [print('  -', m) for m in fails]
     print(f'WARN {len(warns)}'); [print('  -', m) for m in warns]
     if not done_render: print('D7 (hiển thị) CHƯA KIỂM ĐƯỢC: xem lỗi ở trên.')
@@ -186,15 +215,120 @@ async def render(port):
                 await pg.close()
         await b.close()
 
+# ---------- D7 + D12 cho bản build Mantine (CPB-102 đợt 2; gộp scripts/verify.py cũ) ----------
+# Đo trên phần người đọc thấy: chữ nhỏ nhất (gồm chữ hình Mermaid đã co theo khung), cuộn ngang, chữ nút bị cắt,
+# nút < 24px, lỗi console, axe (Trang dài trên máy tính). Điện thoại: lần lượt từng thẻ, mở hết "Chi tiết" và "Xem cả N bước".
+MQ_TEXT = """(root)=>{const out={min:99,minAt:'',bold:0,all:0,sizes:new Set()};const vis=e=>!(e.checkVisibility&&!e.checkVisibility({visibilityProperty:true,opacityProperty:false}))&&!e.closest('[inert],[aria-hidden=true],.mantine-VisuallyHidden-root');
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,t=n.textContent.trim();if(!t)continue;const e=n.parentElement;if(!e||!vis(e))continue;
+    let fs=parseFloat(getComputedStyle(e).fontSize);const svg=e.closest('svg');if(svg){const m=e.getScreenCTM&&e.getScreenCTM();if(m)fs*=m.a;}
+    const r=e.getBoundingClientRect();if(!r.width)continue; if(fs<out.min){out.min=fs;out.minAt=t.slice(0,30);}
+    if(!svg){const cs=getComputedStyle(e);out.all+=t.length;if(+cs.fontWeight>=600&&!e.closest('.mantine-Title-root,.mantine-InputWrapper-label'))out.bold+=t.length;out.sizes.add(Math.round(fs));}}
+  return {min:out.min,minAt:out.minAt,pct:out.all?Math.round(out.bold*100/out.all):0,sizes:[...out.sizes].sort((a,b)=>a-b)}}"""
+MQ_CLIP = """(root)=>[...root.querySelectorAll('button,a.mantine-Button-root,[role=button],[role=tab],[role=radio]')].filter(b=>!b.closest('[inert],[aria-hidden=true]')&&b.getBoundingClientRect().width>0)
+  .flatMap(b=>[b,...b.querySelectorAll('*')].filter(e=>{const cs=getComputedStyle(e);return !e.closest('.mantine-VisuallyHidden-root')&&e.clientWidth>1&&e.scrollWidth>e.clientWidth+1&&(cs.overflowX!=='visible'||cs.textOverflow==='ellipsis')}).slice(0,1)
+  .map(e=>`"${(b.getAttribute('aria-label')||b.textContent).trim().slice(0,24)}" (chữ ${e.scrollWidth}px, chỗ ${e.clientWidth}px)`))"""
+MQ_SMALL = """(root)=>[...root.querySelectorAll('button,[role=button],a[href],input,[role=radio],[role=tab]')].filter(e=>{const b=e.getBoundingClientRect();if(!b.width||!b.height)return false;
+  if(e.closest('[inert],[aria-hidden=true]'))return false; if(e.tagName==='A'&&e.closest('p,li,.mantine-Text-root'))return false; if(e.type==='radio'||e.type==='checkbox')return false;
+  return Math.min(b.width,b.height)<24}).map(e=>(e.getAttribute('aria-label')||e.textContent||e.tagName).trim().slice(0,30))"""
+SLIDE = '.mantine-Carousel-slide:not([inert])'
+# D12 bản Mantine (PROCESS.md): chữ đậm ngoài tiêu đề (Title) và nhãn câu hỏi quiz ≤ 3%; ≤ 5 cỡ chữ (h1, h2, h3, chữ thường, chữ sm)
+MAX_BOLD, MAX_SIZES = 3, 5
+
+async def render_mantine(port):
+    from playwright.async_api import async_playwright
+    axe_js = open(os.path.join(os.path.dirname(os.path.abspath(SITE)), 'node_modules', 'axe-core', 'axe.min.js'), encoding='utf-8').read()
+    base = f'http://127.0.0.1:{port}/index.html'
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        async def page(w, h, sch, touch):
+            ctx = await b.new_context(viewport={'width': w, 'height': h}, color_scheme=sch, has_touch=touch, is_mobile=touch)
+            pg = await ctx.new_page(); errs = []
+            pg.on('pageerror', lambda e: errs.append(str(e)))
+            pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and not ('Failed to load resource' in m.text and re.search(r'font|woff', m.text, re.I)) else None)
+            return ctx, pg, errs
+        def judge(tag, m, clip, small, hs, typo=True, lesson=True):
+            if hs: F(f'{tag}: cuộn ngang (trang rộng hơn màn)')
+            if m['min'] < 12: (F if lesson else W)(f'{tag}: chữ nhỏ nhất {m["min"]:.1f}px (< 12) ở "{m["minAt"]}"')  # D7 chỉ chốt cho bài học; màn khác báo WARN
+            if clip: F(f'{tag}: chữ nút bị cắt {clip[:3]}')
+            if small: F(f'{tag}: nút nhỏ hơn 24px {small[:3]}')
+            if typo and m['pct'] > MAX_BOLD: F(f'{tag}: chữ đậm ngoài tiêu đề, câu hỏi quiz {m["pct"]}% (> {MAX_BOLD}%)')
+            if typo and len(m['sizes']) > MAX_SIZES: F(f'{tag}: {len(m["sizes"])} cỡ chữ {m["sizes"]} (> {MAX_SIZES})')
+        async def go(pg, url):  # chờ DOM rồi chờ React vẽ
+            await pg.goto(url, wait_until='domcontentloaded'); await pg.wait_for_timeout(1000)
+        async def flow_axe(pg, tag):  # axe trên hình luồng ở từng bước: phần sáng đổi màu nền nên tương phản đổi theo bước
+            for k in range(12):
+                bad = await pg.evaluate("(async()=>{const f=document.querySelector('[aria-label^=\"Sơ đồ\"]');if(!f)return [];const r=await axe.run(f.closest('.mantine-Paper-root')||f,{runOnly:['color-contrast']});return r.violations.flatMap(v=>v.nodes.map(n=>n.target.join(' ').slice(-40)))})()")
+                if bad: F(f'{tag} hình luồng bước {k + 1}: axe color-contrast {bad[:2]}')
+                nb = pg.locator('main button:has-text("Bước sau")')
+                if not await nb.count(): break
+                await nb.first.evaluate('b=>b.click()'); await pg.wait_for_timeout(250)
+        async def measure(pg, sel):
+            root = await pg.query_selector(sel)
+            m = await root.evaluate(MQ_TEXT); clip = await root.evaluate(MQ_CLIP); small = await root.evaluate(MQ_SMALL)
+            hs = await pg.evaluate('document.scrollingElement.scrollWidth>innerWidth+1')
+            return m, clip, small, hs
+        async def open_all(pg, scope):
+            for _ in range(3):  # bấm bằng JS: header, navbar cố định che nút khi Playwright cuộn tới
+                n = await pg.evaluate(f"(()=>{{const cs=[...document.querySelectorAll('{scope} .mantine-Accordion-control[aria-expanded=false]')];cs.forEach(c=>c.click());return cs.length}})()")
+                if not n: break
+                await pg.wait_for_timeout(300)
+            if await pg.query_selector(scope + ' .mermaid-box, ' + scope + ' svg[id^=mermaid]') is not None: await pg.wait_for_timeout(500)
+        stats = {'trạng thái': 0, 'min': 99, 'nút cắt': 0}
+        for L in ready:
+            # Máy tính 1200px, Trang dài: mở hết, đo cả trang + axe
+            for sch in ('light', 'dark'):
+                ctx, pg, errs = await page(1200, 900, sch, False)
+                await go(pg, f'{base}#bai-{L["id"]}')
+                await open_all(pg, 'main'); await pg.wait_for_timeout(600)
+                tag = f'{L["id"]} 1200px {sch}'
+                m, clip, small, hs = await measure(pg, 'main'); judge(tag, m, clip, small, hs)
+                stats['trạng thái'] += 1; stats['min'] = min(stats['min'], m['min']); stats['nút cắt'] += len(clip)
+                await pg.add_script_tag(content=axe_js)
+                ax = await pg.evaluate("axe.run(document,{resultTypes:['violations']}).then(r=>r.violations.map(v=>v.id+' ×'+v.nodes.length))")
+                if ax: F(f'{tag}: axe {ax[:4]}')
+                await flow_axe(pg, tag)
+                if errs: F(f'{tag}: lỗi console {errs[:2]}')
+                await ctx.close()
+            # Điện thoại cảm ứng: 360 (máy nhỏ), 384 (S23 Ultra), 390 sáng; 390 tối. Từng thẻ.
+            for w, sch in ((360, 'light'), (384, 'light'), (390, 'light'), (390, 'dark')):
+                ctx, pg, errs = await page(w, 800, sch, True)
+                await go(pg, f'{base}#bai-{L["id"]}')
+                seen = 0
+                for i in range(30):
+                    await open_all(pg, SLIDE)
+                    tag = f'{L["id"]} {w}px {sch} thẻ {i + 1}'
+                    m, clip, small, hs = await measure(pg, SLIDE)
+                    judge(tag, m, clip, small, hs, typo=False)  # D12 đo ở Trang dài (cùng chữ); thẻ có thêm nút điều hướng
+                    stats['trạng thái'] += 1; stats['min'] = min(stats['min'], m['min']); stats['nút cắt'] += len(clip); seen += 1
+                    prog = await pg.evaluate("(document.querySelector('[aria-label^=\"Thẻ \"]')||{getAttribute:()=>''}).getAttribute('aria-label')")
+                    mm = re.match(r'Thẻ (\d+) trên (\d+)', prog)
+                    if not mm or mm.group(1) == mm.group(2): break
+                    await pg.keyboard.press('ArrowRight'); await pg.wait_for_timeout(450)
+                if errs: F(f'{L["id"]} {w}px {sch}: lỗi console {errs[:2]}')
+                await ctx.close()
+        # Bản đồ học + Nhật ký: lỗi console, cuộn ngang, chữ nút bị cắt
+        for hsh in ('ban-do', 'nhat-ky'):
+            for w, touch in ((1200, False), (360, True), (390, True)):
+                for sch in ('light', 'dark'):
+                    ctx, pg, errs = await page(w, 800, sch, touch)
+                    await go(pg, f'{base}#{hsh}')
+                    tag = f'#{hsh} {w}px {sch}'
+                    m, clip, small, hs = await measure(pg, 'main'); judge(tag, m, clip, small, hs, typo=False, lesson=False)
+                    stats['trạng thái'] += 1; stats['nút cắt'] += len(clip)
+                    if errs: F(f'{tag}: lỗi console {errs[:2]}')
+                    await ctx.close()
+        await b.close()
+        print(f'D7 bản Mantine: đo {stats["trạng thái"]} trạng thái (7 bài × 1200px sáng/tối + 360/384/390px từng thẻ + Bản đồ, Nhật ký) · chữ nhỏ nhất trong bài {stats["min"]:.1f}px · chữ nút bị cắt {stats["nút cắt"]}')
+
 done = False
 port = free_port()
-srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(port), '--bind', '127.0.0.1'], cwd=SITE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(port), '--bind', '127.0.0.1'], cwd=SITE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)  # không để PIPE: không ai đọc, đầy bộ đệm thì server treo (bản Mantine nhiều request, CPB-102 đợt 2)
 try:
     for _ in range(50):
         try: urllib.request.urlopen(f'http://127.0.0.1:{port}/data.json', timeout=1); break
         except Exception: time.sleep(0.1)
     else: raise RuntimeError('server thử không lên')
-    asyncio.run(render(port)); done = True
+    asyncio.run(render_mantine(port) if MANTINE else render(port)); done = True
 except Exception as e:
     print(f'Lỗi phần hiển thị: {type(e).__name__}: {e}')
 finally:

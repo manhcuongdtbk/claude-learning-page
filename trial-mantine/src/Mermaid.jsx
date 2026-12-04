@@ -3,7 +3,7 @@ import { Box, Skeleton, Text, useComputedColorScheme, useMantineTheme } from '@m
 import { useElementSize } from '@mantine/hooks';
 
 // Hình "Xem cả N bước" viết bằng chữ Mermaid (seq21 ở đây, 6 bài còn lại ở figs.jsx SEQS). Mermaid cài bằng npm, đóng gói vào bản build, chỉ tải khi hình được mở.
-const SEQ21 = `sequenceDiagram
+export const SEQ21 = `sequenceDiagram
   participant B as Bạn
   participant H as Harness
   participant M as Model

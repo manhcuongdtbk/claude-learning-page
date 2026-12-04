@@ -7,6 +7,7 @@ permissions:
   contents: read
 jobs:
   check:
+    name: Trang cũ (site)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -20,3 +21,36 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Chạy check.py (FAIL = không đăng)
         run: python check.py site
+  mantine:
+    # Bản React + Mantine (CPB-102 đợt 2): build → check.py trên bản build → Storybook + axe từng story
+    name: Bản Mantine (trial-mantine)
+    if: hashFiles('trial-mantine/package-lock.json') != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: trial-mantine
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: trial-mantine/package-lock.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Cài gói npm
+        run: npm ci --no-audit --no-fund
+      - name: Cài Playwright + Chromium
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Build trang (chép site/data.json vào bản build)
+        run: npm run build
+      - name: Chạy check.py trên bản build (FAIL = không đăng)
+        run: python ../check.py dist
+      - name: Build Storybook
+        run: npm run build-storybook
+      - name: axe trên mọi story (sáng + tối)
+        run: python scripts/sb_axe.py
