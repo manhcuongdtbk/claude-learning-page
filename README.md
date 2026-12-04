@@ -1,4 +1,4 @@
-# claude-learning-page
+# claude-playbook-learning-page
 
 Code và quy trình của trang học **"Hướng dẫn dùng Claude"** — trang tiếng Việt giải thích cách dùng Claude cho người mới dùng AI: mỗi bài có sơ đồ bấm từng bước, thuật ngữ kèm bản dịch, quiz tình huống và nguồn chính thức có ngày kiểm.
 
