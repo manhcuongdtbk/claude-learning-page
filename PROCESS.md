@@ -87,7 +87,7 @@ Mục đích: mỗi chat có 1 **coordinator** (main agent) điều phối, vi�
 | Vai (label Jira) | Làm gì · được sửa gì | Model · effort mặc định |
 |---|---|---|
 | Chủ trang | Duyệt tiêu chí, chọn wireframe, góp ý, nhắn "xong" | — |
-| Coordinator (main agent) | Kế hoạch, giao việc, quyết định trong phạm vi đã duyệt, báo cáo. Không tự viết code/thiết kế (trừ sửa ≤ 1 dòng) | Model của chat, chủ trang chọn khi mở chat |
+| Coordinator (main agent) | Kế hoạch, giao việc, quyết định trong phạm vi đã duyệt, báo cáo. Không tự viết code/thiết kế (trừ sửa ≤ 1 dòng) | Opus 5.5 · high (chủ trang chọn 04/12: ít vấn đề hơn medium); chủ trang đặt khi mở chat |
 | Developer `role-developer` | Sửa code, story, script trong `trial-mantine/`. Không đổi tiêu chí | Opus · medium |
 | UI designer `role-ui-designer` | Review trước/sau, wireframe 390px + 1200px. Không sửa code | Opus · medium |
 | Instructional designer `role-instructional-designer` | Thứ tự bài, mục tiêu, quiz, D14–D15. Sửa dữ liệu bài, coordinator duyệt | Opus · medium |
