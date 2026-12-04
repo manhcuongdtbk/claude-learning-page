@@ -25,7 +25,7 @@ jobs:
     # Bản React + Mantine (CPB-102 đợt 2): build → check.py trên bản build → Storybook + axe từng story
     name: Bản Mantine (trial-mantine)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     defaults:
       run:
         working-directory: trial-mantine

@@ -45,15 +45,15 @@ export function ListTo({ list, res, sub }) {
     </Paper>);
 }
 
-/* Chuỗi hộp + mũi tên (hộp Actor, mũi tên Arrow của hình luồng 2.1). '>' một chiều, '<>' hai chiều. Ô "cũ" (dim) = nền xám, chữ thường:
-   không dùng mờ (opacity) hay chữ dimmed vì tương phản < 4,5:1 (axe, CPB-102 đợt 2); không dùng nét đứt (D8: nét đứt chỉ cho vòng lặp).
+/* Chuỗi hộp + mũi tên (hộp Actor, mũi tên Arrow của hình luồng 2.1). '>' một chiều, '<>' hai chiều. Ô "cũ" (dim) = ô mờ theo D8: chữ dimmed trên nền thường
+   (không dùng opacity, không tô nền xám: tương phản < 4,5:1, axe CPB-102 đợt 2; không dùng nét đứt: D8 để nét đứt cho vòng lặp).
    Khung hẹp (< 300px, hoặc < 420px mà nhiều hơn 3 hộp) thì xếp dọc. */
 export function Chain({ nodes, note, label }) {
   const { ref, width } = useElementSize(); const n = nodes.filter(x => typeof x !== 'string').length;
   const v = width > 0 && (width < 300 || (n > 3 && width < 420));
   const els = nodes.map((x, i) => typeof x === 'string'
     ? <Box key={i} flex="none">{x === '<>' ? <Center>{v ? <IconArrowsUpDown size={22} color={DIM} aria-hidden /> : <IconArrowsLeftRight size={22} color={DIM} aria-hidden />}</Center> : <Arrow fwd vertical={v} />}</Box>
-    : <Actor key={i} on={x.on} ta="center" flex={1} miw={0} bg={x.dim ? 'var(--mantine-color-default-hover)' : undefined}><Sm>{x.t}</Sm>{x.sub && <Sm c="dimmed">{x.sub}</Sm>}</Actor>);
+    : <Actor key={i} on={x.on} ta="center" flex={1} miw={0} ><Sm c={x.dim ? 'dimmed' : undefined}>{x.t}</Sm>{x.sub && <Sm c="dimmed">{x.sub}</Sm>}</Actor>);
   return (
     <Paper withBorder p="sm" radius="md" ref={ref} aria-label={label}>
       {v ? <Stack gap={6}>{els}</Stack> : <Group gap={6} wrap="nowrap" align="center">{els}</Group>}

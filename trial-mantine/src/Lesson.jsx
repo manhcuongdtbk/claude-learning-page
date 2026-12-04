@@ -31,12 +31,12 @@ export function Flow({ L, G, D }) {
         <Stack gap="sm">
           <Title order={2} mt={0} mb={0} data-toc id="phan-flow">{L.flowTitle}</Title>
           {actorFlowFits(L) || !D ? <ActorFlow hl={f.hl} /> : FLOWS[L.flowFig] ? <FlowFig name={L.flowFig} hl={f.hl} /> : <LegacyFig svg={D.figs[L.flowFig]} hl={f.hl} flow />}
-          {/* chữ nút cỡ md cả trên máy cảm ứng (nút vẫn cao cỡ lg): cỡ lg cắt chữ "Bước trước" ở 390px (05/12, CPB-102) */}
+          {/* chữ nút cỡ md cả trên máy cảm ứng (nút vẫn cao cỡ lg): cỡ lg cắt chữ "Bước trước" ở 390px (05/12, CPB-102); điện thoại dọc thêm lề trong nhỏ (px sm): font trên máy chạy CI vẫn cắt 3px ở 360px (CPB-102 đợt 2) */}
           {/* 2 nút chia đôi ngay dưới hình: vị trí không đổi theo độ dài chữ của bước; bước cuối nút phải thành "Xem lại" */}
           <Group grow gap="xs">
-            <Button variant="default" size={bs} fz="md" disabled={i === 0} leftSection={ic && <IconChevronLeft size={16} />} onClick={() => setI(i - 1)}>Bước trước</Button>
-            {i < n - 1 ? <Button variant="default" size={bs} fz="md" rightSection={ic && <IconChevronRight size={16} />} onClick={() => setI(i + 1)}>Bước sau</Button>
-              : <Button variant="default" size={bs} fz="md" leftSection={ic && <IconRotate size={16} />} onClick={() => setI(0)} aria-label="Xem lại từ bước 1">Xem lại</Button>}
+            <Button variant="default" size={bs} fz="md" px={ic ? undefined : 'sm'} disabled={i === 0} leftSection={ic && <IconChevronLeft size={16} />} onClick={() => setI(i - 1)}>Bước trước</Button>
+            {i < n - 1 ? <Button variant="default" size={bs} fz="md" px={ic ? undefined : 'sm'} rightSection={ic && <IconChevronRight size={16} />} onClick={() => setI(i + 1)}>Bước sau</Button>
+              : <Button variant="default" size={bs} fz="md" px={ic ? undefined : 'sm'} leftSection={ic && <IconRotate size={16} />} onClick={() => setI(0)} aria-label="Xem lại từ bước 1">Xem lại</Button>}
           </Group>
           <Box aria-live="polite" bg="var(--mantine-color-default-hover)" p="sm" bdrs="sm" mih={{ base: 200, xs: 124 }}>
             <Text size="sm" fw={500}>Bước {i + 1}/{n} · {f.who}</Text>

@@ -31,6 +31,7 @@ def mermaid_plain(code):  # chỉ giữ chữ người đọc thấy: tên ngư�
         ln = ln.strip()
         m = re.match(r'participant \w+ as (.+)', ln) or re.match(r'[\w]+\s*-?-?>>?\+?-?\s*[\w]+\s*:\s*(.+)', ln) or re.match(r'(?:loop|alt|else|opt)\s+(.+)', ln) or re.match(r'Note (?:over|left of|right of) [^:]+:\s*(.+)', ln)
         if m: out.append(m.group(1))
+        elif re.search(r'-[->)x]|^(actor|participant|rect|par|and|critical|break)\b', ln): F(f'figs-text: dòng Mermaid không đọc được chữ (D1 sẽ bỏ sót): {ln[:60]}')
     return '\n'.join(out)
 def fig_has(k): return k in FT or k in FIGS
 def fig_text(k):
@@ -223,9 +224,9 @@ MQ_TEXT = """(root)=>{const out={min:99,minAt:'',bold:0,all:0,sizes:new Set()};c
     let fs=parseFloat(getComputedStyle(e).fontSize);const svg=e.closest('svg');if(svg){const m=e.getScreenCTM&&e.getScreenCTM();if(m)fs*=m.a;}
     const r=e.getBoundingClientRect();if(!r.width)continue; if(fs<out.min){out.min=fs;out.minAt=t.slice(0,30);}
     if(!svg){const cs=getComputedStyle(e);out.all+=t.length;if(+cs.fontWeight>=600&&!e.closest('.mantine-Title-root,.mantine-InputWrapper-label'))out.bold+=t.length;out.sizes.add(Math.round(fs));}}
-  return {min:out.min,minAt:out.minAt,pct:out.all?Math.round(out.bold*100/out.all):0,sizes:[...out.sizes].sort((a,b)=>a-b)}}"""
+  return {min:out.min,minAt:out.minAt,pct:out.all?out.bold*100/out.all:0,sizes:[...out.sizes].sort((a,b)=>a-b)}}"""
 MQ_CLIP = """(root)=>[...root.querySelectorAll('button,a.mantine-Button-root,[role=button],[role=tab],[role=radio]')].filter(b=>!b.closest('[inert],[aria-hidden=true]')&&b.getBoundingClientRect().width>0)
-  .flatMap(b=>[b,...b.querySelectorAll('*')].filter(e=>{const cs=getComputedStyle(e);return !e.closest('.mantine-VisuallyHidden-root')&&e.clientWidth>1&&e.scrollWidth>e.clientWidth+1&&(cs.overflowX!=='visible'||cs.textOverflow==='ellipsis')}).slice(0,1)
+  .flatMap(b=>[b,...b.querySelectorAll('*')].filter(e=>{const cs=getComputedStyle(e);return !e.closest('.mantine-VisuallyHidden-root')&&e.clientWidth>1&&((e.scrollWidth>e.clientWidth+1&&(cs.overflowX!=='visible'||cs.textOverflow==='ellipsis'))||(e.clientHeight>1&&e.scrollHeight>e.clientHeight+1&&cs.overflowY!=='visible'))}).slice(0,1)
   .map(e=>`"${(b.getAttribute('aria-label')||b.textContent).trim().slice(0,24)}" (chữ ${e.scrollWidth}px, chỗ ${e.clientWidth}px)`))"""
 MQ_SMALL = """(root)=>[...root.querySelectorAll('button,[role=button],a[href],input,[role=radio],[role=tab]')].filter(e=>{const b=e.getBoundingClientRect();if(!b.width||!b.height)return false;
   if(e.closest('[inert],[aria-hidden=true]'))return false; if(e.tagName==='A'&&e.closest('p,li,.mantine-Text-root'))return false; if(e.type==='radio'||e.type==='checkbox')return false;
@@ -251,11 +252,15 @@ async def render_mantine(port):
             if m['min'] < 12: (F if lesson else W)(f'{tag}: chữ nhỏ nhất {m["min"]:.1f}px (< 12) ở "{m["minAt"]}"')  # D7 chỉ chốt cho bài học; màn khác báo WARN
             if clip: F(f'{tag}: chữ nút bị cắt {clip[:3]}')
             if small: F(f'{tag}: nút nhỏ hơn 24px {small[:3]}')
-            if typo and m['pct'] > MAX_BOLD: F(f'{tag}: chữ đậm ngoài tiêu đề, câu hỏi quiz {m["pct"]}% (> {MAX_BOLD}%)')
+            if typo and m['pct'] > MAX_BOLD: F(f'{tag}: chữ đậm ngoài tiêu đề, câu hỏi quiz {m["pct"]:.1f}% (> {MAX_BOLD}%)')
             if typo and len(m['sizes']) > MAX_SIZES: F(f'{tag}: {len(m["sizes"])} cỡ chữ {m["sizes"]} (> {MAX_SIZES})')
-        async def go(pg, url):  # chờ DOM rồi chờ React vẽ
-            await pg.goto(url, wait_until='domcontentloaded'); await pg.wait_for_timeout(1000)
-        async def flow_axe(pg, tag):  # axe trên hình luồng ở từng bước: phần sáng đổi màu nền nên tương phản đổi theo bước
+        async def go(pg, url, ready='main h1, main h2'):  # chờ DOM, chờ tới khi thấy tiêu đề (bài/màn đã vẽ); không thấy trong 15 giây → FAIL
+            await pg.goto(url, wait_until='domcontentloaded')
+            try: await pg.wait_for_selector(ready, state='attached', timeout=15000)
+            except Exception: F(f'{url.split("#")[-1]}: trang không vẽ xong trong 15 giây (không thấy {ready}) — phần đo của trạng thái này không tin được')
+            await pg.wait_for_timeout(600)
+        async def flow_axe(pg, tag, L):  # axe trên hình luồng ở từng bước: phần sáng đổi màu nền nên tương phản đổi theo bước
+            if L.get('flow') and not await pg.query_selector('main [aria-label^="Sơ đồ"]'): F(f'{tag}: bài có flow mà không thấy hình luồng'); return
             for k in range(12):
                 bad = await pg.evaluate("(async()=>{const f=document.querySelector('[aria-label^=\"Sơ đồ\"]');if(!f)return [];const r=await axe.run(f.closest('.mantine-Paper-root')||f,{runOnly:['color-contrast']});return r.violations.flatMap(v=>v.nodes.map(n=>n.target.join(' ').slice(-40)))})()")
                 if bad: F(f'{tag} hình luồng bước {k + 1}: axe color-contrast {bad[:2]}')
@@ -273,52 +278,83 @@ async def render_mantine(port):
                 if not n: break
                 await pg.wait_for_timeout(300)
             if await pg.query_selector(scope + ' .mermaid-box, ' + scope + ' svg[id^=mermaid]') is not None: await pg.wait_for_timeout(500)
-        stats = {'trạng thái': 0, 'min': 99, 'nút cắt': 0}
-        for L in ready:
-            # Máy tính 1200px, Trang dài: mở hết, đo cả trang + axe
-            for sch in ('light', 'dark'):
-                ctx, pg, errs = await page(1200, 900, sch, False)
-                await go(pg, f'{base}#bai-{L["id"]}')
-                await open_all(pg, 'main'); await pg.wait_for_timeout(600)
-                tag = f'{L["id"]} 1200px {sch}'
-                m, clip, small, hs = await measure(pg, 'main'); judge(tag, m, clip, small, hs)
-                stats['trạng thái'] += 1; stats['min'] = min(stats['min'], m['min']); stats['nút cắt'] += len(clip)
-                await pg.add_script_tag(content=axe_js)
+        stats = {'trạng thái': 0, 'min': 99, 'nút cắt': 0, 'thẻ thiếu': 0}
+        async def desktop(L, w, h, sch):  # máy tính, kiểu Trang dài: mở hết, đo cả trang + axe (+ axe sau khi chấm quiz) + axe từng bước hình luồng
+            ctx, pg, errs = await page(w, h, sch, False)
+            await go(pg, f'{base}#bai-{L["id"]}')
+            await open_all(pg, 'main'); await pg.wait_for_timeout(600)
+            tag = f'{L["id"]} {w}px {sch}'
+            m, clip, small, hs = await measure(pg, 'main'); judge(tag, m, clip, small, hs)
+            stats['trạng thái'] += 1; stats['min'] = min(stats['min'], m['min']); stats['nút cắt'] += len(clip)
+            await pg.add_script_tag(content=axe_js)
+            ax = await pg.evaluate("axe.run(document,{resultTypes:['violations']}).then(r=>r.violations.map(v=>v.id+' ×'+v.nodes.length))")
+            if ax: F(f'{tag}: axe {ax[:4]}')
+            # chấm quiz (chọn lựa chọn đầu mỗi câu) để axe thấy cả hộp Đúng / Chưa đúng (từ verify.py cũ)
+            await pg.evaluate("document.querySelectorAll('main [role=radiogroup]').forEach(g=>{const r=g.querySelector('[role=radio], input[type=radio]');r&&r.click()})")
+            nb = pg.locator('main button:has-text("Chấm điểm")')
+            if await nb.count():
+                await nb.first.evaluate('b=>b.click()'); await pg.wait_for_timeout(500)
                 ax = await pg.evaluate("axe.run(document,{resultTypes:['violations']}).then(r=>r.violations.map(v=>v.id+' ×'+v.nodes.length))")
-                if ax: F(f'{tag}: axe {ax[:4]}')
-                await flow_axe(pg, tag)
-                if errs: F(f'{tag}: lỗi console {errs[:2]}')
-                await ctx.close()
-            # Điện thoại cảm ứng: 360 (máy nhỏ), 384 (S23 Ultra), 390 sáng; 390 tối. Từng thẻ.
-            for w, sch in ((360, 'light'), (384, 'light'), (390, 'light'), (390, 'dark')):
-                ctx, pg, errs = await page(w, 800, sch, True)
-                await go(pg, f'{base}#bai-{L["id"]}')
-                seen = 0
-                for i in range(30):
-                    await open_all(pg, SLIDE)
-                    tag = f'{L["id"]} {w}px {sch} thẻ {i + 1}'
-                    m, clip, small, hs = await measure(pg, SLIDE)
-                    judge(tag, m, clip, small, hs, typo=False)  # D12 đo ở Trang dài (cùng chữ); thẻ có thêm nút điều hướng
-                    stats['trạng thái'] += 1; stats['min'] = min(stats['min'], m['min']); stats['nút cắt'] += len(clip); seen += 1
-                    prog = await pg.evaluate("(document.querySelector('[aria-label^=\"Thẻ \"]')||{getAttribute:()=>''}).getAttribute('aria-label')")
-                    mm = re.match(r'Thẻ (\d+) trên (\d+)', prog)
-                    if not mm or mm.group(1) == mm.group(2): break
-                    await pg.keyboard.press('ArrowRight'); await pg.wait_for_timeout(450)
-                if errs: F(f'{L["id"]} {w}px {sch}: lỗi console {errs[:2]}')
-                await ctx.close()
-        # Bản đồ học + Nhật ký: lỗi console, cuộn ngang, chữ nút bị cắt
-        for hsh in ('ban-do', 'nhat-ky'):
-            for w, touch in ((1200, False), (360, True), (390, True)):
+                if ax: F(f'{tag} quiz đã chấm: axe {ax[:4]}')
+            else: F(f'{tag}: không thấy nút Chấm điểm')
+            await flow_axe(pg, tag, L)
+            if errs: F(f'{tag}: lỗi console {errs[:2]}')
+            await ctx.close()
+        async def cards(L, w, h, sch, foot=False):  # máy cảm ứng, kiểu Từng thẻ: đo từng thẻ; đếm thẻ đã đo = tổng thẻ
+            ctx, pg, errs = await page(w, h, sch, True)
+            await go(pg, f'{base}#bai-{L["id"]}')
+            seen, total, last = 0, None, None
+            for i in range(40):
+                await open_all(pg, SLIDE)
+                tag = f'{L["id"]} {w}x{h} {sch} thẻ {i + 1}'
+                m, clip, small, hs = await measure(pg, SLIDE)
+                judge(tag, m, clip, small, hs, typo=False)  # D12 đo ở Trang dài (cùng chữ); thẻ có thêm nút điều hướng
+                stats['trạng thái'] += 1; stats['min'] = min(stats['min'], m['min']); stats['nút cắt'] += len(clip); seen += 1
+                if foot and i == 1:  # thẻ hình luồng: chữ bước nằm trên thanh tab đáy ngay ở màn đầu (không phải cuộn), ở mọi bước (verify.py cũ chỉ in số, nay chấm PASS/FAIL)
+                    for k in range(8):
+                        ov = await pg.evaluate("(()=>{const f=document.querySelector('.mantine-AppShell-footer'),t=document.querySelector('"+SLIDE+" [aria-live=polite]');if(!f||!t)return null;scrollTo(0,0);return Math.round(t.getBoundingClientRect().bottom-f.getBoundingClientRect().top)})()")
+                        if ov is not None and ov > 0: F(f'{tag} bước {k + 1}: chữ bước thấp hơn đỉnh thanh tab đáy {ov}px ở màn đầu (phải cuộn mới đọc hết)')
+                        nb = pg.locator(SLIDE + ' button:has-text("Bước sau")')
+                        if not await nb.count(): break
+                        await nb.first.evaluate('b=>b.click()'); await pg.wait_for_timeout(200)
+                prog = await pg.evaluate("(document.querySelector('[aria-label^=\"Thẻ \"]')||{getAttribute:()=>''}).getAttribute('aria-label')")
+                mm = re.match(r'Thẻ (\d+) trên (\d+)', prog or '')
+                if not mm: F(f'{tag}: không đọc được thanh tiến độ "Thẻ x trên y"'); break
+                total = int(mm.group(2))
+                if mm.group(1) == last: F(f'{tag}: bấm sang thẻ sau mà thẻ không đổi'); break
+                last = mm.group(1)
+                if mm.group(1) == mm.group(2): break
+                await pg.keyboard.press('ArrowRight'); await pg.wait_for_timeout(450)
+            if total and seen != total: F(f'{L["id"]} {w}x{h} {sch}: đo {seen}/{total} thẻ'); stats['thẻ thiếu'] += total - seen
+            if errs: F(f'{L["id"]} {w}x{h} {sch}: lỗi console {errs[:2]}')
+            await ctx.close()
+        for L in ready:
+            for sch in ('light', 'dark'): await desktop(L, 1200, 900, sch)
+            # điện thoại: 360 (máy nhỏ), 384 (S23 Ultra), 390 sáng; 390 tối
+            for w, sch in ((360, 'light'), (384, 'light'), (390, 'light'), (390, 'dark')): await cards(L, w, 800, sch, foot=(w == 384))
+        # Các cỡ màn còn lại của thiết bị thật (như scripts/verify.py cũ): chỉ bài 2.1 (bài mẫu), sáng + tối
+        L21 = next((x for x in ready if x['id'] == 'giao-viec'), ready[0])
+        for sch in ('light', 'dark'):
+            for w, h in ((640, 841), (790, 235), (1024, 457)): await cards(L21, w, h, sch, foot=(w == 640))
+            for w, h in ((1512, 727), (2560, 1187)): await desktop(L21, w, h, sch)
+        # Bản đồ học (3 kiểu: now, a, b) + Nhật ký: lỗi console, cuộn ngang, nút cắt chữ; chữ < 12px chỉ WARN
+        for hsh, ms in (('ban-do', 'now'), ('ban-do', 'a'), ('ban-do', 'b'), ('nhat-ky', None)):
+            for w, h, touch in ((1200, 800, False), (2560, 1187, False), (360, 800, True), (390, 800, True), (790, 235, True)):
                 for sch in ('light', 'dark'):
-                    ctx, pg, errs = await page(w, 800, sch, touch)
+                    ctx, pg, errs = await page(w, h, sch, touch)
+                    if ms: await pg.add_init_script(f"try{{localStorage.setItem('hoc-claude-v1',JSON.stringify({{...JSON.parse(localStorage.getItem('hoc-claude-v1')||'{{}}'),mapStyle:'{ms}'}}))}}catch(e){{}}")
                     await go(pg, f'{base}#{hsh}')
-                    tag = f'#{hsh} {w}px {sch}'
+                    tag = f'#{hsh}{" kiểu " + ms if ms else ""} {w}x{h} {sch}'
                     m, clip, small, hs = await measure(pg, 'main'); judge(tag, m, clip, small, hs, typo=False, lesson=False)
                     stats['trạng thái'] += 1; stats['nút cắt'] += len(clip)
+                    if ms == 'now' and w == 1200:
+                        await pg.add_script_tag(content=axe_js)
+                        ax = await pg.evaluate("axe.run(document,{resultTypes:['violations']}).then(r=>r.violations.map(v=>v.id+' ×'+v.nodes.length))")
+                        if ax: F(f'{tag}: axe {ax[:4]}')
                     if errs: F(f'{tag}: lỗi console {errs[:2]}')
                     await ctx.close()
         await b.close()
-        print(f'D7 bản Mantine: đo {stats["trạng thái"]} trạng thái (7 bài × 1200px sáng/tối + 360/384/390px từng thẻ + Bản đồ, Nhật ký) · chữ nhỏ nhất trong bài {stats["min"]:.1f}px · chữ nút bị cắt {stats["nút cắt"]}')
+        print(f'D7 bản Mantine: đo {stats["trạng thái"]} trạng thái (7 bài × 1200px sáng/tối + 360/384/390px từng thẻ; bài 2.1 thêm 640, 790×235, 1024×457, 1512, 2560px; Bản đồ 3 kiểu + Nhật ký) · thẻ chưa đo {stats["thẻ thiếu"]} · chữ nhỏ nhất trong bài {stats["min"]:.1f}px · chữ nút bị cắt {stats["nút cắt"]}')
 
 done = False
 port = free_port()
