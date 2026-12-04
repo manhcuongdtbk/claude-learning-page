@@ -1,4 +1,4 @@
 // Sinh từ names.js bằng gen.mjs, đừng sửa tay
 import { R } from './renders.jsx';
-export default { title: "Bài học/Tiêu đề và chữ bài · Title + Typography", parameters: { layout: "padded", docs: { description: { component: "**tiêu đề và chữ bài** · Mantine: `Title + Typography` · Chỗ xuất hiện: mọi phần của bài · Code: `Lesson.jsx Part`" } } } };
-export const S0 = { name: "Mở đầu bài", render: R.title[0].render };
+export default { title: "Bài học/Tiêu đề bài và tiêu đề phần · Title", parameters: { layout: "padded", docs: { description: { component: "**tiêu đề bài và tiêu đề phần** · Mantine: `Title` · Chỗ xuất hiện: đầu bài (cấp 1), đầu mỗi phần (cấp 2) · Code: `Lesson.jsx Part`" } } } };
+export const S0 = { name: "Viền đỏ là tiêu đề", render: R.title[0].render };

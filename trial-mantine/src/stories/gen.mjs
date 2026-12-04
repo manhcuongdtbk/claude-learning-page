@@ -2,13 +2,15 @@
 import { writeFileSync, readFileSync, readdirSync, unlinkSync } from 'node:fs';
 import { NAMES } from './names.mjs';
 const GROUP = { table: 'Giới thiệu', appshell: 'Khung trang', header: 'Khung trang', navbar: 'Khung trang', rail: 'Khung trang', aside: 'Khung trang', footer: 'Khung trang', navlink: 'Khung trang', toc: 'Khung trang', segmented: 'Khung trang',
-  title: 'Bài học', goal: 'Bài học', datalist: 'Bài học', term: 'Bài học', label: 'Bài học', accordion: 'Bài học', progress: 'Bài học', carousel: 'Bài học', cardnav: 'Bài học',
+  title: 'Bài học', typography: 'Bài học', goal: 'Bài học', datalist: 'Bài học', term: 'Bài học', label: 'Bài học', accordion: 'Bài học', progress: 'Bài học', carousel: 'Bài học', cardnav: 'Bài học',
   flow: 'Hình', actorflow: 'Hình', mermaid: 'Hình', compare: 'Hình', checks: 'Hình', template: 'Hình',
   quiz: 'Tự kiểm tra', alert: 'Tự kiểm tra', checkbox: 'Tự kiểm tra',
-  continue: 'Bản đồ học', timeline: 'Bản đồ học', mapgrid: 'Bản đồ học', maptiers: 'Bản đồ học', cell: 'Bản đồ học',
+  continue: 'Bản đồ học', maptiers: 'Bản đồ học', cell: 'Bản đồ học',
   drawerhelp: 'Ngăn và ô tìm', drawerask: 'Ngăn và ô tìm', spotlight: 'Ngăn và ô tìm', termcard: 'Ngăn và ô tìm' };
 const ORDER = ['Giới thiệu', 'Khung trang', 'Bài học', 'Hình', 'Tự kiểm tra', 'Bản đồ học', 'Ngăn và ô tìm'];
-const FULL = new Set(['appshell', 'header', 'navbar', 'aside', 'spotlight', 'toc']); // vẽ cả trang: cần khung toàn màn
+// cỡ màn mặc định khi mở story (tên trong .storybook/preview.jsx): phần chỉ có ở 1 loại màn
+const VIEW = { header: 'mac14', navbar: 'mac14', aside: 'mac14', toc: 'mac14', footer: 's23u', rail: 's23u-ngang', carousel: 's23u', cardnav: 's23u' };
+const FULL = new Set(['appshell', 'header', 'navbar', 'aside', 'spotlight', 'toc', 'footer', 'rail']); // vẽ cả trang: cần khung toàn màn
 // tên story lấy thẳng từ renders.jsx: mỗi khoá "  k: [" rồi các name: '...'
 const R = {}; let cur = null;
 for (const line of readFileSync('src/stories/renders.jsx', 'utf8').split('\n')) {
@@ -24,7 +26,7 @@ for (const [k, [m, vi, where, code]] of Object.entries(NAMES)) {
   const gi = ORDER.indexOf(GROUP[k]), ii = Object.keys(NAMES).indexOf(k);
   writeFileSync(`src/stories/${String(gi).padStart(2, '0')}-${String(ii).padStart(2, '0')}-${k}.stories.jsx`, `// Sinh từ names.js bằng gen.mjs, đừng sửa tay
 import { R } from './renders.jsx';
-export default { title: ${JSON.stringify(`${GROUP[k]}/${vi[0].toUpperCase() + vi.slice(1)} · ${m}`.replace(/ \/ /g, ' – ').replace(/(.+?\/.+)\//, '$1 – '))}, parameters: { layout: ${JSON.stringify(FULL.has(k) ? 'fullscreen' : 'padded')}, docs: { description: { component: ${JSON.stringify(desc)} } } } };
+export default { title: ${JSON.stringify(`${GROUP[k]}/${vi[0].toUpperCase() + vi.slice(1)} · ${m}`.replace(/ \/ /g, ' – ').replace(/(.+?\/.+)\//, '$1 – '))}, ${VIEW[k] ? `globals: { viewport: { value: '${VIEW[k]}', isRotated: false } }, ` : ''}parameters: { layout: ${JSON.stringify(FULL.has(k) ? 'fullscreen' : 'padded')}, docs: { description: { component: ${JSON.stringify(desc)} } } } };
 ${body}
 `);
 }
