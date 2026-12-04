@@ -151,7 +151,7 @@ export function Part({ sl, L, D, G, st, setSt, open }) {
                 {rest.length > 0 && <List spacing="xs">{rest.map((x, i) => <List.Item key={i}><T s={x} G={G} /></List.Item>)}</List>}
               </Stack>
             </Accordion.Panel></Accordion.Item>}
-            {s.test && <Accordion.Item value="test"><Accordion.Control>Thử thế nào?</Accordion.Control><Accordion.Panel>
+            {s.test && <Accordion.Item value="test"><Accordion.Control>Thử thế nào?<VisuallyHidden> về {s.h}</VisuallyHidden></Accordion.Control><Accordion.Panel>
               <DataList withDivider orientation="vertical">
                 {[['Ngày', s.test.d], ['Thử ở đâu', s.test.where], ['Bản app', s.test.app], ['Model, effort', s.test.model], ['Giả thuyết, nguồn', s.test.why], ['Kết quả', s.test.result]].map(([a, b]) => (
                   <DataList.Item key={a}><DataList.ItemLabel>{a}</DataList.ItemLabel><DataList.ItemValue><T s={b || 'chưa ghi'} G={G} /></DataList.ItemValue></DataList.Item>))}

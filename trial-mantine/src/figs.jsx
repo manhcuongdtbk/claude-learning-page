@@ -45,14 +45,15 @@ export function ListTo({ list, res, sub }) {
     </Paper>);
 }
 
-/* Chuỗi hộp + mũi tên (hộp Actor, mũi tên Arrow của hình luồng 2.1). '>' một chiều, '<>' hai chiều.
+/* Chuỗi hộp + mũi tên (hộp Actor, mũi tên Arrow của hình luồng 2.1). '>' một chiều, '<>' hai chiều. Ô "cũ" (dim) = nền xám, chữ thường:
+   không dùng mờ (opacity) hay chữ dimmed vì tương phản < 4,5:1 (axe, CPB-102 đợt 2); không dùng nét đứt (D8: nét đứt chỉ cho vòng lặp).
    Khung hẹp (< 300px, hoặc < 420px mà nhiều hơn 3 hộp) thì xếp dọc. */
 export function Chain({ nodes, note, label }) {
   const { ref, width } = useElementSize(); const n = nodes.filter(x => typeof x !== 'string').length;
   const v = width > 0 && (width < 300 || (n > 3 && width < 420));
   const els = nodes.map((x, i) => typeof x === 'string'
     ? <Box key={i} flex="none">{x === '<>' ? <Center>{v ? <IconArrowsUpDown size={22} color={DIM} aria-hidden /> : <IconArrowsLeftRight size={22} color={DIM} aria-hidden />}</Center> : <Arrow fwd vertical={v} />}</Box>
-    : <Actor key={i} on={x.on} ta="center" flex={1} miw={0} style={x.dim ? { opacity: 0.55 } : undefined}><Sm>{x.t}</Sm>{x.sub && <Sm c="dimmed">{x.sub}</Sm>}</Actor>);
+    : <Actor key={i} on={x.on} ta="center" flex={1} miw={0} bg={x.dim ? 'var(--mantine-color-default-hover)' : undefined}><Sm>{x.t}</Sm>{x.sub && <Sm c="dimmed">{x.sub}</Sm>}</Actor>);
   return (
     <Paper withBorder p="sm" radius="md" ref={ref} aria-label={label}>
       {v ? <Stack gap={6}>{els}</Stack> : <Group gap={6} wrap="nowrap" align="center">{els}</Group>}
@@ -68,7 +69,7 @@ export function Nest({ outer, inner, note }) {
       <SimpleGrid cols={inner.length} spacing={6}>
         {inner.map(x => <Actor key={x.t} ta="center" miw={0}><Sm>{x.t}</Sm>{x.sub && <Sm c="dimmed">{x.sub}</Sm>}</Actor>)}
       </SimpleGrid>
-      {note && <Sm c="dimmed" ta="center" mt={6}>{note}</Sm>}
+      {note && <Sm ta="center" mt={6}>{note}</Sm>}{/* không dùng dimmed: trên nền xanh nhạt chỉ đạt 3,99:1 (axe, CPB-102 đợt 2) */}
     </Actor>);
 }
 
@@ -148,7 +149,7 @@ export function FlowFig({ name, hl }) {
         <Sm ta="center">Harness</Sm>
         {F.ctx && (
           <Paper withBorder p={6} radius="md" bg={h.has('ctx') ? 'var(--mantine-primary-color-light)' : undefined}>
-            <Text size="sm" c="dimmed" ta="center" mb={4}>context gửi model</Text>
+            <Text size="sm" c={h.has('ctx') ? undefined : 'dimmed'} ta="center" mb={4}>context gửi model</Text>
             <SimpleGrid cols={width > 0 && width < 420 ? 1 : 2} spacing={4}>
               {F.ctx.map(([t, k]) => <Actor key={t} on={k && h.has(k)} p={4} ta="center" miw={0}><Text size="sm">{t}</Text></Actor>)}
             </SimpleGrid>
@@ -161,7 +162,7 @@ export function FlowFig({ name, hl }) {
   const ar = (f, b) => <Box flex="none"><Arrow fwd={h.has(f)} back={b && h.has(b)} vertical={v} /></Box>;
   let body;
   if (F.share) {
-    const art = <Actor on={h.has('art')} ta="center" flex={1} miw={0}><Sm>Artifact</Sm><Text size="sm" c={h.has('a3') ? 'var(--mantine-primary-color-filled)' : 'dimmed'} fw={h.has('a3') ? 500 : 400}>Bạn bấm Share</Text></Actor>;
+    const art = <Actor on={h.has('art')} ta="center" flex={1} miw={0}><Sm>Artifact</Sm><Text size="sm" c={h.has('a3') || h.has('art') ? undefined : 'dimmed'} fw={h.has('a3') ? 500 : 400}>Bạn bấm Share</Text></Actor>;
     const view = <Actor on={h.has('view')} ta="center" flex={1} miw={0}><Sm>Người xem</Sm></Actor>;
     const sa = (a, b) => <Box flex="none"><Arrow fwd={h.has(a) || h.has(b)} /></Box>; // 3.1b: a5 cùng chiều a1, a6 cùng chiều a4 (như hình SVG cũ)
     const row2 = <Group gap={6} wrap="nowrap" align="center">{art}{sa('a4', 'a6')}{view}</Group>;
@@ -180,7 +181,7 @@ export function FlowFig({ name, hl }) {
   return (
     <Stack gap={6} ref={ref} aria-label="Sơ đồ các bước; phần sáng là phần của bước đang xem">
       {body}
-      {F.loop && <Group gap={6} justify="center" c={h.has('loop') ? 'var(--mantine-primary-color-filled)' : 'dimmed'}><IconRepeat size={16} aria-hidden /><Text size="sm" fw={h.has('loop') ? 500 : 400}>{F.loop}</Text></Group>}
+      {F.loop && <Group gap={6} justify="center" c={h.has('loop') ? undefined : 'dimmed'}>{/* chữ sáng dùng màu chữ thường + đậm vừa: màu nhấn trên nền tối chỉ 3,09:1 (axe, CPB-102 đợt 2) */}<IconRepeat size={16} color={h.has('loop') ? 'var(--mantine-primary-color-filled)' : undefined} aria-hidden /><Text size="sm" fw={h.has('loop') ? 500 : 400}>{F.loop}</Text></Group>}
       {F.other && <Actor on={h.has('other')} p={6}><Group gap={6} justify="center" wrap="nowrap"><IconX size={16} color="var(--mantine-color-red-filled)" aria-hidden /><Sm c={h.has('other') ? undefined : 'dimmed'}>{F.other}</Sm></Group></Actor>}
       {F.lim && <Actor on={h.has('lim')} p={6}><Sm ta="center">{F.lim}</Sm></Actor>}
     </Stack>);
