@@ -9,8 +9,9 @@ import { T, Label, ActorFlow, FIGS, sig, termsOf, useTouch } from './lib.jsx';
 import { useMediaQuery } from '@mantine/hooks';
 const useNarrow = () => useMediaQuery('(max-width: 48em)', false, { getInitialValueInEffect: false }); // màn hẹp: phone dọc
 import Mermaid from './Mermaid.jsx'; // tự tải thư viện mermaid khi hình được mở
-/* Chữ dài: tối đa ~80 ký tự/dòng cho dễ đọc */
-const READ = 680;
+/* 1 cột đọc duy nhất, căn giữa (designer CPB-104, A1): chữ, hình, thanh tiến độ và nút cùng 1 bề rộng.
+   680px chữ ≈ 80 ký tự/dòng; Container cộng 2 × 16px lề. */
+const READ = 680; const COL = READ + 32;
 
 /* Danh sách phần của 1 bài: Mở đầu → Các bước → mỗi ý 1 phần → Tự kiểm tra */
 export function slidesOf(L) {
@@ -18,20 +19,26 @@ export function slidesOf(L) {
     ...L.sections.map((s, i) => ({ k: 'sec' + i, t: s.h, s })), { k: 'quiz', t: 'Tự kiểm tra' }];
 }
 
-function Flow({ L, G }) {
+/* Hình luồng: tiêu đề, sơ đồ, 2 nút bước và chữ của bước nằm chung 1 khung (người dùng góp ý 04/12, designer A2) */
+export function Flow({ L, G }) {
   const [i, setI] = useState(0); const [acc, setAcc] = useState(null); const n = L.flow.length; const f = L.flow[i]; const bs = useTouch() ? 'lg' : 'sm';
   return (
-    <Stack gap="md">
-      <ActorFlow hl={f.hl} />
-      {/* 2 nút chia đôi ngay dưới hình: vị trí không đổi theo độ dài chữ của bước; bước cuối nút phải thành "Xem lại" */}
-      <Group grow gap="xs">
-        <Button variant="default" size={bs} disabled={i === 0} leftSection={<IconChevronLeft size={16} />} onClick={() => setI(i - 1)}>Bước trước</Button>
-        {i < n - 1 ? <Button variant="default" size={bs} rightSection={<IconChevronRight size={16} />} onClick={() => setI(i + 1)}>Bước sau</Button>
-          : <Button variant="default" size={bs} leftSection={<IconRotate size={16} />} onClick={() => setI(0)} aria-label="Xem lại từ bước 1">Xem lại</Button>}
-      </Group>
-      <Paper withBorder p="md" radius="md" mih={120} aria-live="polite">
-        <Text size="sm" c="dimmed">Bước {i + 1}/{n} · {f.who}</Text>
-        <Text mt={4}><T s={f.text} G={G} /></Text>
+    <Stack gap="sm">
+      <Paper withBorder radius="md" p="md">
+        <Stack gap="sm">
+          <Title order={2} mt={0} mb={0} data-toc id="phan-flow">{L.flowTitle}</Title>
+          <ActorFlow hl={f.hl} />
+          {/* 2 nút chia đôi ngay dưới hình: vị trí không đổi theo độ dài chữ của bước; bước cuối nút phải thành "Xem lại" */}
+          <Group grow gap="xs">
+            <Button variant="default" size={bs} disabled={i === 0} leftSection={<IconChevronLeft size={16} />} onClick={() => setI(i - 1)}>Bước trước</Button>
+            {i < n - 1 ? <Button variant="default" size={bs} rightSection={<IconChevronRight size={16} />} onClick={() => setI(i + 1)}>Bước sau</Button>
+              : <Button variant="default" size={bs} leftSection={<IconRotate size={16} />} onClick={() => setI(0)} aria-label="Xem lại từ bước 1">Xem lại</Button>}
+          </Group>
+          <Box aria-live="polite" bg="var(--mantine-color-default-hover)" p="sm" bdrs="sm" mih={{ base: 200, xs: 124 }}>
+            <Text size="sm" fw={500}>Bước {i + 1}/{n} · {f.who}</Text>
+            <Text mt={4}><T s={f.text} G={G} /></Text>
+          </Box>
+        </Stack>
       </Paper>
       <Accordion variant="separated" value={acc} onChange={setAcc}>
         <Accordion.Item value="seq">
@@ -46,7 +53,7 @@ function Flow({ L, G }) {
     </Stack>);
 }
 
-function Quiz({ L, st, setSt }) {
+export function Quiz({ L, st, setSt }) {
   const q0 = st.quiz[L.id];
   const saved = q0 && q0.sig === sig(L) && Array.isArray(q0.ans) && q0.ans.length === L.quiz.length ? q0.ans : null;
   const [ans, setAns] = useState(() => saved || L.quiz.map(() => null));
@@ -61,12 +68,12 @@ function Quiz({ L, st, setSt }) {
     <form onSubmit={grade}>
       <Stack gap="lg">
         {L.quiz.map((q, k) => (
-          <Radio.Group key={k} id={`cau-${L.id}-${k}`} label={`${k + 1}. ${q.q}`} value={ans[k] == null ? null : String(ans[k])}
+          <Radio.Group key={k} size="md" id={`cau-${L.id}-${k}`} label={`${k + 1}. ${q.q}`} value={ans[k] == null ? null : String(ans[k])}
             error={tried && ans[k] == null ? 'Chưa chọn câu này' : null} labelProps={{ mb: 'xs' }} errorProps={{ mb: 'xs' }} inputWrapperOrder={['label', 'error', 'input']}
             onChange={v => { if (graded) return; const a = [...ans]; a[k] = +v; setAns(a); }}>
             <Stack gap="xs">{q.a.map((a, j) => (
               <Radio.Card key={j} value={String(j)} radius="md" p="sm" disabled={graded}>
-                <Group wrap="nowrap" align="flex-start" gap="sm"><Radio.Indicator /><Text size="sm">{a}</Text></Group>
+                <Group wrap="nowrap" align="flex-start" gap="sm"><Radio.Indicator size="md" /><Text>{a}</Text></Group>
               </Radio.Card>))}</Stack>
             {graded && <Alert mt="xs" variant="light" color={ans[k] === q.ok ? 'green' : 'red'} title={ans[k] === q.ok ? 'Đúng' : `Chưa đúng. Đáp án: ${q.a[q.ok]}`}>{q.why}</Alert>}
           </Radio.Group>))}
@@ -78,30 +85,29 @@ function Quiz({ L, st, setSt }) {
 }
 
 /* Nội dung 1 phần. Chữ dài nằm trong Typography của Mantine; tiêu đề là Title (màu "bright", đậm 600 theo theme). */
-function Part({ sl, L, D, G, st, setSt, twoCol, open }) {
-  const narrow = useNarrow();
+export function Part({ sl, L, D, G, st, setSt, open }) {
   if (sl.k === 'intro') {
     const before = new Set(D.lessons.slice(0, D.lessons.findIndex(l => l.id === L.id)).filter(l => l.status === 'ready').flatMap(termsOf));
     const used = termsOf(L).filter(k => G[k]); const fresh = used.filter(k => !before.has(k)), seen = used.filter(k => before.has(k));
     const tier = (D.map.tiers.find(t => t.slots.some(s => s.lessons.includes(L.id))) || {}).name;
     return (
-      <Box maw={READ}><Typography>
+      <Box><Typography>
         <Text size="sm" c="dimmed" mb="xs">Bài {L.no}{tier && <> · <Anchor href="#ban-do" size="sm">{tier}</Anchor></>}</Text>
         <Title order={1} mt={0} data-toc id="phan-intro">{L.title}</Title>
         {L.goal && <Paper withBorder p="md" radius="md" mb="lg"><Group gap="xs" mb={4}><IconTarget size={18} color="var(--mantine-primary-color-filled)" /><Text fw={500}>Mục tiêu</Text></Group><Text><T s={L.goal} G={G} /></Text></Paper>}
         <p><T s={L.lead} G={G} /></p>
         {fresh.length > 0 && <>
-          <Title order={2} size="h3">Thuật ngữ mới</Title>
-          <DataList withDivider mb="lg" orientation={narrow ? 'vertical' : 'horizontal'}>{fresh.map(x => <DataList.Item key={x}><DataList.ItemLabel fw={500}>{x}</DataList.ItemLabel><DataList.ItemValue>{G[x].vi}{G[x].ex && <Text span inherit c="dimmed"> Ví dụ: {G[x].ex}</Text>}</DataList.ItemValue></DataList.Item>)}</DataList></>}
+          <Title order={2} size="h3" mb="md">Thuật ngữ mới</Title>
+          <DataList withDivider mb="lg" size="md" orientation="vertical">{fresh.map(x => <DataList.Item key={x}><DataList.ItemLabel fw={600} c="bright">{x}</DataList.ItemLabel><DataList.ItemValue>{G[x].vi}{G[x].ex && <Text size="sm" c="dimmed" mt={4}>Ví dụ: {G[x].ex}</Text>}</DataList.ItemValue></DataList.Item>)}</DataList></>}
         {seen.length > 0 && <p><Text span c="dimmed">Đã gặp ở bài trước: </Text>{seen.map((x, i) => <span key={x}>{i > 0 && ', '}<T s={`[[${x}]]`} G={G} /></span>)}</p>}
       </Typography></Box>);
   }
-  if (sl.k === 'flow') return <Box maw={READ}><Typography><Title order={2} data-toc id="phan-flow">{L.flowTitle}</Title></Typography><Flow L={L} G={G} /></Box>;
+  if (sl.k === 'flow') return <Flow L={L} G={G} />;
   if (sl.k === 'quiz') {
     const ready = D.lessons.filter(l => l.status === 'ready'); const k = ready.findIndex(l => l.id === L.id); const nx = ready[k + 1];
     return (
-      <Box maw={READ}>
-        <Typography><Title order={2} data-toc id="phan-quiz">Tự kiểm tra</Title></Typography>
+      <Box>
+        <Title order={2} mt={0} mb="md" data-toc id="phan-quiz">Tự kiểm tra</Title>
         <Quiz L={L} st={st} setSt={setSt} />
         <Paper withBorder p="md" radius="md" my="lg">
           <Checkbox size="md" label="Tôi đã học bài này" checked={!!st.done[L.id]}
@@ -114,30 +120,35 @@ function Part({ sl, L, D, G, st, setSt, twoCol, open }) {
         </Typography>
       </Box>);
   }
-  const s = sl.s; const Fig = s.fig && FIGS[s.fig]; const two = twoCol && Fig;
+  const s = sl.s; const Fig = s.fig && FIGS[s.fig];
+  /* Mẫu giao việc: 4 ví dụ đi kèm từng dòng của hình (designer A4), Chi tiết chỉ còn phần còn lại */
+  const own = (Fig && Fig.takes) ? Fig.takes(s.list || []) : []; const rest = (s.list || []).filter(x => !own.includes(x));
+  const nDetail = (s.p || []).length + rest.length;
   return (
-    <Box maw={two ? undefined : READ}>
-      <Typography><Title order={2} data-toc id={'phan-' + sl.k}>{s.h}</Title></Typography>
-      <Box mb="md"><Label k={s.label} D={D} sources={L.sources} /></Box>
-      <SimpleGrid cols={two ? 2 : 1} spacing="xl">
-        <Typography>
-          {s.s && <p><T s={s.s} G={G} /></p>}
-          {(s.p || s.list || s.test) && (
-            <Accordion variant="separated" multiple defaultValue={open ? ['more'] : []}>
-              {(s.p || s.list) && <Accordion.Item value="more"><Accordion.Control>Chi tiết ({(s.p || []).length + (s.list || []).length} ý)<VisuallyHidden> về {s.h}</VisuallyHidden></Accordion.Control><Accordion.Panel>
-                {(s.p || []).map((p, i) => <p key={i}><T s={p} G={G} /></p>)}
-                {s.list && <ul>{s.list.map((x, i) => <li key={i}><T s={x} G={G} /></li>)}</ul>}
-              </Accordion.Panel></Accordion.Item>}
-              {s.test && <Accordion.Item value="test"><Accordion.Control>Thử thế nào?</Accordion.Control><Accordion.Panel>
-                <DataList withDivider orientation="vertical">
-                  {[['Ngày', s.test.d], ['Thử ở đâu', s.test.where], ['Bản app', s.test.app], ['Model, effort', s.test.model], ['Giả thuyết, nguồn', s.test.why], ['Kết quả', s.test.result]].map(([a, b]) => (
-                    <DataList.Item key={a}><DataList.ItemLabel>{a}</DataList.ItemLabel><DataList.ItemValue><T s={b || 'chưa ghi'} G={G} /></DataList.ItemValue></DataList.Item>))}
-                </DataList>
-              </Accordion.Panel></Accordion.Item>}
-            </Accordion>)}
-        </Typography>
-        {Fig && <Box><Fig /></Box>}
-      </SimpleGrid>
+    <Box>
+      <Stack gap="xs" mb="md">
+        <Title order={2} mt={0} mb={0} data-toc id={'phan-' + sl.k}>{s.h}</Title>
+        <Box><Label k={s.label} D={D} sources={L.sources} /></Box>
+      </Stack>
+      <Stack gap="md">
+        {s.s && <Text><T s={s.s} G={G} /></Text>}
+        {Fig && <Fig items={own} G={G} />}
+        {(nDetail > 0 || s.test) && (
+          <Accordion variant="separated" multiple defaultValue={open ? ['more'] : []}>
+            {nDetail > 0 && <Accordion.Item value="more"><Accordion.Control>Chi tiết ({nDetail} ý)<VisuallyHidden> về {s.h}</VisuallyHidden></Accordion.Control><Accordion.Panel>
+              <Stack gap="xs">
+                {(s.p || []).map((p, i) => <Text key={i}><T s={p} G={G} /></Text>)}
+                {rest.length > 0 && <List spacing="xs">{rest.map((x, i) => <List.Item key={i}><T s={x} G={G} /></List.Item>)}</List>}
+              </Stack>
+            </Accordion.Panel></Accordion.Item>}
+            {s.test && <Accordion.Item value="test"><Accordion.Control>Thử thế nào?</Accordion.Control><Accordion.Panel>
+              <DataList withDivider orientation="vertical">
+                {[['Ngày', s.test.d], ['Thử ở đâu', s.test.where], ['Bản app', s.test.app], ['Model, effort', s.test.model], ['Giả thuyết, nguồn', s.test.why], ['Kết quả', s.test.result]].map(([a, b]) => (
+                  <DataList.Item key={a}><DataList.ItemLabel>{a}</DataList.ItemLabel><DataList.ItemValue><T s={b || 'chưa ghi'} G={G} /></DataList.ItemValue></DataList.Item>))}
+              </DataList>
+            </Accordion.Panel></Accordion.Item>}
+          </Accordion>)}
+      </Stack>
     </Box>);
 }
 
@@ -145,8 +156,8 @@ function Part({ sl, L, D, G, st, setSt, twoCol, open }) {
 export function LessonPage({ L, D, G, st, setSt }) {
   const parts = useMemo(() => slidesOf(L), [L]);
   return (
-    <Container size="md" py="xl">
-      {parts.map((sl, i) => <Box key={sl.k}>{i > 0 && <Divider my="xl" />}<Part sl={sl} L={L} D={D} G={G} st={st} setSt={setSt} twoCol open /></Box>)}
+    <Container size={COL} py="xl" data-col>
+      {parts.map((sl, i) => <Box key={sl.k}>{i > 0 && <Divider my="xl" />}<Part sl={sl} L={L} D={D} G={G} st={st} setSt={setSt} open /></Box>)}
     </Container>);
 }
 
@@ -172,7 +183,9 @@ export default function Lesson({ L, D, G, st, setSt, idx, setIdx, twoCol, compac
   }, [idx, n]);
   return (
     <Box ref={top}>
-      <Container size="md" w="100%" px={compact ? 'xs' : 'md'} pt={compact ? 4 : 'xs'}>
+      {/* Thẻ đang xem không phải thẻ đầu: tên bài (h1) chỉ nằm ở thẻ đầu, nên thêm 1 h1 ẩn cho trình đọc màn hình */}
+      {idx > 0 && <VisuallyHidden><Title order={1}>Bài {L.no}: {L.title}</Title></VisuallyHidden>}
+      <Container size={COL} w="100%" px={compact ? 'xs' : 'md'} pt={compact ? 4 : 'xs'}>
         <Group gap="sm" wrap="nowrap">
           <Progress value={((idx + 1) / n) * 100} size="sm" flex={1} aria-label={`Thẻ ${idx + 1} trên ${n}`} />
           <Text size="sm" c="dimmed" flex="none">{idx + 1}/{n}</Text>
@@ -181,10 +194,10 @@ export default function Lesson({ L, D, G, st, setSt, idx, setIdx, twoCol, compac
       <Carousel height={h} withControls={false} withIndicators={false} initialSlide={idx} slideGap="md" emblaOptions={{ align: 'start' }} getEmblaApi={e => { emb.current = e; }} onSlideChange={i => setIdx(i)} withKeyboardEvents={false}>
         {slides.map((sl, i) => (
           <Carousel.Slide key={sl.k} miw={0} inert={i !== idx} aria-hidden={i !== idx}>
-            <Box ref={el => { boxes.current[i] = el; }}><Container size="md" px={compact ? 'xs' : 'md'} py="md">
-              {Math.abs(i - idx) <= 1 && <Part sl={sl} L={L} D={D} G={G} st={st} setSt={setSt} twoCol={twoCol} />}
+            <Box ref={el => { boxes.current[i] = el; }}><Container size={COL} px={compact ? 'xs' : 'md'} py="md" data-col>
+              {Math.abs(i - idx) <= 1 && <Part sl={sl} L={L} D={D} G={G} st={st} setSt={setSt} />}
               {/* Cuối thẻ: Ý trước | Ý tiếp (nút chính). Phone: nút lùi chỉ icon, Ý tiếp chiếm phần còn lại */}
-              <Group mt="xl" mb="md" wrap="nowrap" gap="sm" justify="space-between" maw={READ}>
+              <Group mt="xl" mb="md" wrap="nowrap" gap="sm" justify="space-between">
                 {thumb ? <ActionIcon variant="default" size="xl" aria-label="Ý trước" disabled={i === 0} onClick={() => setIdx(i - 1)}><IconChevronLeft size={20} /></ActionIcon>
                   : <Button variant="default" size={bs} disabled={i === 0} leftSection={<IconChevronLeft size={16} />} onClick={() => setIdx(i - 1)}>Ý trước</Button>}
                 {i < n - 1 ? <Button size={bs} flex={thumb ? 1 : 'none'} rightSection={<IconArrowRight size={16} />} onClick={() => setIdx(i + 1)}>Ý tiếp</Button>

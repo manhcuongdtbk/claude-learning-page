@@ -1,0 +1,5 @@
+node_modules/
+dist/
+sb-dist/
+public/
+*.log

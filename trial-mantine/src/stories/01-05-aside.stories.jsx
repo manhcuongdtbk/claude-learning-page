@@ -1,0 +1,4 @@
+// Sinh từ names.js bằng gen.mjs, đừng sửa tay
+import { R } from './renders.jsx';
+export default { title: "Khung trang/Cột phải Trong bài · AppShell.Aside", parameters: { layout: "fullscreen", docs: { description: { component: "**cột phải Trong bài** · Mantine: `AppShell.Aside` · Chỗ xuất hiện: máy tính, khi đang đọc bài: mục lục + thuật ngữ của bài · Code: `App.jsx`" } } } };
+export const S0 = { name: "Trong toàn trang (cột phải khi đọc bài)", render: R.aside[0].render };

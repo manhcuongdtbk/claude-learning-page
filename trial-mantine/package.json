@@ -4,7 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "vite build",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o sb-dist && rm -rf sb-dist/services/core/story-docs sb-dist/manifests",
+    "stories": "node src/stories/gen.mjs"
   },
   "keywords": [],
   "author": "",
@@ -22,13 +25,18 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.2",
+    "@storybook/addon-themes": "^11.0.2",
+    "@storybook/react-vite": "^11.0.2",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "postcss": "^8.5.34",
     "postcss-preset-mantine": "^1.18.0",
     "postcss-simple-vars": "^7.0.1",
+    "storybook": "^11.0.2",
     "typescript": "^5.9.3",
     "vite": "^8.4.1"
-  }
+  },
+  "type": "module"
 }

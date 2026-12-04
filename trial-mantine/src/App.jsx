@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  MantineProvider, createTheme, Drawer as MDrawer, Center, Box, AppShell, Group, Title, Text, NavLink, ScrollArea, Stack, Alert, Button, Highlight, Skeleton, Container,
-  ActionIcon, Tooltip, UnstyledButton, Drawer, Textarea, Paper, List, Accordion, DataList, Kbd, Divider, SegmentedControl, TableOfContents, Typography,
+  MantineProvider, Center, Box, AppShell, Group, Title, Text, NavLink, ScrollArea, Stack, Alert, Button, Highlight, Skeleton, Container,
+  ActionIcon, Tooltip, UnstyledButton, Drawer, Modal, Badge, Textarea, Paper, List, Accordion, DataList, Kbd, Divider, SegmentedControl, TableOfContents, Typography,
 } from '@mantine/core';
 import { Spotlight, spotlight } from '@mantine/spotlight';
 import { useMediaQuery } from '@mantine/hooks';
@@ -10,25 +10,7 @@ import { T, Label, usePersist, lessonRaw, termsOf } from './lib.jsx';
 import Lesson, { slidesOf, LessonPage } from './Lesson.jsx';
 import MapView, { TRIAL, tierStats } from './MapView.jsx';
 
-/* Theme Mantine mặc định, chỉ đổi 4 thứ (3 thứ người dùng chọn + con trỏ bàn tay) (CPB-103, 03/12):
-   - màu xanh chính đậm hơn 1 bậc (blue.8) để chữ trắng trên nút và link đạt tương phản 4.5:1;
-   - tiêu đề đậm 600, cỡ giống mantine.dev (h1 40px, h2 26px trên màn rộng; nhỏ dần trên điện thoại);
-   - tiêu đề màu "bright" (trắng ở nền tối, đen ở nền sáng) như mantine.dev. */
-const theme = createTheme({
-  cursorType: 'pointer', // Mantine mặc định 'default': chữ bấm được (thuật ngữ, checkbox, radio) không hiện bàn tay
-  primaryShade: { light: 8, dark: 8 },
-  headings: { fontWeight: '600', sizes: {
-    h1: { fontSize: 'clamp(1.5rem, min(1.25rem + 2vw, 1rem + 4vh), 2.5rem)', lineHeight: '1.3' }, // điện thoại xoay ngang (thấp) không bị tiêu đề chiếm hết màn
-    h2: { fontSize: 'clamp(1.25rem, min(1.2rem + 0.8vw, 1rem + 2vh), 1.625rem)', lineHeight: '1.35' } } },
-  components: {
-    Title: Title.extend({ defaultProps: { c: 'bright' } }),
-    // tiêu đề ngăn trượt (Cách dùng trang, Hỏi Claude) theo cùng quy tắc tiêu đề
-    Drawer: MDrawer.extend({ styles: { title: { fontWeight: 600, color: 'var(--mantine-color-bright)' } } }),
-  },
-});
-/* Chữ phụ (dimmed) mặc định của Mantine dưới chuẩn tương phản 4.5:1 (nền tối 4.04, trên khung xám 3.53; nền sáng 3.32).
-   Đổi đúng 1 biến dùng chung, màu giữa chữ thường và dimmed cũ để vẫn còn phân cấp (đề xuất của designer, 04/12). */
-const cssVars = () => ({ variables: {}, light: { '--mantine-color-dimmed': '#6b7178' }, dark: { '--mantine-color-dimmed': '#a3a3a3' } });
+import { theme, cssVars } from './theme.js'; // dùng chung với Storybook
 const useMq = q => useMediaQuery(q, false, { getInitialValueInEffect: false });
 
 function useScheme() {
@@ -50,7 +32,7 @@ function useHash() {
 /* ---------- Hỏi Claude (capability sample), mở trong Drawer từ mọi màn ---------- */
 const DEFQ = 'Giải thích ngắn bài này cho người mới.';
 const askPrompt = (L, q, here) => `Bạn là trợ giảng cho người mới dùng AI. Trả lời bằng tiếng Việt, ngắn (tối đa 5 câu), dễ hiểu; giữ thuật ngữ tiếng Anh (model, harness, tool…). Chỉ dựa trên nội dung bài học bên dưới; nếu câu hỏi nằm ngoài bài hoặc bạn không chắc, nói rõ là bài chưa nói tới điều đó.${here ? ' Chỉ viết chữ thường, không dùng markdown.' : ''}\n\n--- BÀI HỌC ---\n${lessonRaw(L).replace(/\[\[(.+?)\]\]/g, '$1')}\n--- HẾT BÀI ---\n\nCâu hỏi: ${q || DEFQ}`;
-function Ask({ L, sample }) {
+export function Ask({ L, sample }) {
   const [q, setQ] = useState(''); const [out, setOut] = useState(''); const [stt, setStt] = useState(''); const [busy, setBusy] = useState(false); const ctl = useRef(null);
   const go = async () => {
     if (!q.trim()) { setStt('Gõ câu hỏi trước nhé'); return; }
@@ -94,7 +76,7 @@ function Diag() {
     {r && <DataList mt="sm" withDivider size="sm">{r.map(([a, b]) => <DataList.Item key={a}><DataList.ItemLabel>{a}</DataList.ItemLabel><DataList.ItemValue>{String(b)}</DataList.ItemValue></DataList.Item>)}</DataList>}</>);
 }
 
-function Help({ D, G }) {
+export function Help({ D, G }) {
   return (
     <Stack gap="md">
       <div><Text fw={500} mb={6}>Nhãn nguồn</Text>
@@ -111,8 +93,24 @@ function Help({ D, G }) {
     </Stack>);
 }
 
+/* ---------- Thẻ nghĩa: mở khi chọn 1 thuật ngữ trong ô tìm (CPB-104) ---------- */
+export function TermCard({ k, D, G, onClose }) {
+  const g = k && G[k]; const inL = g ? D.lessons.filter(l => l.status === 'ready' && termsOf(l).includes(k)) : [];
+  return (
+    <Modal opened={!!g} onClose={onClose} title={g ? g.t : ''} centered size="md">
+      {g && <Stack gap="sm">
+        <Text>{g.vi}</Text>
+        {g.ex && <Text c="dimmed">Ví dụ: {g.ex}</Text>}
+        {inL.length > 0 && <div><Text size="sm" fw={500} mb={6}>Có trong bài</Text>
+          <Group gap={6}>{inL.map(l => TRIAL.includes(l.id)
+            ? <Button key={l.id} component="a" href={'#bai-' + l.id} size="compact-sm" variant="light" onClick={onClose}>{l.no} {l.title}</Button>
+            : <Badge key={l.id} variant="default" tt="none" fw={400}>{l.no} {l.title} (chưa chuyển)</Badge>)}</Group></div>}
+      </Stack>}
+    </Modal>);
+}
+
 /* ---------- Thanh tab đáy / rail bên cho điện thoại và tablet ---------- */
-function TabBtn({ icon: I, label, short, active, onClick, href, vertical }) {
+export function TabBtn({ icon: I, label, short, active, onClick, href, vertical }) {
   return (
     <UnstyledButton component={href ? 'a' : 'button'} href={href} onClick={onClick} aria-label={label} aria-current={active ? 'page' : undefined}
       c={active ? 'blue' : 'dimmed'} flex={1} w={vertical ? '100%' : undefined} mih={44} display="flex">
@@ -128,7 +126,7 @@ const plain = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').repla
 const termFilter = (q, list) => { const x = plain(q.trim()); if (!x) return list;
   const a = list.filter(i => plain(i.label).includes(x)), b = list.filter(i => !a.includes(i) && plain(i.text).includes(x)); return [...a, ...b]; };
 
-function Shell({ D }) {
+export function Shell({ D }) {
   const desktop = useMq('(min-width: 75em)'), shortQ = useMq('(max-height: 500px)'), wide = useMq('(min-width: 1800px)'), md = useMq('(min-width: 62em)');
   const short = shortQ && !desktop;
   const h = useHash(); const [st, setSt] = usePersist(); const [help, setHelp] = useState(false); const [ask, setAsk] = useState(false); const [sample, setSample] = useState(null);
@@ -141,11 +139,11 @@ function Shell({ D }) {
   const idx = L ? Math.min(st.pos[L.id] || 0, slidesOf(L).length - 1) : 0;
   const setIdx = i => setSt(s => ({ ...s, last: L.id, pos: { ...s.pos, [L.id]: Math.max(0, Math.min(i, slidesOf(L).length - 1)) } }));
   useEffect(() => { if (L) setSt(s => ({ ...s, last: L.id })); }, [L && L.id]);
-  const [sq, setSq] = useState(''); const openTerm = k => { setSq(k); spotlight.open(); };
+  const [card, setCard] = useState(null); const [sq, setSq] = useState(''); const openTerm = k => { setSq(k); spotlight.open(); };
   useEffect(() => { const f = e => openTerm(e.detail); addEventListener('mo-thuat-ngu', f); return () => removeEventListener('mo-thuat-ngu', f); }, []);
   /* Ô tìm thuật ngữ: tô sáng chỗ khớp cả ở phần nghĩa (Highlight của Mantine); màu chữ nghĩa để Spotlight tự lo (trắng mờ khi dòng đang chọn tô xanh, như mantine.dev) */
   const actions = useMemo(() => D.glossary.map(g => { const text = g.vi + (g.ex ? ' Ví dụ: ' + g.ex : '');
-    return { id: g.t, label: g.t, text, description: <Highlight component="span" size="sm" lineClamp={2} highlight={sq.trim()}>{text}</Highlight> }; }), [D, sq]);
+    return { id: g.t, label: g.t, text, onClick: () => setCard(g.t), description: <Highlight component="span" size="sm" lineClamp={2} highlight={sq.trim()}>{text}</Highlight> }; }), [D, sq]);
   const stats = tierStats(D, st);
 
   const tabs = [
@@ -212,7 +210,7 @@ function Shell({ D }) {
         {view === 'lesson' && layout === 'page' ? <LessonPage L={L} D={D} G={G} st={st} setSt={setSt} />
           : view === 'lesson'
           ? <Lesson L={L} D={D} G={G} st={st} setSt={setSt} idx={idx} setIdx={setIdx} twoCol={md || short} compact={short} />
-          : <MapView D={D} st={st} wide={wide} />}
+          : <MapView D={D} st={st} setSt={setSt} wide={wide} />}
       </AppShell.Main>
 
       {!desktop && !short && <AppShell.Footer>
@@ -226,6 +224,7 @@ function Shell({ D }) {
         styles={desktop ? undefined : { content: { flex: '0 0 auto', height: 'auto', maxHeight: '90dvh' } }}>
         <Ask L={cur} sample={sample} />
       </Drawer>
+      <TermCard k={card} D={D} G={G} onClose={() => setCard(null)} />
       <Spotlight styles={{ actionDescription: { opacity: 1 } }} query={sq} onQueryChange={setSq} actions={actions} filter={termFilter} shortcut={['mod + K']} nothingFound="Không có thuật ngữ này" highlightQuery limit={50} scrollable maxHeight={420}
         searchProps={{ leftSection: <IconSearch size={18} />, placeholder: 'Tìm thuật ngữ: harness, bộ não…' }} />
     </AppShell>);
