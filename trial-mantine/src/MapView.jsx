@@ -3,7 +3,7 @@ import { Stack, Title, Text, Card, Group, Button, Progress, Badge, Paper, Simple
 import { IconPlayerPlay, IconCircleCheck, IconRotate } from '@tabler/icons-react';
 import { slidesOf } from './Lesson.jsx';
 
-export const TRIAL = ['giao-viec']; // bài đã chuyển sang bản thử
+export const TRIAL = []; // id các bài đã có (status ready), App điền khi tải data.json (CPB-102: đủ 7 bài)
 
 export function tierStats(D, st) {
   const byId = Object.fromEntries(D.lessons.map(l => [l.id, l]));
@@ -27,7 +27,7 @@ export default function MapView({ D, st, setSt, wide }) {
               <Group gap="xs"><IconCircleCheck size={18} color="var(--mantine-color-teal-filled)" /><Text size="sm" c="teal" fw={500}>Đã học xong</Text></Group>
               <Title order={2} size="h3" mt={4}>Bài {last.no}: {last.title}</Title>
               <Group justify="space-between" mt="sm">
-                <Text size="sm" c="dimmed">Bài tiếp theo chưa chuyển sang bản thử</Text>
+                <Text size="sm" c="dimmed">{(() => { const r = D.lessons.filter(l => l.status === 'ready'); const nx = r[r.findIndex(l => l.id === last.id) + 1]; return nx ? `Bài tiếp theo: ${nx.no} ${nx.title}` : 'Bài tiếp theo sắp có'; })()}</Text>
                 <Button component="a" href={'#bai-' + last.id} variant="light" leftSection={<IconRotate size={16} />}>Ôn lại</Button>
               </Group>
             </Card>

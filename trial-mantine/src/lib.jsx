@@ -1,4 +1,4 @@
-import { cloneElement, useState } from 'react';
+import { cloneElement, useEffect, useRef, useState } from 'react';
 import { Anchor, Button, Popover, HoverCard, Text, Stack, Group, Paper, SimpleGrid, List, Box, Center, ThemeIcon, Divider } from '@mantine/core';
 import { useElementSize, useMediaQuery } from '@mantine/hooks';
 import { IconArrowRight, IconArrowLeft, IconArrowDown, IconArrowUp, IconArrowsLeftRight, IconArrowsUpDown, IconCircleCheck, IconCircleX, IconBook2, IconFlask, IconBulb, IconPointFilled } from '@tabler/icons-react';
@@ -167,6 +167,33 @@ export const FIGS = {
     right={{ tag: 'dặn kèm lý do', say: '“… vì bài sẽ được máy đọc thành tiếng”', out: 'hiệu quả hơn: Claude suy rộng ra từ lý do' }} />,
   tpl21: Object.assign(p => <Template {...p} />, { takes: Template.takes }),
 };
+/* Hình SVG của bản 0.11.2 (data.json figs) cho bài chưa dựng lại bằng component Mantine (CPB-102 đợt 1).
+   Màu lấy từ biến CSS của Mantine nên tự đổi theo sáng/tối; hl = các phần sáng lên theo bước của hình luồng. */
+const LF_CSS = `.lf svg{display:block;width:100%;height:auto}
+.lf{--lf-card:var(--mantine-color-body);--lf-ink:var(--mantine-color-text);--lf-mute:var(--mantine-color-dimmed);--lf-stroke:var(--mantine-color-gray-7);--lf-ac:var(--mantine-color-blue-filled);--lf-ack:var(--mantine-color-blue-7);--lf-ac1:var(--mantine-color-blue-1);--lf-acT:var(--mantine-color-blue-9);--lf-soft:var(--mantine-color-green-0);--lf-pk:var(--mantine-color-pink-1);--lf-pkk:var(--mantine-color-pink-9)}
+[data-mantine-color-scheme=dark] .lf{--lf-stroke:var(--mantine-color-dark-2);--lf-ack:var(--mantine-color-blue-4);--lf-ac1:var(--mantine-color-blue-9);--lf-acT:var(--mantine-color-blue-1);--lf-soft:var(--mantine-color-green-9);--lf-pk:var(--mantine-color-pink-9);--lf-pkk:var(--mantine-color-pink-1)}
+.lf .f-box{fill:var(--lf-card);stroke:var(--lf-stroke);stroke-width:1.5}.lf .f-soft{fill:var(--lf-soft);stroke:var(--lf-stroke);stroke-width:1.5}
+.lf .f-pk{fill:var(--lf-pk);stroke:var(--lf-stroke);stroke-width:1.5}.lf .f-em{fill:var(--lf-ac1);stroke:var(--lf-ack);stroke-width:1.5}
+.lf .f-wh{fill:#1a1b1e;stroke:var(--lf-ink);stroke-width:1.5}.lf .f-dash{stroke-dasharray:6 5;opacity:.6}
+.lf .f-ar{fill:none;stroke:var(--lf-stroke);stroke-width:2;marker-end:url(#lf-ah)}
+.lf text{fill:var(--lf-ink);font:500 16px var(--mantine-font-family);text-anchor:middle;dominant-baseline:middle}
+.lf text.f-s{font-size:13px}.lf text.f-l{text-anchor:start}.lf text.f-dk{fill:var(--lf-acT)}.lf text.f-pkt{fill:var(--lf-pkk)}
+.lf-flow svg.h{display:none}.lf-flow .n{transition:opacity .3s,stroke-width .3s}.lf-flow path.n{opacity:.5;stroke:var(--lf-mute)}
+.lf-flow rect.n.on{stroke:var(--lf-ac);stroke-width:4}.lf-flow path.n.on{opacity:1;stroke:var(--lf-ac);stroke-width:3;marker-end:url(#lf-ahe)}
+.lf svg.v{max-width:360px;margin:0 auto}`;
+const LF_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="lf-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--lf-stroke)"/></marker><marker id="lf-ahe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--lf-ac)"/></marker></defs></svg>`;
+if (typeof document !== 'undefined' && !document.getElementById('lf-style')) { const el = document.createElement('style'); el.id = 'lf-style'; el.textContent = LF_CSS; document.head.appendChild(el); }
+export const legacyHtml = svg => String(svg || '').replace(/url\(#ah\)/g, 'url(#lf-ah)').replace(/url\(#ahe\)/g, 'url(#lf-ahe)');
+export function LegacyFig({ svg, hl, flow }) {
+  const ref = useRef(null);
+  useEffect(() => { if (!ref.current || !hl) return; const h = new Set(hl); ref.current.querySelectorAll('[data-k]').forEach(el => el.classList.toggle('on', h.has(el.dataset.k))); }, [svg, (hl || []).join(',')]);
+  return (<Box ref={ref} className={flow ? 'lf lf-flow' : 'lf'} maw={flow ? undefined : 480} mx={flow ? undefined : 'auto'} w="100%">
+    <div dangerouslySetInnerHTML={{ __html: LF_DEFS + legacyHtml(svg) }} />
+  </Box>);
+}
+/* ActorFlow (Mantine) chỉ vẽ được các phần Bạn, Harness, Model, tool và mũi tên a1–a6 */
+const AF_KEYS = new Set(['you', 'h', 'm', 't', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6']);
+export const actorFlowFits = L => (L.flow || []).every(f => (f.hl || []).every(k => AF_KEYS.has(k)));
 export const Bullets = ({ items, G }) => <List spacing={6} size="sm">{items.map((x, i) => <List.Item key={i}><T s={x} G={G} /></List.Item>)}</List>;
 export function usePersist() {
   const [st, setRaw] = useState(loadSt);

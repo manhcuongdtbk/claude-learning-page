@@ -5,7 +5,7 @@ import {
 } from '@mantine/core';
 import { Carousel } from '@mantine/carousel';
 import { IconArrowRight, IconChevronLeft, IconChevronRight, IconTarget, IconRotate } from '@tabler/icons-react';
-import { T, Label, ActorFlow, FIGS, sig, termsOf, useTouch } from './lib.jsx';
+import { T, Label, ActorFlow, FIGS, LegacyFig, actorFlowFits, sig, termsOf, useTouch } from './lib.jsx';
 import { useMediaQuery } from '@mantine/hooks';
 const useNarrow = () => useMediaQuery('(max-width: 48em)', false, { getInitialValueInEffect: false }); // màn hẹp: phone dọc
 import Mermaid from './Mermaid.jsx'; // tự tải thư viện mermaid khi hình được mở
@@ -20,14 +20,14 @@ export function slidesOf(L) {
 }
 
 /* Hình luồng: tiêu đề, sơ đồ, 2 nút bước và chữ của bước nằm chung 1 khung (người dùng góp ý 04/12, designer A2) */
-export function Flow({ L, G }) {
+export function Flow({ L, G, D }) {
   const [i, setI] = useState(0); const [acc, setAcc] = useState(null); const n = L.flow.length; const f = L.flow[i]; const bs = useTouch() ? 'lg' : 'sm';
   return (
     <Stack gap="sm">
       <Paper withBorder radius="md" p="md">
         <Stack gap="sm">
           <Title order={2} mt={0} mb={0} data-toc id="phan-flow">{L.flowTitle}</Title>
-          <ActorFlow hl={f.hl} />
+          {actorFlowFits(L) || !D ? <ActorFlow hl={f.hl} /> : <LegacyFig svg={D.figs[L.flowFig]} hl={f.hl} flow />}
           {/* 2 nút chia đôi ngay dưới hình: vị trí không đổi theo độ dài chữ của bước; bước cuối nút phải thành "Xem lại" */}
           <Group grow gap="xs">
             <Button variant="default" size={bs} disabled={i === 0} leftSection={<IconChevronLeft size={16} />} onClick={() => setI(i - 1)}>Bước trước</Button>
@@ -44,7 +44,7 @@ export function Flow({ L, G }) {
         <Accordion.Item value="seq">
           <Accordion.Control>Xem cả {n} bước trong 1 hình</Accordion.Control>
           <Accordion.Panel>
-            {acc === 'seq' && <Mermaid />}
+            {acc === 'seq' && (L.flowSeq === 'seq21' || !D ? <Mermaid /> : <LegacyFig svg={D.figs[L.flowSeq]} flow />)}
             <Text size="sm" c="dimmed" mt="xs">{L.flowSeqNote ? <T s={L.flowSeqNote} G={G} /> : <>Khung "loop" có thể lặp nhiều lần: đó là <T s="[[agent loop]]" G={G} />.</>}</Text>
             <VisuallyHidden><List type="ordered">{L.flow.map((s, k) => <List.Item key={k}>{s.who}: {s.text.replace(/\[\[(.+?)\]\]/g, '$1')}</List.Item>)}</List></VisuallyHidden>
           </Accordion.Panel>
@@ -102,7 +102,7 @@ export function Part({ sl, L, D, G, st, setSt, open }) {
         {seen.length > 0 && <p><Text span c="dimmed">Đã gặp ở bài trước: </Text>{seen.map((x, i) => <span key={x}>{i > 0 && ', '}<T s={`[[${x}]]`} G={G} /></span>)}</p>}
       </Typography></Box>);
   }
-  if (sl.k === 'flow') return <Flow L={L} G={G} />;
+  if (sl.k === 'flow') return <Flow L={L} G={G} D={D} />;
   if (sl.k === 'quiz') {
     const ready = D.lessons.filter(l => l.status === 'ready'); const k = ready.findIndex(l => l.id === L.id); const nx = ready[k + 1];
     return (
@@ -112,7 +112,7 @@ export function Part({ sl, L, D, G, st, setSt, open }) {
         <Paper withBorder p="md" radius="md" my="lg">
           <Checkbox size="md" label="Tôi đã học bài này" checked={!!st.done[L.id]}
             onChange={e => { const c = e.currentTarget.checked; setSt(s => { const d = { ...s.done }; if (c) d[L.id] = true; else delete d[L.id]; return { ...s, done: d }; }); }} />
-          <Text size="sm" c="dimmed" mt="sm">{nx ? `Bài tiếp theo: ${nx.no} ${nx.title} (chưa chuyển sang bản thử)` : 'Bài tiếp theo sắp có.'}</Text>
+          <Text size="sm" c="dimmed" mt="sm">{nx ? <>Bài tiếp theo: <Anchor href={'#bai-' + nx.id}>{nx.no} {nx.title}</Anchor></> : 'Bài tiếp theo sắp có.'}</Text>
         </Paper>
         <Typography>
           <Title order={3}>Nguồn</Title>
@@ -120,7 +120,7 @@ export function Part({ sl, L, D, G, st, setSt, open }) {
         </Typography>
       </Box>);
   }
-  const s = sl.s; const Fig = s.fig && FIGS[s.fig];
+  const s = sl.s; const Fig = s.fig && (FIGS[s.fig] || (D.figs && D.figs[s.fig] ? () => <LegacyFig svg={D.figs[s.fig]} /> : null));
   /* Mẫu giao việc: 4 ví dụ đi kèm từng dòng của hình (designer A4), Chi tiết chỉ còn phần còn lại */
   const own = (Fig && Fig.takes) ? Fig.takes(s.list || []) : []; const rest = (s.list || []).filter(x => !own.includes(x));
   const nDetail = (s.p || []).length + rest.length;
