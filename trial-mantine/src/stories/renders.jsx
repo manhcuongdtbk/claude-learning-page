@@ -1,3 +1,4 @@
+import { useMediaQuery } from '@mantine/hooks';
 /* Cách vẽ từng thành phần trong Storybook (CPB-104). Dữ liệu thật: public/data.json (chép từ site/data.json trước khi build). */
 import { useEffect, useState } from 'react';
 import { spotlight } from '@mantine/spotlight';
@@ -35,6 +36,8 @@ const InPart = ({ sl, hl }) => { const [st, setSt] = useSt(); return <Box maw={7
 const OpenSpot = () => { useEffect(() => { const t = setTimeout(() => spotlight.open(), 300); return () => clearTimeout(t); }, []); return <Page hash="#ban-do" />; };
 const Wrap = ({ children, w = 680 }) => <Box maw={w}>{children}</Box>;
 
+// Bản đồ học trong story: tự đo màn ≥ 1800px như App.jsx để thấy đúng bề rộng ở màn lớn
+const MapPage = () => <MapView D={D} st={ST} setSt={() => {}} wide={useMediaQuery('(min-width: 1800px)')} />;
 export const R = {
   terms: [{ name: 'Tất cả', render: () => (
     <Stack maw={1100}><Title order={1}>Thuật ngữ Storybook</Title>
@@ -77,7 +80,7 @@ export const R = {
   quiz: [{ name: 'Chưa làm', render: () => { const [st, setSt] = useSt(); return <Wrap><Quiz L={L} st={st} setSt={setSt} /></Wrap>; } }],
   alert: [{ name: 'Đúng / sai / chưa chọn', render: () => <Wrap><Stack><Alert variant="light" color="green" title="Đúng">Lý do đúng.</Alert><Alert variant="light" color="red" title="Chưa đúng. Đáp án: …">Lý do.</Alert><Alert variant="light" color="yellow" title="Còn 2 câu chưa chọn">Chọn đủ rồi bấm Chấm điểm.</Alert></Stack></Wrap> }],
   checkbox: [{ name: 'Đã học', render: () => <Paper withBorder p="md" radius="md" maw={680}><Checkbox size="md" label="Tôi đã học bài này" /></Paper> }],
-  continue: [{ name: 'Trong Bản đồ học, đánh dấu viền đỏ', render: () => <><HLStyle sel=".mantine-Card-root" /><MapView D={D} st={ST} setSt={() => {}} /></> }],
+  continue: [{ name: 'Trong Bản đồ học, đánh dấu viền đỏ', render: () => <><HLStyle sel=".mantine-Card-root" /><MapPage /></> }],
   maptiers: [{ name: 'Mẫu B', render: () => <MapTiers D={D} st={ST} cur="giao-viec" /> }],
   cell: [{ name: '4 trạng thái', render: () => <Stack><Legend /><Group>{[['done', '1.1'], ['here', '2.1'], ['ready', '2.5'], ['soon', '2.2']].map(([s, c]) => <Box w={130} key={s}><Cell c={{ key: c, code: c, title: 'Tên bài', state: s }} /></Box>)}</Group></Stack> }],
   drawerhelp: [{ name: 'Nội dung ngăn', render: () => <Wrap w={440}><Help D={D} G={G} /></Wrap> }],

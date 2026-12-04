@@ -1,7 +1,8 @@
 /* Cỡ màn cho Storybook (CPB-104). 2 loại:
    - thiết bị thật của người dùng (CSS px đo bằng Chrome, CPB-98);
    - mốc breakpoint mà code đang dùng: ngay dưới và đúng mốc (Mantine mặc định xs 36em = 576px, sm 48em = 768px,
-     md 62em = 992px, lg 75em = 1200px, xl 88em = 1408px) + mốc tự đặt "màn thấp" (cao < 500px).
+     md 62em = 992px, lg 75em = 1200px, xl 88em = 1408px) + 2 mốc tự đặt trong App.jsx: "màn thấp" (cao < 500px)
+   và "màn lớn" (rộng ≥ 1800px: Bản đồ học rộng 1280 thay vì 900).
    Storybook chỉ đổi kích thước, không giả lập cảm ứng. */
 const v = (name, w, h, type) => ({ name, styles: { width: `${w}px`, height: `${h}px` }, type });
 export const VIEWPORTS = {
@@ -22,6 +23,8 @@ export const VIEWPORTS = {
   'lg': v('Mốc lg: 1200px (bắt đầu giao diện máy tính)', 1200, 800, 'desktop'),
   'xl-duoi': v('Mốc xl: 1407px (ngay dưới)', 1407, 800, 'desktop'),
   'xl': v('Mốc xl: 1408px', 1408, 800, 'desktop'),
+  '2xl-duoi': v('Mốc màn lớn: 1799px (ngay dưới)', 1799, 900, 'desktop'),
+  '2xl': v('Mốc màn lớn: 1800px (Bản đồ học rộng hơn)', 1800, 900, 'desktop'),
   'thap': v('Mốc màn thấp: cao 499px', 900, 499, 'mobile'),
   'thap-tren': v('Mốc màn thấp: cao 500px', 900, 500, 'tablet'),
 };
@@ -33,7 +36,7 @@ export const GROUPS = {
   // thanh dọc: màn < 1200px và cao < 500px
   short: pick(['s23u-ngang', 'y700-ngang', 'thap']),
   // cột trái, cột phải, mục lục, công tắc kiểu đọc: màn ≥ 1200px
-  desktop: pick(['lg', 'mac14', 'xl-duoi', 'xl', 'lg27']),
+  desktop: pick(['lg', 'mac14', 'xl-duoi', 'xl', '2xl-duoi', '2xl', 'lg27']),
   all: VIEWPORTS,
 };
 export const TAGS = { touch: ['phone', 'tablet'], short: ['phone', 'tablet'], desktop: ['desktop'], all: ['phone', 'tablet', 'desktop'] };
