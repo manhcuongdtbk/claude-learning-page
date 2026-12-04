@@ -7,9 +7,12 @@ import { IconChevronLeft, IconArrowRight, IconPlayerPlay, IconMap } from '@table
 import D from '../../public/data.json';
 import { T, Label, ActorFlow, Compare, Checks, Template, FIGS } from '../lib.jsx';
 import Lesson, { Flow, Quiz, Part, slidesOf, LessonPage } from '../Lesson.jsx';
-import MapView, { MapTiers, Cell, Legend } from '../MapView.jsx';
+import MapView, { MapTiers, Cell, Legend, TRIAL } from '../MapView.jsx';
+// TRIAL do App điền khi tải data.json; story vẽ MapView không qua App nên tự điền (mở thẳng story Thẻ Học tiếp bị lỗi đọc "id" từ đợt 1, sb_axe bắt 05/12)
+if (!TRIAL.length) TRIAL.push(...D.lessons.filter(l => l.status === 'ready').map(l => l.id));
 import { Shell, Ask, Help, TermCard, TabBtn } from '../App.jsx';
 import Mermaid from '../Mermaid.jsx';
+import { FIGS6, FlowFig } from '../figs.jsx';
 import { NAMES, TERMS } from './names.mjs';
 
 const G = Object.fromEntries(D.glossary.map(g => [g.t, g]));
@@ -35,6 +38,8 @@ const InPart = ({ sl, hl }) => { const [st, setSt] = useSt(); return <Box maw={7
 /* Mở ô tìm ngay khi vẽ story */
 const OpenSpot = () => { useEffect(() => { const t = setTimeout(() => spotlight.open(), 300); return () => clearTimeout(t); }, []); return <Page hash="#ban-do" />; };
 const Wrap = ({ children, w = 680 }) => <Box maw={w}>{children}</Box>;
+/* Hình luồng của 1 bài ở bước 2 (khoá sáng hl lấy từ data.json) */
+const FF = ({ id }) => { const B = D.lessons.find(l => l.id === id); return <Wrap><FlowFig name={B.flowFig} hl={B.flow[1].hl} /></Wrap>; };
 
 // Bản đồ học trong story: tự đo màn ≥ 1800px như App.jsx để thấy đúng bề rộng ở màn lớn
 const MapPage = () => <MapView D={D} st={ST} setSt={() => {}} wide={useMediaQuery('(min-width: 1800px)')} />;
@@ -77,6 +82,16 @@ export const R = {
   compare: [{ name: 'Giao mơ hồ / có tiêu chí', render: () => <Wrap><FIGS.vague21 /></Wrap> }, { name: 'Chỉ có lời / có bằng chứng', render: () => <Wrap><FIGS.proof21 /></Wrap> }],
   checks: [{ name: 'Phép kiểm', render: () => <Wrap w={340}><Checks /></Wrap> }],
   template: [{ name: 'Mẫu giao việc', render: () => <Wrap><FIGS.tpl21 items={L.sections.find(x => x.fig === 'tpl21').list} G={G} /></Wrap> }],
+  /* 6 component hình của 6 bài (CPB-102 đợt 1b, story thêm ở đợt 2): vẽ đúng hình đang dùng trong bài */
+  rows: [{ name: 'Nhãn → giá trị (2.5: chọn effort)', render: () => <Wrap><FIGS6.pick /></Wrap> }, { name: 'Đánh số (1.1: 4 tầng cài đặt)', render: () => <Wrap><FIGS6.layers /></Wrap> }],
+  listto: [{ name: 'Có 1 dòng kết quả (2.5)', render: () => <Wrap><FIGS6.fast /></Wrap> }, { name: 'Có dòng phụ (3.1a)', render: () => <Wrap><FIGS6.memtopics /></Wrap> }],
+  chain: [{ name: '3 hộp, hộp giữa sáng (1.1)', render: () => <Wrap><FIGS6.model /></Wrap> }, { name: 'Có ô mờ cho phần cũ (2.5)', render: () => <Wrap><FIGS6.compact /></Wrap> }, { name: '2 chiều (3.4b)', render: () => <Wrap><FIGS6.dir6 /></Wrap> }],
+  nest: [{ name: 'Harness bọc 3 hộp (1.1)', render: () => <Wrap><FIGS6.harness /></Wrap> }, { name: '1 hộp trong (1.1)', render: () => <Wrap><FIGS6.car /></Wrap> }],
+  scale: [{ name: '5 mức effort (2.5)', render: () => <Wrap><FIGS6.effort /></Wrap> }],
+  // tên story phải là chữ cố định (gen.mjs đọc tên story bằng regex), nên viết từng dòng
+  flowfig: [{ name: 'Bài 1.1, bước 2', render: () => <FF id="harness" /> }, { name: 'Bài 2.5, bước 2 (chip context)', render: () => <FF id="chat-effort" /> },
+    { name: 'Bài 3.1a, bước 2 (chip context)', render: () => <FF id="project-memory" /> }, { name: 'Bài 3.1b, bước 2 (Artifact, Người xem)', render: () => <FF id="artifact" /> },
+    { name: 'Bài 3.4a, bước 2', render: () => <FF id="browser" /> }, { name: 'Bài 3.4b, bước 2', render: () => <FF id="files" /> }],
   quiz: [{ name: 'Chưa làm', render: () => { const [st, setSt] = useSt(); return <Wrap><Quiz L={L} st={st} setSt={setSt} /></Wrap>; } }],
   alert: [{ name: 'Đúng / sai / chưa chọn', render: () => <Wrap><Stack><Alert variant="light" color="green" title="Đúng">Lý do đúng.</Alert><Alert variant="light" color="red" title="Chưa đúng. Đáp án: …">Lý do.</Alert><Alert variant="light" color="yellow" title="Còn 2 câu chưa chọn">Chọn đủ rồi bấm Chấm điểm.</Alert></Stack></Wrap> }],
   checkbox: [{ name: 'Đã học', render: () => <Paper withBorder p="md" radius="md" maw={680}><Checkbox size="md" label="Tôi đã học bài này" /></Paper> }],

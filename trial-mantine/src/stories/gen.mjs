@@ -5,6 +5,7 @@ import { TAGS } from './viewports.mjs';
 const GROUP = { table: 'Giới thiệu', terms: 'Giới thiệu', appshell: 'Khung trang', header: 'Khung trang', navbar: 'Khung trang', rail: 'Khung trang', aside: 'Khung trang', footer: 'Khung trang', navlink: 'Khung trang', toc: 'Khung trang', segmented: 'Khung trang',
   title: 'Bài học', typography: 'Bài học', goal: 'Bài học', datalist: 'Bài học', term: 'Bài học', label: 'Bài học', accordion: 'Bài học', progress: 'Bài học', carousel: 'Bài học', cardnav: 'Bài học',
   flow: 'Hình', actorflow: 'Hình', mermaid: 'Hình', compare: 'Hình', checks: 'Hình', template: 'Hình',
+  rows: 'Hình', listto: 'Hình', chain: 'Hình', nest: 'Hình', scale: 'Hình', flowfig: 'Hình',
   quiz: 'Tự kiểm tra', alert: 'Tự kiểm tra', checkbox: 'Tự kiểm tra',
   continue: 'Bản đồ học', maptiers: 'Bản đồ học', cell: 'Bản đồ học',
   drawerhelp: 'Ngăn và ô tìm', drawerask: 'Ngăn và ô tìm', spotlight: 'Ngăn và ô tìm', termcard: 'Ngăn và ô tìm' };
