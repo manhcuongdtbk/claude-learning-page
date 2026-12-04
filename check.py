@@ -117,6 +117,14 @@ for L in ready:
     for s in L.get('sources', []):
         if not s.get('u', '').startswith('https://') or not s.get('d'): F(f'{lid}: nguồn "{s.get("t")}" thiếu link https hoặc ngày kiểm')
 
+# Nhật ký: CHANGELOG.md (gốc repo) là nguồn chữ duy nhất; data.json phải khớp (CPB-120)
+_cl = os.path.join(SITE, '..', 'CHANGELOG.md')
+if os.path.exists(_cl):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import changelog
+    _e = changelog.check(SITE)
+    if _e: F(f'Nhật ký: {_e}')
+
 def report(done_render):
     print(f'FAIL {len(fails)}'); [print('  -', m) for m in fails]
     print(f'WARN {len(warns)}'); [print('  -', m) for m in warns]

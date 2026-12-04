@@ -8,6 +8,8 @@ Trang được đăng dưới dạng artifact trên claude.ai và chia sẻ riê
 |---|---|
 | `site/index.html` | Khung trang (đọc `data.json` rồi vẽ) |
 | `site/data.json` | Toàn bộ nội dung: bài, hình SVG, thuật ngữ, quiz, nguồn, nhật ký |
+| `CHANGELOG.md` | Nhật ký từng bản (nguồn của màn Nhật ký và GitHub Release) |
+| `changelog.py` | Chép `CHANGELOG.md` vào `data.json`, in nội dung GitHub Release |
 | `check.py` | Kiểm Definition of Done trước khi đăng |
 | `PROCESS.md` | DoD, cấu trúc dữ liệu, cách sửa và đăng |
 | `.github/workflows/check.yml` | Chạy `check.py` mỗi lần push |
@@ -23,5 +25,5 @@ Ngoài claude.ai, ô "Hỏi ngay ở đây" tự ẩn (không có capability `sa
 Thuật ngữ và bản dịch theo [glossary-en-vi](https://github.com/manhcuongdtbk/glossary-en-vi).
 
 ## Giấy phép
-- Code (`site/index.html`, `check.py`, `.github/`): MIT, xem `LICENSE`.
-- Nội dung (`site/data.json`, `PROCESS.md`, `README.md`): © 2026 manhcuongdtbk, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — dùng lại thì ghi công + link repo. Tên sản phẩm và tài liệu được dẫn thuộc chủ sở hữu tương ứng.
+- Code (`site/index.html`, `check.py`, `changelog.py`, `.github/`): MIT, xem `LICENSE`.
+- Nội dung (`site/data.json`, `CHANGELOG.md`, `PROCESS.md`, `README.md`): © 2026 manhcuongdtbk, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — dùng lại thì ghi công + link repo. Tên sản phẩm và tài liệu được dẫn thuộc chủ sở hữu tương ứng.
