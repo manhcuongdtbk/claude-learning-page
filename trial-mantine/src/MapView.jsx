@@ -89,8 +89,10 @@ export function RingLegend() {
   return (
     <Group gap="md">
       <Text size="xs" c="dimmed">Vòng của mỗi tầng:</Text>
-      {[['teal', 'đã học'], ['blue', 'chưa học'], ['gray', 'sắp có']].map(([c, t]) => (
+      {[['teal', 'đã học'], ['blue', 'chưa học']].map(([c, t]) => (
         <Group key={c} gap={6} wrap="nowrap"><Paper w={14} h={14} radius="xl" bg={`var(--mantine-color-${c}-filled)`} aria-hidden /><Text size="xs" c="dimmed">{t}</Text></Group>))}
+      {/* "sắp có" = phần vòng chưa tô: cùng màu nền vòng của RingProgress (gray.2 nền sáng, dark.4 nền tối) */}
+      <Group gap={6} wrap="nowrap"><Paper w={14} h={14} radius="xl" bg="var(--mantine-color-gray-2)" darkHidden aria-hidden /><Paper w={14} h={14} radius="xl" bg="var(--mantine-color-dark-4)" lightHidden aria-hidden /><Text size="xs" c="dimmed">sắp có</Text></Group>
     </Group>);
 }
 
