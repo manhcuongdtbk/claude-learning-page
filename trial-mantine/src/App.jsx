@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   MantineProvider, Center, Box, AppShell, Group, Title, Text, NavLink, ScrollArea, Stack, Alert, Button, Highlight, Skeleton, Container,
-  ActionIcon, Tooltip, TextInput, UnstyledButton, Drawer, Modal, Badge, Textarea, Paper, List, Accordion, DataList, Kbd, Divider, SegmentedControl, TableOfContents, Typography,
+  ActionIcon, Tooltip, UnstyledButton, Drawer, Modal, Badge, Textarea, Paper, List, Accordion, DataList, Kbd, Divider, SegmentedControl, TableOfContents, Typography,
 } from '@mantine/core';
 import { Spotlight, spotlight } from '@mantine/spotlight';
 import { useMediaQuery } from '@mantine/hooks';
-import { IconHelpCircle, IconSearch, IconPlayerPlay, IconMap, IconMessage, IconSparkles, IconFileText, IconCards, IconBook, IconHistory } from '@tabler/icons-react';
+import { IconHelpCircle, IconSearch, IconPlayerPlay, IconMap, IconMessage, IconSparkles, IconFileText, IconCards, IconHistory } from '@tabler/icons-react';
 import { T, Label, usePersist, lessonRaw, termsOf } from './lib.jsx';
 import Lesson, { slidesOf, LessonPage } from './Lesson.jsx';
 import MapView, { TRIAL, tierStats } from './MapView.jsx';
@@ -74,7 +74,7 @@ export function Help({ D, G }) {
         <List.Item>Tìm thuật ngữ: nút kính lúp, hoặc <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> (<Kbd>⌘</Kbd> + <Kbd>K</Kbd> trên Mac).</List.Item>
         <List.Item>Tiến độ, thẻ đang đọc và điểm quiz chỉ lưu trong trình duyệt của bạn.</List.Item>
       </List>
-      <Group gap="xs"><Button component="a" href="#thuat-ngu" variant="light" size="sm" leftSection={<IconBook size={16} />}>Danh sách thuật ngữ</Button><Button component="a" href="#nhat-ky" variant="light" size="sm" leftSection={<IconHistory size={16} />}>Nhật ký cập nhật</Button></Group>
+      <Group gap="xs"><Button component="a" href="#nhat-ky" variant="light" size="sm" leftSection={<IconHistory size={16} />}>Nhật ký cập nhật</Button></Group>
     </Stack>);
 }
 
@@ -111,23 +111,7 @@ const plain = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').repla
 const termFilter = (q, list) => { const x = plain(q.trim()); if (!x) return list;
   const a = list.filter(i => plain(i.label).includes(x)), b = list.filter(i => !a.includes(i) && plain(i.text).includes(x)); return [...a, ...b]; };
 
-/* ---------- Màn Thuật ngữ (có ô tìm) và Nhật ký cập nhật, như bản 0.11.2 (CPB-102) ---------- */
-export function GlossaryPage({ D, onPick }) {
-  const [q, setQ] = useState(''); const x = plain(q.trim());
-  const hit = D.glossary.filter(g => !x || plain(g.t + ' ' + g.vi + ' ' + (g.ex || '')).includes(x));
-  return (
-    <Container size={712} px="md" py="md">
-      <Title order={1} size="h2" mb={4}>Thuật ngữ</Title>
-      <Text c="dimmed" size="sm" mb="md">Giữ tiếng Anh vì Claude và tài liệu dùng chữ đó.</Text>
-      <TextInput type="search" leftSection={<IconSearch size={16} />} placeholder="Tìm, ví dụ: bộ não, harness…" aria-label="Tìm thuật ngữ" value={q} onChange={e => setQ(e.currentTarget.value)} mb={6} />
-      <Text size="sm" c="dimmed" aria-live="polite" mb="sm">{hit.length}/{D.glossary.length} thuật ngữ</Text>
-      <Stack gap="xs">{hit.map(g => (
-        <Paper key={g.t} withBorder p="sm" radius="md">
-          <UnstyledButton onClick={() => onPick(g.t)} aria-label={'Xem nghĩa và bài có ' + g.t}><Text fw={600} c="blue">{g.t}</Text></UnstyledButton>
-          <Text size="sm">{g.vi}</Text>{g.ex && <Text size="sm" c="dimmed">Ví dụ: {g.ex}</Text>}
-        </Paper>))}</Stack>
-    </Container>);
-}
+/* ---------- Màn Nhật ký cập nhật, như bản 0.11.2 (CPB-102; màn Thuật ngữ bỏ vì trùng ô tìm trên header) ---------- */
 export function ChangelogPage({ D }) {
   const [a, ...rest] = D.changelog; const Item = ({ c }) => <List.Item><Text span fw={500}>{c.d}</Text> · <Text span>{c.n}</Text></List.Item>;
   return (
@@ -149,7 +133,7 @@ export function Shell({ D }) {
   const ready = D.lessons.filter(l => l.status === 'ready');
   TRIAL.splice(0, TRIAL.length, ...ready.map(l => l.id)); // luôn = các bài ready của data.json đang dùng
   const L = ready.find(l => 'bai-' + l.id === h && TRIAL.includes(l.id));
-  const view = L ? 'lesson' : h === 'thuat-ngu' ? 'terms' : h === 'nhat-ky' ? 'log' : 'map';
+  const view = L ? 'lesson' : h === 'nhat-ky' ? 'log' : 'map';
   const cur = L || ready.find(l => l.id === st.last && TRIAL.includes(l.id)) || ready.find(l => l.id === TRIAL[0]);
   const idx = L ? Math.min(st.pos[L.id] || 0, slidesOf(L).length - 1) : 0;
   const setIdx = i => setSt(s => ({ ...s, last: L.id, pos: { ...s.pos, [L.id]: Math.max(0, Math.min(i, slidesOf(L).length - 1)) } }));
@@ -178,7 +162,7 @@ export function Shell({ D }) {
     <AppShell {...shell} padding={0}>
       {!short && <AppShell.Header>
         <Group h="100%" px="md" justify="space-between" wrap="nowrap">
-          <Text fw={600} size={desktop ? 'lg' : 'md'} c="bright" lineClamp={1}>{desktop || view === 'map' ? 'Hướng dẫn dùng Claude' : L ? `Bài ${L.no}` : view === 'terms' ? 'Thuật ngữ' : 'Nhật ký cập nhật'}</Text>
+          <Text fw={600} size={desktop ? 'lg' : 'md'} c="bright" lineClamp={1}>{desktop || view === 'map' ? 'Hướng dẫn dùng Claude' : L ? `Bài ${L.no}` : 'Nhật ký cập nhật'}</Text>
           <Group gap="xs" wrap="nowrap">
             {desktop && view === 'lesson' && <SegmentedControl size="sm" value={layout} onChange={v => setSt(s => ({ ...s, layout: v }))} aria-label="Kiểu đọc"
               data={[{ value: 'page', label: <Center><IconFileText size={16} /><Box ml={6}>Trang dài</Box></Center> }, { value: 'cards', label: <Center><IconCards size={16} /><Box ml={6}>Từng thẻ</Box></Center> }]} />}
@@ -193,7 +177,6 @@ export function Shell({ D }) {
         <AppShell.Section grow component={ScrollArea}>
           <NavLink href={'#bai-' + cur.id} label="Học tiếp" description={<Text span size="xs" c={view === 'lesson' ? 'var(--mantine-color-text)' : 'dimmed'}>Bài {cur.no}</Text>} leftSection={<IconPlayerPlay size={18} />} active={view === 'lesson'} />
           <NavLink href="#ban-do" label="Bản đồ học" leftSection={<IconMap size={18} />} active={view === 'map'} />
-          <NavLink href="#thuat-ngu" label="Thuật ngữ" leftSection={<IconBook size={18} />} active={view === 'terms'} />
           <NavLink href="#nhat-ky" label="Nhật ký cập nhật" leftSection={<IconHistory size={18} />} active={view === 'log'} />
           <Text size="xs" c="dimmed" px="sm" mt="md" mb={4}>Lộ trình</Text>
           {stats.map(({ t, ready: r, done }) => (
@@ -227,7 +210,6 @@ export function Shell({ D }) {
         {view === 'lesson' && layout === 'page' ? <LessonPage L={L} D={D} G={G} st={st} setSt={setSt} />
           : view === 'lesson'
           ? <Lesson L={L} D={D} G={G} st={st} setSt={setSt} idx={idx} setIdx={setIdx} twoCol={md || short} compact={short} />
-          : view === 'terms' ? <GlossaryPage D={D} onPick={setCard} />
           : view === 'log' ? <ChangelogPage D={D} />
           : <MapView D={D} st={st} setSt={setSt} wide={wide} />}
       </AppShell.Main>

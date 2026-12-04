@@ -9,7 +9,7 @@ cd trial-mantine && npm ci && mkdir -p public && cp ../site/data.json public/ &&
 
 - Đăng: `publish_files` cả thư mục `dist/` lên artifact thử (tên file không có hash: khi đăng lại phải gửi **mọi file đổi**, nhất là `index.js` + `vendor.js`, nếu không 2 file lệch nhau thì trang đứng ở "Đang tải bài học…").
 - Từ CPB-103 (03/12): theme Mantine mặc định, không file CSS tự viết; hình bài 2.1 dựng bằng component Mantine (`src/lib.jsx`), hình tuần tự bằng Mermaid; dạng app trên điện thoại/tablet (thanh tab đáy, màn thấp dùng rail bên, vuốt thẻ bằng `@mantine/carousel`), tra thuật ngữ bằng `@mantine/spotlight`.
-- CPB-102 đợt 1: đủ 7 bài; hình chưa dựng lại bằng Mantine hiện SVG của bản 0.11.2 (`LegacyFig` trong `src/lib.jsx`, màu theo biến Mantine); màn `#thuat-ngu`, `#nhat-ky`.
+- CPB-102 đợt 1: đủ 7 bài; hình chưa dựng lại bằng Mantine hiện SVG của bản 0.11.2 (`LegacyFig` trong `src/lib.jsx`, màu theo biến Mantine); màn `#nhat-ky` (màn Thuật ngữ bỏ: trùng ô tìm trên header).
 
 ## Storybook (CPB-104, 04/12)
 Mỗi thành phần 1 story, tiêu đề = tên tiếng Việt · tên Mantine; story "Giới thiệu / Bảng tên thành phần" liệt kê hết. Addon a11y chạy axe-core trên từng story; nút sáng/tối ở thanh công cụ.
