@@ -5,10 +5,13 @@ import {
 } from '@mantine/core';
 import { Carousel } from '@mantine/carousel';
 import { IconArrowRight, IconChevronLeft, IconChevronRight, IconTarget, IconRotate } from '@tabler/icons-react';
-import { T, Label, ActorFlow, FIGS, LegacyFig, actorFlowFits, sig, termsOf, useTouch } from './lib.jsx';
+import { T, Term, Label, ActorFlow, FIGS, LegacyFig, actorFlowFits, sig, termsOf, useTouch } from './lib.jsx';
+const TERMS_FULL = 4;
 import { useMediaQuery } from '@mantine/hooks';
 const useNarrow = () => useMediaQuery('(max-width: 48em)', false, { getInitialValueInEffect: false }); // màn hẹp: phone dọc
-import Mermaid from './Mermaid.jsx'; // tự tải thư viện mermaid khi hình được mở
+import Mermaid from './Mermaid.jsx';
+// Mermaid tự tải thư viện khi hình được mở
+import { FIGS6, FlowFig, FLOWS, SEQS } from './figs.jsx'; // hình 6 bài dựng theo khuôn 2.1 (CPB-102 đợt 1b)
 /* 1 cột đọc duy nhất, căn giữa (designer CPB-104, A1): chữ, hình, thanh tiến độ và nút cùng 1 bề rộng.
    680px chữ ≈ 80 ký tự/dòng; Container cộng 2 × 16px lề. */
 const READ = 680; const COL = READ + 32;
@@ -27,7 +30,7 @@ export function Flow({ L, G, D }) {
       <Paper withBorder radius="md" p="md">
         <Stack gap="sm">
           <Title order={2} mt={0} mb={0} data-toc id="phan-flow">{L.flowTitle}</Title>
-          {actorFlowFits(L) || !D ? <ActorFlow hl={f.hl} /> : <LegacyFig svg={D.figs[L.flowFig]} hl={f.hl} flow />}
+          {actorFlowFits(L) || !D ? <ActorFlow hl={f.hl} /> : FLOWS[L.flowFig] ? <FlowFig name={L.flowFig} hl={f.hl} /> : <LegacyFig svg={D.figs[L.flowFig]} hl={f.hl} flow />}
           {/* 2 nút chia đôi ngay dưới hình: vị trí không đổi theo độ dài chữ của bước; bước cuối nút phải thành "Xem lại" */}
           <Group grow gap="xs">
             <Button variant="default" size={bs} disabled={i === 0} leftSection={<IconChevronLeft size={16} />} onClick={() => setI(i - 1)}>Bước trước</Button>
@@ -44,7 +47,7 @@ export function Flow({ L, G, D }) {
         <Accordion.Item value="seq">
           <Accordion.Control>Xem cả {n} bước trong 1 hình</Accordion.Control>
           <Accordion.Panel>
-            {acc === 'seq' && (L.flowSeq === 'seq21' || !D ? <Mermaid /> : <LegacyFig svg={D.figs[L.flowSeq]} flow />)}
+            {acc === 'seq' && (L.flowSeq === 'seq21' || !D ? <Mermaid /> : SEQS[L.flowSeq] ? <Mermaid code={SEQS[L.flowSeq]} label={'Sequence diagram: ' + L.flowTitle} /> : <LegacyFig svg={D.figs[L.flowSeq]} flow />)}
             <Text size="sm" c="dimmed" mt="xs">{L.flowSeqNote ? <T s={L.flowSeqNote} G={G} /> : <>Khung "loop" có thể lặp nhiều lần: đó là <T s="[[agent loop]]" G={G} />.</>}</Text>
             <VisuallyHidden><List type="ordered">{L.flow.map((s, k) => <List.Item key={k}>{s.who}: {s.text.replace(/\[\[(.+?)\]\]/g, '$1')}</List.Item>)}</List></VisuallyHidden>
           </Accordion.Panel>
@@ -98,7 +101,9 @@ export function Part({ sl, L, D, G, st, setSt, open }) {
         <p><T s={L.lead} G={G} /></p>
         {fresh.length > 0 && <>
           <Title order={2} size="h3" mb="md">Thuật ngữ mới</Title>
-          <DataList withDivider mb="lg" size="md" orientation="vertical">{fresh.map(x => <DataList.Item key={x}><DataList.ItemLabel fw={600} c="bright">{x}</DataList.ItemLabel><DataList.ItemValue>{G[x].vi}{G[x].ex && <Text size="sm" c="dimmed" mt={4}>Ví dụ: {G[x].ex}</Text>}</DataList.ItemValue></DataList.Item>)}</DataList></>}
+          {/* Khối gọn: tối đa 4 thuật ngữ mới hiện đủ nghĩa, còn lại thành nút bấm xem nghĩa (người dùng duyệt 05/12, CPB-102: bài 1.1 có 12 từ "như bài sớ") */}
+          <DataList withDivider mb={fresh.length > TERMS_FULL ? 'xs' : 'lg'} size="md" orientation="vertical">{fresh.slice(0, TERMS_FULL).map(x => <DataList.Item key={x}><DataList.ItemLabel fw={600} c="bright">{x}</DataList.ItemLabel><DataList.ItemValue>{G[x].vi}{G[x].ex && <Text size="sm" c="dimmed" mt={4}>Ví dụ: {G[x].ex}</Text>}</DataList.ItemValue></DataList.Item>)}</DataList>
+          {fresh.length > TERMS_FULL && <Group gap={6} mb="lg" align="center"><Text span size="sm" c="dimmed">Thêm {fresh.length - TERMS_FULL} thuật ngữ mới:</Text>{fresh.slice(TERMS_FULL).map(x => <Term key={x} k={x} G={G} chip />)}</Group>}</>}
         {seen.length > 0 && <p><Text span c="dimmed">Đã gặp ở bài trước: </Text>{seen.map((x, i) => <span key={x}>{i > 0 && ', '}<T s={`[[${x}]]`} G={G} /></span>)}</p>}
       </Typography></Box>);
   }
@@ -120,7 +125,10 @@ export function Part({ sl, L, D, G, st, setSt, open }) {
         </Typography>
       </Box>);
   }
-  const s = sl.s; const Fig = s.fig && FIGS[s.fig]; const legacy = !Fig && s.fig && D.figs && D.figs[s.fig];
+  const s = sl.s; const si = L.sections.indexOf(s);
+  /* Hình trùng hình của mục ngay trước thì không vẽ lại (người dùng chốt 05/12, CPB-102: bỏ lần 2 của "compact" ở bài 2.5) */
+  const fig = s.fig && !(si > 0 && L.sections[si - 1].fig === s.fig) ? s.fig : null;
+  const Fig = fig && (FIGS[fig] || FIGS6[fig]); const legacy = !Fig && fig && D.figs && D.figs[fig];
   /* Mẫu giao việc: 4 ví dụ đi kèm từng dòng của hình (designer A4), Chi tiết chỉ còn phần còn lại */
   const own = (Fig && Fig.takes) ? Fig.takes(s.list || []) : []; const rest = (s.list || []).filter(x => !own.includes(x));
   const nDetail = (s.p || []).length + rest.length;

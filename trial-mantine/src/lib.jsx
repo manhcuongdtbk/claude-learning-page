@@ -42,12 +42,16 @@ const peekKey = e => { if (e.key === ' ') { e.preventDefault(); e.currentTarget.
 /* Bấm thuật ngữ (máy có chuột) = mở ô tìm thuật ngữ điền sẵn từ đó; Shell nghe sự kiện này. Gạch chân chấm để khác link thật. */
 export const openTermEvent = k => dispatchEvent(new CustomEvent('mo-thuat-ngu', { detail: k }));
 const DOTTED = { textDecoration: 'underline dotted', textUnderlineOffset: 3 }; // inline: Typography của Mantine tắt gạch chân của mọi <a>
-export function Term({ k, G }) {
+export function Term({ k, G, chip }) {
   const g = G[k]; const hover = useMediaQuery('(hover: hover) and (pointer: fine)', false, { getInitialValueInEffect: false });
   if (!g) return k;
+  /* chip: nút nhỏ trong khối thuật ngữ gọn đầu bài (người dùng duyệt 05/12, CPB-102) */
+  const target = chip
+    ? <Button variant="default" size="compact-sm" fw={400} onClick={() => { if (hover) openTermEvent(k); }}>{k}</Button>
+    : <Anchor href={'#tu-' + encodeURIComponent(k)} role="button" style={DOTTED} fz="inherit"
+      onClick={e => { e.preventDefault(); if (hover) openTermEvent(k); }} onKeyDown={peekKey}>{k}</Anchor>;
   return (
-    <Peek target={<Anchor href={'#tu-' + encodeURIComponent(k)} role="button" style={DOTTED} fz="inherit"
-      onClick={e => { e.preventDefault(); if (hover) openTermEvent(k); }} onKeyDown={peekKey}>{k}</Anchor>}>
+    <Peek target={target}>
       {close => <>
         <Text fw={500}>{g.t}</Text><Text size="sm">{g.vi}</Text>
         {g.ex && <Text size="sm" c="dimmed">Ví dụ: {g.ex}</Text>}
@@ -105,17 +109,18 @@ export function ActorFlow({ hl }) {
     </Box>
   );
 }
-export function Compare({ left, right }) {
-  /* 2 khối cao bằng nhau (SimpleGrid kéo dãn); dòng kết quả ✗/✓ dính đáy khối nên 2 dòng cùng hàng (designer A3) */
+export function Compare({ left, right, neutral }) {
+  /* 2 khối cao bằng nhau (SimpleGrid kéo dãn); dòng kết quả ✗/✓ dính đáy khối nên 2 dòng cùng hàng (designer A3).
+     neutral: 2 bên không có đúng/sai thì bỏ dấu ✓/✗ (biến thể người dùng duyệt 05/12, CPB-102) */
   const Side = ({ x, good }) => (
     <Paper withBorder p="sm" radius="md" h="100%">
       <Stack gap="xs" h="100%">
         <Text size="sm" c="dimmed">{x.tag}</Text>
         <Text size="sm">{x.say}</Text>
-        <Group gap={6} mt="auto" wrap="nowrap" align="flex-start">
-          <Box flex="none" lh={0}>{good ? <IconCircleCheck size={18} color="var(--mantine-color-green-filled)" /> : <IconCircleX size={18} color="var(--mantine-color-red-filled)" />}</Box>
+        {x.out && <Group gap={6} mt="auto" wrap="nowrap" align="flex-start">
+          {!neutral && <Box flex="none" lh={0}>{good ? <IconCircleCheck size={18} color="var(--mantine-color-green-filled)" /> : <IconCircleX size={18} color="var(--mantine-color-red-filled)" />}</Box>}
           <Text size="sm">{x.out}</Text>
-        </Group>
+        </Group>}
       </Stack>
     </Paper>);
   return <SimpleGrid cols={{ base: 1, xs: 2 }} spacing="xs"><Side x={left} /><Side x={right} good /></SimpleGrid>;
