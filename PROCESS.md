@@ -25,7 +25,7 @@ Mỗi dòng là 1 góp ý đã nhận. Góp ý mới: thêm dòng ở đây **ng
 | D14 | Lần đầu 1 thuật ngữ xuất hiện trong bài: viết thuật ngữ gốc trước, bản dịch trong ngoặc, ví dụ "1 prompt (lời giao việc)" | Chủ trang (04/12/2026, chat CPB-104) | Phép kiểm máy làm ở CPB-105 |
 | D15 | Bài không nhắc kiến thức của bài đứng sau nó (trang có "Đã gặp ở bài trước") | Chủ trang (04/12/2026, chat CPB-104) | Phép kiểm máy làm ở CPB-105 + audit |
 | D16 | Giao diện mới hoặc đổi bố cục: đưa wireframe điện thoại 390px + máy tính 1200px để chủ trang chọn trước khi làm; designer review trước và sau | Chủ trang (03/12 và 04/12/2026) | Audit |
-| D17 | (Bản `trial-mantine/`) Mỗi thành phần mới có story trong Storybook: tên "tên Việt · tên Mantine", chỉ các cỡ màn hợp với nó, mở đúng cỡ màn khi thành phần chỉ có ở 1 loại màn, có tag thiết bị phone/tablet/laptop/monitor; axe 0 vi phạm | Chủ trang (04/12/2026, chat CPB-104) | `trial-mantine/scripts/sb_axe.py` (GitHub Actions chạy mỗi push, sáng + tối) + audit |
+| D17 | (Bản `trial-mantine/`) Mỗi thành phần mới có story trong Storybook: tên "tên Việt · tên Mantine", chỉ các cỡ màn hợp với nó, mở đúng cỡ màn khi thành phần chỉ có ở 1 loại màn, có tag thiết bị phone/tablet/laptop/monitor; axe 0 vi phạm | Chủ trang (04/12/2026, chat CPB-104) | `trial-mantine/scripts/sb_axe.py` (GitHub Actions chạy mỗi push, sáng + tối) + `scripts/sb_spotlight.py` (đổi story thì ô tìm thuật ngữ đóng, 05/12) + audit |
 
 ## Cấu trúc
 - `site/index.html`: chỉ là khung, không chứa nội dung; đọc `data.json` rồi vẽ trang. Sửa nội dung không cần đụng file này.

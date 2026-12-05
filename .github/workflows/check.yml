@@ -53,3 +53,5 @@ jobs:
         run: npm run build-storybook
       - name: axe trên mọi story (sáng + tối)
         run: python scripts/sb_axe.py
+      - name: Đổi story thì ô tìm thuật ngữ đóng
+        run: python scripts/sb_spotlight.py

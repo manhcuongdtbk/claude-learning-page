@@ -4,6 +4,7 @@ import '@mantine/carousel/styles.css';
 import '@mantine/spotlight/styles.css';
 import { ColorSchemeScript, MantineProvider } from '@mantine/core';
 import { useEffect, useGlobals } from 'storybook/preview-api';
+import { spotlight } from '@mantine/spotlight';
 import { theme, cssVars } from '../src/theme.js';
 
 const parameters = {
@@ -18,6 +19,12 @@ const globalTypes = {
     toolbar: { icon: 'mirror', items: [{ value: 'light', title: 'Sáng' }, { value: 'dark', title: 'Tối' }], dynamicTitle: true } },
 };
 const decorators = [
+  // Ô tìm thuật ngữ (Spotlight) giữ trạng thái "đang mở" chung cho cả khung xem: đổi story không tải lại khung nên ô tìm mở ở story trước
+  // vẫn hiện ở story sau (người dùng báo 05/12, CPB-102). Rời story nào thì đóng ô tìm.
+  (Story, context) => {
+    useEffect(() => () => spotlight.close(), [context.id]);
+    return <Story />;
+  },
   // Cỡ màn mặc định nhưng vẫn đổi được: đặt globals ở story thì Storybook khoá nút cỡ màn (tài liệu chính thức),
   // nên story ghi parameters.viewport.start; nếu cỡ màn đang chọn không thuộc danh sách hợp với story → chuyển sang start.
   (Story, context) => {
